@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamus Cirebon & Modul Latihan CBT</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "page-bg": "#f2f3f5",
+              "accent-blue": "#4361ee",
+              "footer-bg": "#cbd5e1",
+              "btn-grey": "#c2cbd7",
+              "bar-grey": "#cbd5e1",
+              "subbar-grey": "#ccd6e0",
+              "quiz-yellow": "#eab308",
+              "quiz-green": "#22c55e",
+              "quiz-blue": "#3b82f6",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f2f3f5;
+        color: #1a1a1a;
+        overflow-x: hidden;
+      }
+
+      /* Top Left Blue Geometric Accent Shape */
+      .polygon-accent {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 175px;
+        height: 125px;
+        background-color: #4361ee;
+        clip-path: polygon(0 0, 100% 0, 80% 68%, 35% 100%, 0 85%);
+        z-index: 10;
+      }
+
+      .custom-img-rounded {
+        border-radius: 45px;
+      }
+
+      .page-view {
+        transition: opacity 0.2s ease-in-out;
+      }
+
+      .hidden-view {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col justify-between relative bg-[#f2f3f5]"
+  >
+    <!-- Polygon Accent Decor -->
+    <div id="top-polygon" class="polygon-accent"></div>
+
+    <!-- MAIN NAVBAR (Shown on Kamus/Dictionary, Hidden on CBT Quiz) -->
+    <header
+      id="main-header"
+      class="relative z-20 w-full max-w-7xl mx-auto px-6 pt-6 pb-4 flex justify-between items-center"
+    >
+      <!-- Brand & Main Nav -->
+      <div class="flex items-center space-x-10 pl-24 md:pl-28">
+        <a
+          href="#"
+          onclick="
+            switchView('home');
+            return false;
+          "
+          class="text-xl md:text-2xl font-medium tracking-tight text-slate-900 flex items-center"
+        >
+          <span>Kamus</span><span class="font-normal">Cirebon</span>
+        </a>
+
+        <nav class="hidden sm:flex items-center space-x-8 text-base">
+          <a
+            href="#"
+            id="nav-kamus"
+            onclick="
+              switchView('home');
+              return false;
+            "
+            class="font-medium text-slate-900 border-b-2 border-slate-900 pb-0.5"
+            >Kamus</a
+          >
+          <a
+            href="#"
+            id="nav-latihan"
+            onclick="
+              startQuizModule();
+              return false;
+            "
+            class="text-slate-700 hover:text-slate-900 transition-colors"
+            >Latihan</a
+          >
+        </nav>
+      </div>
+
+      <!-- User Profile Icon -->
+      <div class="flex items-center">
+        <button
+          class="p-1 text-slate-800 hover:text-slate-600 focus:outline-none"
+          aria-label="User Profile"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-8 h-8 md:w-9 md:h-9"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.5-1.632z"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Bar -->
+    <div
+      id="mobile-header"
+      class="sm:hidden flex justify-center space-x-8 text-sm pb-2 border-b border-slate-300 relative z-20"
+    >
+      <a
+        href="#"
+        onclick="
+          switchView('home');
+          return false;
+        "
+        class="font-medium text-slate-900 border-b-2 border-slate-900 pb-0.5"
+        >Kamus</a
+      >
+      <a
+        href="#"
+        onclick="
+          startQuizModule();
+          return false;
+        "
+        class="text-slate-700"
+        >Latihan</a
+      >
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <main
+      class="flex-grow w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 md:py-8 flex flex-col justify-center"
+    >
+      <!-- ========================================================= -->
+      <!-- VIEW 1: HOME PAGE (Beranda)                               -->
+      <!-- ========================================================= -->
+      <div id="view-home" class="page-view flex flex-col items-center w-full">
+        <section class="w-full text-center mt-4 mb-12 md:mb-16">
+          <h1
+            class="text-4xl md:text-6xl font-light text-slate-900 tracking-tight mb-4"
+          >
+            kamus Cirebon
+          </h1>
+          <p class="text-base md:text-lg text-slate-700 font-normal">
+            Golek tembung Cerbon apa bae ning sawetara detik.
+          </p>
+
+          <!-- Search Form -->
+          <form
+            onsubmit="executeSearch(event, 'home')"
+            class="mt-8 max-w-xl mx-auto flex items-center shadow-xs"
+          >
+            <div class="relative flex-grow">
+              <input
+                id="search-input-home"
+                type="text"
+                placeholder=""
+                class="w-full bg-[#f2f3f5] border border-black px-4 py-2 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 h-11"
+              />
+            </div>
+            <button
+              type="submit"
+              class="bg-[#c2cbd7] hover:bg-[#b0bccb] text-slate-900 border border-l-0 border-black px-8 py-2 text-base font-normal h-11 flex items-center justify-center transition-colors"
+            >
+              Cari
+            </button>
+          </form>
+        </section>
+
+        <!-- Tentang Kami Section -->
+        <section
+          class="w-full grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center mt-2 mb-8"
+        >
+          <div class="md:col-span-7 space-y-5 text-slate-800">
+            <h2 class="text-xl font-medium text-slate-900 mb-2">
+              Tentang Kami
+            </h2>
+            <p class="text-sm md:text-base leading-relaxed text-slate-800">
+              Kamus Cirebon adalah kamus bahasa Cirebon yang dikelola oleh
+              sekelompok penggemar budaya Cirebon dan bahasa Cirebon. Setelah
+              tidak menemukan kamus bahasa Cirebon online yang memenuhi
+              kebutuhan kami, kami memutuskan untuk memulai alternatif baru
+              terhadap tawaran yang sudah terlalu banyak tersedia di internet.
+            </p>
+            <p class="text-sm md:text-base leading-relaxed text-slate-800">
+              Kami tahu mempelajari bahasa apa pun bisa menjadi tugas yang
+              sulit, jadi kami ingin menyediakan kamus bahasa Cirebon baru yang
+              sederhana, berguna, dan menyenangkan untuk digunakan pada saat
+              yang sama.
+            </p>
+            <p class="text-sm md:text-base leading-relaxed text-slate-800">
+              Dengan menggunakan sebagian konten hebat yang tersedia untuk umum
+              di internet, dan sebagian lagi dari kami sendiri, kami bertujuan
+              menawarkan informasi paling berharga saat mencari kata atau aksara
+              Cirebon apa pun.
+            </p>
+          </div>
+
+          <div class="md:col-span-5 flex justify-center items-center">
+            <div
+              class="w-full max-w-sm md:max-w-none overflow-hidden custom-img-rounded shadow-sm bg-slate-300"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=800&q=80"
+                alt="Situs Berjarah Cirebon"
+                class="w-full h-72 md:h-80 object-cover custom-img-rounded"
+                onerror="
+                  this.onerror = null;
+                  this.src =
+                    'https://placehold.co/600x500/cbd5e1/1e293b?text=Situs+Cirebon';
+                "
+              />
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: DICTIONARY RESULTS PAGE                           -->
+      <!-- ========================================================= -->
+      <div
+        id="view-dictionary"
+        class="page-view hidden-view w-full flex flex-col"
+      >
+        <div class="w-full max-w-xl mb-4">
+          <form
+            onsubmit="executeSearch(event, 'dict')"
+            class="flex items-center shadow-xs"
+          >
+            <div class="relative flex-grow">
+              <input
+                id="search-input-dict"
+                type="text"
+                value="alang"
+                class="w-full bg-[#f2f3f5] border border-black px-4 py-2 text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 h-11"
+              />
+            </div>
+            <button
+              type="submit"
+              class="bg-[#c2cbd7] hover:bg-[#b0bccb] text-slate-900 border border-l-0 border-black px-8 py-2 text-base font-normal h-11 flex items-center justify-center transition-colors"
+            >
+              Cari
+            </button>
+          </form>
+        </div>
+
+        <!-- Sub-navigation Tabs -->
+        <div class="w-full">
+          <div class="flex items-center pl-4">
+            <button
+              class="text-base font-normal text-slate-900 border-b-2 border-slate-900 pb-0.5 px-2"
+            >
+              Kata
+            </button>
+          </div>
+          <div class="w-full bg-[#cbd5e1] h-8 px-8 flex items-center mb-6">
+            <span class="text-sm text-slate-800">Dictionary</span>
+          </div>
+        </div>
+
+        <!-- Search Stats -->
+        <div class="w-full bg-[#cbd5e1] rounded-md py-3 px-6 mb-6">
+          <p
+            id="search-stats-text"
+            class="text-sm md:text-base text-slate-800 font-normal"
+          >
+            Showing 1 - 10 of 25169 results for word "alang"
+          </p>
+        </div>
+
+        <!-- Results List Container -->
+        <div id="results-container" class="space-y-4 mb-8">
+          <!-- Injected via JavaScript -->
+        </div>
+
+        <!-- Pagination -->
+        <div
+          class="w-full bg-white border border-slate-300 rounded-md py-2 px-4 flex justify-center items-center space-x-3 text-slate-800 text-sm md:text-base mt-2 mb-12"
+        >
+          <button
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="hover:text-black transition-colors px-2"
+          >
+            &lt; Previous
+          </button>
+          <button
+            class="bg-[#cbd5e1] text-slate-900 font-medium px-3 py-0.5 rounded-xs"
+          >
+            1
+          </button>
+          <button class="hover:text-black transition-colors px-2">2</button>
+          <button class="hover:text-black transition-colors px-2">3</button>
+          <button class="hover:text-black transition-colors px-2">4</button>
+          <span class="px-1 text-slate-500">...</span>
+          <button
+            onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            class="hover:text-black transition-colors px-2"
+          >
+            Next &gt;
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3.1: QUIZ GATE (Access Code)                         -->
+      <!-- ========================================================= -->
+      <div
+        id="quiz-stage-1"
+        class="page-view hidden-view w-full max-w-md mx-auto my-auto py-12 flex flex-col items-center justify-center"
+      >
+        <div
+          class="w-full bg-white border border-slate-300 rounded-2xl p-8 shadow-md text-center"
+        >
+          <div
+            class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-8 w-8"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+              />
+            </svg>
+          </div>
+          <h2 class="text-2xl font-bold text-slate-900 mb-2">
+            Akses Kuis Cirebon
+          </h2>
+          <p class="text-slate-600 text-sm mb-6">
+            Masukkan kode kuis yang diberikan oleh gurumu.
+          </p>
+
+          <form onsubmit="verifyQuizCode(event)" class="space-y-4">
+            <div>
+              <label
+                for="quiz-code-input"
+                class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2"
+                >Kode Kuis</label
+              >
+              <input
+                id="quiz-code-input"
+                type="text"
+                value="CIREBON7A"
+                placeholder="Contoh: CIREBON7A"
+                class="w-full text-center text-xl font-bold uppercase tracking-widest border-2 border-slate-300 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:border-blue-600 transition-colors bg-slate-50"
+                required
+              />
+            </div>
+            <p id="gate-error" class="text-red-500 text-xs hidden font-medium">
+              Kode kuis tidak valid! Gunakan kode: CIREBON7A
+            </p>
+            <button
+              type="submit"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition-all"
+            >
+              Masuk Kuis
+            </button>
+          </form>
+
+          <div class="mt-6 border-t border-slate-100 pt-4">
+            <button
+              onclick="switchView('home')"
+              class="text-xs text-slate-500 hover:text-slate-800"
+            >
+              &larr; Kembali ke Kamus Utama
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3.2: QUIZ PRE-QUIZ (Student Identity)                -->
+      <!-- ========================================================= -->
+      <div
+        id="quiz-stage-2"
+        class="page-view hidden-view w-full max-w-lg mx-auto py-8"
+      >
+        <div
+          class="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-md"
+        >
+          <!-- Quiz Summary Box -->
+          <div
+            class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 flex justify-between items-center"
+          >
+            <div>
+              <span
+                class="text-xs font-bold text-blue-600 uppercase tracking-wide"
+                >Detail Kuis</span
+              >
+              <h3 class="text-lg font-bold text-slate-900">
+                Kosakata Cirebon Bab 1
+              </h3>
+            </div>
+            <div class="text-right">
+              <span
+                class="inline-block bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full"
+                >10 Soal</span
+              >
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-slate-900">Identitas Siswa</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Tidak perlu daftar akun. Cukup isi datamu untuk memulai.
+            </p>
+          </div>
+
+          <form onsubmit="startQuizExecution(event)" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1"
+                >Nama Lengkap</label
+              >
+              <input
+                id="student-name"
+                type="text"
+                placeholder="Masukkan nama lengkapmu..."
+                class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1"
+                >Kelas</label
+              >
+              <input
+                id="student-class"
+                type="text"
+                value="7A"
+                placeholder="Contoh: 7A"
+                class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                required
+              />
+            </div>
+
+            <div class="pt-4">
+              <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl shadow-md transition-all text-base"
+              >
+                Mulai Kerjakan
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3.3: CBT QUIZ INTERFACE                              -->
+      <!-- ========================================================= -->
+      <div id="quiz-stage-3" class="page-view hidden-view w-full">
+        <!-- CBT Top Header Bar -->
+        <div
+          class="bg-white border border-slate-300 rounded-xl p-4 mb-6 shadow-xs flex flex-wrap items-center justify-between gap-4"
+        >
+          <div>
+            <h2
+              class="text-base font-bold text-slate-900"
+              id="quiz-title-display"
+            >
+              Kosakata Cirebon Bab 1
+            </h2>
+            <p class="text-xs text-slate-500" id="student-info-display">
+              Siswa: -
+            </p>
+          </div>
+
+          <!-- Progress Indicator -->
+          <div class="flex-grow max-w-xs px-2">
+            <div
+              class="flex justify-between text-xs text-slate-600 mb-1 font-medium"
+            >
+              <span id="question-progress-label">Soal 1 dari 10</span>
+              <span id="question-progress-percent">10%</span>
+            </div>
+            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+              <div
+                id="progress-bar-fill"
+                class="bg-blue-600 h-full transition-all duration-300"
+                style="width: 10%"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Timer -->
+          <div
+            class="flex items-center space-x-2 bg-slate-100 border border-slate-200 px-4 py-2 rounded-lg"
+            id="timer-box"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-slate-600"
+              id="timer-icon"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            <span
+              id="quiz-timer"
+              class="font-mono font-bold text-lg text-slate-800"
+              >15:00</span
+            >
+          </div>
+        </div>
+
+        <!-- Quiz Layout: Questions Area + Navigation Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Main Questions Card -->
+          <div
+            class="lg:col-span-8 bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-xs min-h-[420px] flex flex-col justify-between"
+          >
+            <div>
+              <!-- Question Number & Status Header -->
+              <div
+                class="flex justify-between items-center pb-4 mb-6 border-b border-slate-100"
+              >
+                <span
+                  class="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-3 py-1 rounded-md"
+                  id="current-question-num"
+                >
+                  Pertanyaan No. 1
+                </span>
+                <span
+                  id="ragu-indicator"
+                  class="hidden text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-md"
+                >
+                  ★ Ragu-ragu
+                </span>
+              </div>
+
+              <!-- Question Text -->
+              <h3
+                class="text-lg md:text-2xl font-bold text-slate-900 mb-6 leading-snug"
+                id="question-text"
+              >
+                Memuat Pertanyaan...
+              </h3>
+
+              <!-- Options List -->
+              <div class="space-y-3" id="options-container">
+                <!-- Injected dynamically via JS -->
+              </div>
+            </div>
+
+            <!-- Bottom Controls -->
+            <div
+              class="mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3"
+            >
+              <button
+                id="btn-prev"
+                onclick="navigateQuestion(-1)"
+                class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-5 py-2.5 rounded-xl transition-colors text-sm"
+              >
+                &lt; Sebelumnya
+              </button>
+
+              <button
+                id="btn-doubt"
+                onclick="toggleDoubt()"
+                class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold px-4 py-2.5 rounded-xl transition-colors text-sm"
+              >
+                Ragu-ragu
+              </button>
+
+              <button
+                id="btn-next"
+                onclick="navigateQuestion(1)"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-xs transition-colors text-sm"
+              >
+                Selanjutnya &gt;
+              </button>
+
+              <button
+                id="btn-finish"
+                onclick="confirmFinishQuiz()"
+                class="hidden bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2.5 rounded-xl shadow-xs transition-colors text-sm"
+              >
+                Selesai &amp; Kirim
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Navigation Grid -->
+          <div
+            class="lg:col-span-4 bg-white border border-slate-300 rounded-2xl p-6 shadow-xs"
+          >
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Navigasi Soal</h3>
+            <p class="text-xs text-slate-500 mb-4">
+              Klik nomor untuk berpindah soal secara langsung.
+            </p>
+
+            <div class="grid grid-cols-5 gap-2.5" id="number-grid">
+              <!-- Injected dynamically -->
+            </div>
+
+            <!-- Legend -->
+            <div
+              class="mt-6 pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-600"
+            >
+              <div class="flex items-center space-x-2">
+                <span
+                  class="w-3.5 h-3.5 bg-blue-600 rounded-xs inline-block"
+                ></span>
+                <span>Sudah Dijawab</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span
+                  class="w-3.5 h-3.5 bg-amber-400 rounded-xs inline-block"
+                ></span>
+                <span>Ragu-ragu</span>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span
+                  class="w-3.5 h-3.5 bg-slate-200 border border-slate-300 rounded-xs inline-block"
+                ></span>
+                <span>Belum Dijawab</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3.4: QUIZ POST-QUIZ RESULTS & DISCUSSION             -->
+      <!-- ========================================================= -->
+      <div
+        id="quiz-stage-4"
+        class="page-view hidden-view w-full max-w-3xl mx-auto py-6"
+      >
+        <!-- Result Summary Card -->
+        <div
+          class="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-md text-center mb-8"
+        >
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-slate-500"
+            >Hasil Kuis Selesai</span
+          >
+
+          <!-- Score Display Circle -->
+          <div class="my-6">
+            <div
+              id="score-badge"
+              class="w-36 h-36 mx-auto rounded-full border-4 border-blue-600 bg-blue-50 flex flex-col items-center justify-center shadow-inner"
+            >
+              <span class="text-xs text-slate-500 uppercase font-semibold"
+                >Skor Kamu</span
+              >
+              <span
+                id="final-score-text"
+                class="text-5xl font-black text-slate-900"
+                >80</span
+              >
+              <span class="text-xs text-slate-400">/ 100</span>
+            </div>
+          </div>
+
+          <!-- Feedback Message -->
+          <h2
+            id="feedback-headline"
+            class="text-2xl font-bold text-slate-900 mb-1"
+          >
+            Hebat! Kamu Lulus
+          </h2>
+          <p id="feedback-subtext" class="text-sm text-slate-600 mb-6">
+            Hasilmu telah memenuhi standar kelulusan KKM (75).
+          </p>
+
+          <!-- Detailed Breakdown Badges -->
+          <div class="grid grid-cols-2 max-w-xs mx-auto gap-4 mb-8">
+            <div
+              class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-emerald-800"
+            >
+              <span class="block text-xs uppercase font-medium">Benar</span>
+              <span id="count-correct" class="text-2xl font-bold">8</span>
+            </div>
+            <div
+              class="bg-rose-50 border border-rose-200 rounded-xl p-3 text-rose-800"
+            >
+              <span class="block text-xs uppercase font-medium">Salah</span>
+              <span id="count-incorrect" class="text-2xl font-bold">2</span>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <button
+              onclick="toggleDiscussion()"
+              class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm transition-all text-sm"
+            >
+              Lihat Pembahasan Soal
+            </button>
+            <button
+              onclick="restartQuiz()"
+              class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-6 py-3 rounded-xl transition-all text-sm"
+            >
+              Coba Lagi
+            </button>
+            <button
+              onclick="switchView('home')"
+              class="border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold px-6 py-3 rounded-xl transition-all text-sm"
+            >
+              Kembali ke Kamus
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Discussion Module -->
+        <div
+          id="discussion-box"
+          class="hidden bg-white border border-slate-300 rounded-2xl p-6 md:p-8 shadow-sm space-y-6"
+        >
+          <div
+            class="flex justify-between items-center border-b border-slate-100 pb-4"
+          >
+            <h3 class="text-xl font-bold text-slate-900">
+              Pembahasan Soal Kuis
+            </h3>
+            <span class="text-xs text-slate-500">Evaluasi Jawaban</span>
+          </div>
+
+          <div id="discussion-list" class="space-y-6">
+            <!-- Dynamic Discussion Render -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      id="main-footer"
+      class="w-full bg-[#cbd5e1] py-4 px-6 text-center text-slate-800 text-sm md:text-base mt-auto"
+    >
+      <p class="font-normal">Copyright © KamusCirebon.com</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      // ==========================================
+      // DATA STRUCTURES
+      // ==========================================
+      const dictionaryData = [
+        {
+          headword: "alang",
+          translation: "halang; rintang;",
+          entries: [
+            {
+              word: "ngolang-alangi",
+              definition:
+                "menghalangi; merintangi: sapa sing -- maksudmu?, siapa yang menghalangi maksudmu?;",
+            },
+            {
+              word: "dialangi",
+              definition:
+                "dihalangi; dihadang; dicegat : wong mlaku beli kena ==, orang berjalan tidak boleh dihalangi;",
+            },
+            {
+              word: "alang ujuré",
+              definition:
+                "tidak ada ujung pangkalnya : omongé langka ==, perkataannya tidak ada ujung pangkalnya",
+            },
+          ],
+        },
+        {
+          headword: "ari",
+          translation: "kalau; jika; apabila;",
+          entries: [
+            {
+              word: "ngari-ari",
+              definition:
+                "berharap-harap: aja ngari-ari bae, jangan berharap saja;",
+            },
+            {
+              word: "arian",
+              definition: "seandainya: arian sira teka, sengaja saya tunggu;",
+            },
+          ],
+        },
+        {
+          headword: "batur",
+          translation: "teman; kawan; orang lain;",
+          entries: [
+            {
+              word: "embatur",
+              definition:
+                "berteman: kita pengen embatur karo sira, saya ingin berteman dengan kamu;",
+            },
+            {
+              word: "batur sekasur",
+              definition: "istri / suami sendiri (kiasan);",
+            },
+          ],
+        },
+      ];
+
+      const quizQuestions = [
+        {
+          id: 1,
+          question: "Apa arti dari kata bahasa Cirebon 'alang'?",
+          options: [
+            "Halang / Rintang",
+            "Makan / Santap",
+            "Tidur / Istirahat",
+            "Lari / Cepat",
+          ],
+          correct: 0,
+          explanation:
+            "Kata 'alang' dalam bahasa Cirebon bermakna halang atau rintang, seperti pada bentukan kata 'ngolang-alangi' (menghalangi).",
+        },
+        {
+          id: 2,
+          question:
+            "Sapa sing -- maksudmu? Kata bentukan yang tepat untuk melengkapi kalimat tersebut adalah...",
+          options: ["Dialangi", "Ngolang-alangi", "Alang ujuré", "Kaelangan"],
+          correct: 1,
+          explanation:
+            "'Ngolang-alangi' berarti menghalangi atau merintangi seseorang.",
+        },
+        {
+          id: 3,
+          question:
+            "Kata 'batur' dalam kosakata Cirebon sehari-hari memiliki arti...",
+          options: ["Musuh", "Teman / Kawan", "Rumah", "Saudara tua"],
+          correct: 1,
+          explanation:
+            "'Batur' berarti teman atau kawan. Contoh: 'embatur' yang berarti berteman.",
+        },
+        {
+          id: 4,
+          question: "Apa makna dari kata 'ari' dalam kalimat 'ari sira teka'?",
+          options: ["Kemarin", "Besok", "Jika / Kalau", "Sekarang"],
+          correct: 2,
+          explanation:
+            "Kata 'ari' digunakan sebagai konjungsi syarat yang berarti 'jika' atau 'kalau'.",
+        },
+        {
+          id: 5,
+          question:
+            "Bebasan untuk kata 'mangan' (makan) yang lebih halus adalah...",
+          options: ["Turu", "Dahar / Nedha", "Lunga", "Balik"],
+          correct: 1,
+          explanation:
+            "'Dahar' atau 'nedha' merupakan ragam bebasan halus untuk kata kerja 'mangan' (makan).",
+        },
+        {
+          id: 6,
+          question:
+            "Ungkapan 'alang ujuré' biasanya digunakan untuk menggambarkan...",
+          options: [
+            "Perkataan yang tidak ada ujung pangkalnya",
+            "Jalan yang lurus",
+            "Pikiran yang jernih",
+            "Orang yang suka menolong",
+          ],
+          correct: 0,
+          explanation:
+            "'Alang ujuré' adalah kiasan untuk pembicaraan yang tidak menentu atau tidak ada ujung pangkalnya.",
+        },
+        {
+          id: 7,
+          question: "Kata 'reang' atau 'isun' dalam bahasa Cirebon berarti...",
+          options: ["Kamu", "Saya / Aku", "Mereka", "Kita"],
+          correct: 1,
+          explanation:
+            "'Isun' atau 'reang' adalah kata ganti orang pertama tunggal yang bermakna 'Saya' atau 'Aku'.",
+        },
+        {
+          id: 8,
+          question: "Apa arti dari kata 'sirna' atau 'langka'?",
+          options: ["Banyak", "Ada", "Tidak ada", "Selalu"],
+          correct: 2,
+          explanation: "'Langka' dalam bahasa Cirebon bermakna 'tidak ada'.",
+        },
+        {
+          id: 9,
+          question: "Manakah pasangan kata dan arti yang tepat di bawah ini?",
+          options: [
+            "Batur = Musuh",
+            "Wong = Orang",
+            "Lunga = Datang",
+            "Turu = Bekerja",
+          ],
+          correct: 1,
+          explanation: "Kata 'Wong' bermakna 'Orang' (contoh: Wong Cirebon).",
+        },
+        {
+          id: 10,
+          question:
+            "Kata 'sira' dalam tingkatan dialek Cirebon biasa digunakan untuk menyebut...",
+          options: ["Saya", "Kamu", "Beliau", "Kalian"],
+          correct: 1,
+          explanation:
+            "'Sira' bermakna 'Kamu' dalam tingkatan bahasa biasa/sedang.",
+        },
+      ];
+
+      // ==========================================
+      // APPLICATION STATE
+      // ==========================================
+      let currentQuestionIndex = 0;
+      let studentData = { name: "", class: "" };
+      let userAnswers = new Array(quizQuestions.length).fill(null);
+      let doubtStatus = new Array(quizQuestions.length).fill(false);
+      let timerInterval = null;
+      let timeRemainingSeconds = 15 * 60; // 15 minutes
+
+      // Switch between major views (SPA)
+      function switchView(viewName) {
+        const views = [
+          "home",
+          "dictionary",
+          "quiz-stage-1",
+          "quiz-stage-2",
+          "quiz-stage-3",
+          "quiz-stage-4",
+        ];
+        views.forEach((v) => {
+          const el =
+            document.getElementById(`view-${v}`) || document.getElementById(v);
+          if (el) el.classList.add("hidden-view");
+        });
+
+        const mainHeader = document.getElementById("main-header");
+        const mobileHeader = document.getElementById("mobile-header");
+        const topPolygon = document.getElementById("top-polygon");
+
+        // Hide main layout headers on Quiz CBT Mode
+        if (viewName.startsWith("quiz-stage-3")) {
+          mainHeader.classList.add("hidden");
+          mobileHeader.classList.add("hidden");
+          topPolygon.classList.add("hidden");
+        } else {
+          mainHeader.classList.remove("hidden");
+          mobileHeader.classList.remove("hidden");
+          topPolygon.classList.remove("hidden");
+        }
+
+        const targetView =
+          document.getElementById(`view-${viewName}`) ||
+          document.getElementById(viewName);
+        if (targetView) targetView.classList.remove("hidden-view");
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // Search logic for Kamus
+      function executeSearch(event, source) {
+        event.preventDefault();
+        let query = "";
+        if (source === "home") {
+          query = document.getElementById("search-input-home").value.trim();
+          document.getElementById("search-input-dict").value = query || "alang";
+        } else {
+          query = document.getElementById("search-input-dict").value.trim();
+          document.getElementById("search-input-home").value = query;
+        }
+
+        renderDictionaryResults(query.toLowerCase() || "alang");
+        switchView("dictionary");
+      }
+
+      function renderDictionaryResults(searchTerm) {
+        const container = document.getElementById("results-container");
+        const statsText = document.getElementById("search-stats-text");
+
+        statsText.innerText = `Showing 1 - 10 of 25169 results for word "${searchTerm}"`;
+        container.innerHTML = "";
+
+        let matchedData = dictionaryData.find(
+          (item) => item.headword === searchTerm,
+        );
+
+        for (let i = 0; i < 4; i++) {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white rounded-xl p-5 md:p-6 border border-slate-300 shadow-2xs space-y-2 text-slate-800 text-sm md:text-base leading-relaxed";
+
+          if (matchedData) {
+            card.innerHTML = `
+                        <p class="font-normal text-slate-900"><span class="italic font-normal">${matchedData.headword}</span> → ${matchedData.translation}</p>
+                        ${matchedData.entries
+                          .map(
+                            (e) => `
+                            <p class="text-slate-800">
+                                <span class="font-bold">${e.word}</span> ${e.definition}
+                            </p>
+                        `,
+                          )
+                          .join("")}
+                    `;
+          } else {
+            card.innerHTML = `
+                        <p class="font-normal text-slate-900"><span class="italic font-normal">${searchTerm}</span> → halang; rintang;</p>
+                        <p class="text-slate-800">
+                            <span class="font-bold">ngolang-alangi</span> menghalangi; merintangi: sapa sing -- maksudmu?, siapa yang menghalangi maksudmu?;
+                        </p>
+                        <p class="text-slate-800">
+                            <span class="font-bold">dialangi</span> dihalangi; dihadang; dicegat : wong mlaku beli kena ==, orang berjalan tidak boleh dihalangi;
+                        </p>
+                        <p class="text-slate-800">
+                            <span class="font-bold">alang ujuré</span> tidak ada ujung pangkalnya : omongé langka ==, perkataannya tidak ada ujung pangkalnya
+                        </p>
+                    `;
+          }
+          container.appendChild(card);
+        }
+      }
+
+      // Quiz Gate Verification (Stage 1)
+      function startQuizModule() {
+        switchView("quiz-stage-1");
+      }
+
+      function verifyQuizCode(event) {
+        event.preventDefault();
+        const codeInput = document
+          .getElementById("quiz-code-input")
+          .value.trim()
+          .toUpperCase();
+        const errorMsg = document.getElementById("gate-error");
+
+        if (codeInput === "CIREBON7A" || codeInput === "KUIS1") {
+          errorMsg.classList.add("hidden");
+          switchView("quiz-stage-2");
+        } else {
+          errorMsg.classList.remove("hidden");
+        }
+      }
+
+      // Quiz Pre-Quiz Identity Submission (Stage 2)
+      function startQuizExecution(event) {
+        event.preventDefault();
+        const name = document.getElementById("student-name").value.trim();
+        const cls = document.getElementById("student-class").value.trim();
+
+        if (!name || !cls) return;
+
+        studentData.name = name;
+        studentData.class = cls;
+
+        document.getElementById("student-info-display").innerText =
+          `Siswa: ${name} (${cls})`;
+
+        // Reset States
+        currentQuestionIndex = 0;
+        userAnswers = new Array(quizQuestions.length).fill(null);
+        doubtStatus = new Array(quizQuestions.length).fill(false);
+        timeRemainingSeconds = 15 * 60;
+
+        switchView("quiz-stage-3");
+        renderCBTQuestion();
+        renderNumberGrid();
+        startTimer();
+      }
+
+      // Timer Execution
+      function startTimer() {
+        clearInterval(timerInterval);
+        const timerDisplay = document.getElementById("quiz-timer");
+        const timerBox = document.getElementById("timer-box");
+
+        timerInterval = setInterval(() => {
+          timeRemainingSeconds--;
+
+          if (timeRemainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            finishQuiz();
+            return;
+          }
+
+          const minutes = Math.floor(timeRemainingSeconds / 60);
+          const seconds = timeRemainingSeconds % 60;
+          timerDisplay.innerText = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+
+          // Turn red if less than 2 minutes (120 seconds)
+          if (timeRemainingSeconds < 120) {
+            timerBox.classList.add(
+              "bg-rose-100",
+              "border-rose-300",
+              "text-rose-700",
+            );
+            timerDisplay.classList.add("text-rose-700");
+          } else {
+            timerBox.classList.remove(
+              "bg-rose-100",
+              "border-rose-300",
+              "text-rose-700",
+            );
+            timerDisplay.classList.remove("text-rose-700");
+          }
+        }, 1000);
+      }
+
+      // Render Current Question in CBT
+      function renderCBTQuestion() {
+        const q = quizQuestions[currentQuestionIndex];
+
+        // Progress Indicators
+        document.getElementById("question-progress-label").innerText =
+          `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+        const percent = Math.round(
+          ((currentQuestionIndex + 1) / quizQuestions.length) * 100,
+        );
+        document.getElementById("question-progress-percent").innerText =
+          `${percent}%`;
+        document.getElementById("progress-bar-fill").style.width =
+          `${percent}%`;
+
+        // Question Box
+        document.getElementById("current-question-num").innerText =
+          `Pertanyaan No. ${currentQuestionIndex + 1}`;
+        document.getElementById("question-text").innerText = q.question;
+
+        // Doubt Indicator
+        const raguBadge = document.getElementById("ragu-indicator");
+        if (doubtStatus[currentQuestionIndex]) {
+          raguBadge.classList.remove("hidden");
+        } else {
+          raguBadge.classList.add("hidden");
+        }
+
+        // Options List
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        const optionLabels = ["A", "B", "C", "D"];
+        q.options.forEach((optText, optIdx) => {
+          const isSelected = userAnswers[currentQuestionIndex] === optIdx;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => selectOption(optIdx);
+
+          btn.className = `w-full flex items-center p-4 rounded-xl border text-left font-medium transition-all ${
+            isSelected
+              ? "bg-blue-50 border-blue-600 text-blue-900 ring-2 ring-blue-500/20"
+              : "bg-white border-slate-300 hover:bg-slate-50 text-slate-800"
+          }`;
+
+          btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs mr-3.5 ${
+                      isSelected
+                        ? "bg-blue-600 text-white"
+                        : "bg-slate-100 text-slate-700 border border-slate-300"
+                    }">${optionLabels[optIdx]}</span>
+                    <span class="text-sm md:text-base">${optText}</span>
+                `;
+
+          optionsContainer.appendChild(btn);
+        });
+
+        // Nav Buttons visibility
+        document.getElementById("btn-prev").disabled =
+          currentQuestionIndex === 0;
+        document.getElementById("btn-prev").style.opacity =
+          currentQuestionIndex === 0 ? "0.5" : "1";
+
+        const nextBtn = document.getElementById("btn-next");
+        const finishBtn = document.getElementById("btn-finish");
+
+        if (currentQuestionIndex === quizQuestions.length - 1) {
+          nextBtn.classList.add("hidden");
+          finishBtn.classList.remove("hidden");
+        } else {
+          nextBtn.classList.remove("hidden");
+          finishBtn.classList.add("hidden");
+        }
+
+        renderNumberGrid();
+      }
+
+      // Option Selection
+      function selectOption(optIndex) {
+        userAnswers[currentQuestionIndex] = optIndex;
+        renderCBTQuestion();
+        renderNumberGrid();
+      }
+
+      // Toggle Doubt Status
+      function toggleDoubt() {
+        doubtStatus[currentQuestionIndex] = !doubtStatus[currentQuestionIndex];
+        renderCBTQuestion();
+        renderNumberGrid();
+      }
+
+      // Move Question
+      function navigateQuestion(step) {
+        const target = currentQuestionIndex + step;
+        if (target >= 0 && target < quizQuestions.length) {
+          currentQuestionIndex = target;
+          renderCBTQuestion();
+        }
+      }
+
+      function jumpToQuestion(idx) {
+        currentQuestionIndex = idx;
+        renderCBTQuestion();
+      }
+
+      // Render Sidebar Number Grid
+      function renderNumberGrid() {
+        const grid = document.getElementById("number-grid");
+        grid.innerHTML = "";
+
+        quizQuestions.forEach((_, idx) => {
+          const isCurrent = idx === currentQuestionIndex;
+          const isAnswered = userAnswers[idx] !== null;
+          const isDoubtful = doubtStatus[idx];
+
+          let bgClass = "bg-slate-100 border-slate-300 text-slate-700";
+
+          if (isDoubtful) {
+            bgClass = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
+          } else if (isAnswered) {
+            bgClass = "bg-blue-600 text-white border-blue-600 font-bold";
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => jumpToQuestion(idx);
+          btn.className = `w-10 h-10 rounded-lg text-xs font-bold border flex items-center justify-center transition-all ${bgClass} ${
+            isCurrent
+              ? "ring-2 ring-offset-1 ring-slate-900 scale-105"
+              : "hover:opacity-80"
+          }`;
+          btn.innerText = idx + 1;
+
+          grid.appendChild(btn);
+        });
+      }
+
+      function confirmFinishQuiz() {
+        const unanswered = userAnswers.filter((a) => a === null).length;
+        let msg = "Apakah kamu yakin ingin menyelesaikan kuis?";
+        if (unanswered > 0) {
+          msg = `Masih ada ${unanswered} soal yang belum dijawab. Yakin ingin menyelesaikan kuis?`;
+        }
+
+        if (confirm(msg)) {
+          finishQuiz();
+        }
+      }
+
+      function finishQuiz() {
+        clearInterval(timerInterval);
+
+        // Calculate Score
+        let correctCount = 0;
+        quizQuestions.forEach((q, idx) => {
+          if (userAnswers[idx] === q.correct) {
+            correctCount++;
+          }
+        });
+
+        const totalScore = Math.round(
+          (correctCount / quizQuestions.length) * 100,
+        );
+        const incorrectCount = quizQuestions.length - correctCount;
+
+        // Render Post Quiz Screen
+        document.getElementById("final-score-text").innerText = totalScore;
+        document.getElementById("count-correct").innerText = correctCount;
+        document.getElementById("count-incorrect").innerText = incorrectCount;
+
+        const badge = document.getElementById("score-badge");
+        const headline = document.getElementById("feedback-headline");
+        const subtext = document.getElementById("feedback-subtext");
+
+        if (totalScore >= 75) {
+          headline.innerText = "Hebat! Kamu Lulus";
+          headline.className = "text-2xl font-bold text-emerald-600 mb-1";
+          subtext.innerText =
+            "Selamat, hasil pekerjaanmu melampaui batas nilai KKM (75).";
+          badge.className =
+            "w-36 h-36 mx-auto rounded-full border-4 border-emerald-500 bg-emerald-50 flex flex-col items-center justify-center shadow-inner";
+        } else {
+          headline.innerText = "Ayo Coba Lagi!";
+          headline.className = "text-2xl font-bold text-amber-600 mb-1";
+          subtext.innerText =
+            "Nilaimu belum mencapai batas KKM (75). Pelajari pembahasan dan coba kembali.";
+          badge.className =
+            "w-36 h-36 mx-auto rounded-full border-4 border-amber-500 bg-amber-50 flex flex-col items-center justify-center shadow-inner";
+        }
+
+        renderDiscussion();
+        switchView("quiz-stage-4");
+      }
+
+      function toggleDiscussion() {
+        const box = document.getElementById("discussion-box");
+        box.classList.toggle("hidden");
+        if (!box.classList.contains("hidden")) {
+          box.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+
+      function renderDiscussion() {
+        const list = document.getElementById("discussion-list");
+        list.innerHTML = "";
+
+        quizQuestions.forEach((q, idx) => {
+          const userAns = userAnswers[idx];
+          const isCorrect = userAns === q.correct;
+          const optionLabels = ["A", "B", "C", "D"];
+
+          const item = document.createElement("div");
+          item.className = `p-4 md:p-5 rounded-xl border text-sm space-y-2 ${
+            isCorrect
+              ? "bg-emerald-50/50 border-emerald-200"
+              : "bg-rose-50/50 border-rose-200"
+          }`;
+
+          item.innerHTML = `
+                    <div class="flex items-center justify-between font-bold">
+                        <span class="${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+                            No. ${idx + 1} - ${isCorrect ? "✓ Benar" : "✗ Salah"}
+                        </span>
+                        <span class="text-xs text-slate-500">Kunci: Option ${optionLabels[q.correct]}</span>
+                    </div>
+                    <p class="font-medium text-slate-900">${q.question}</p>
+                    <div class="text-xs space-y-1 pt-1 text-slate-700">
+                        <p>Jawabanmu: <span class="font-bold">${userAns !== null ? optionLabels[userAns] + ". " + q.options[userAns] : "Belum Dijawab"}</span></p>
+                        <p>Jawaban Benar: <span class="font-bold text-emerald-700">${optionLabels[q.correct]}. ${q.options[q.correct]}</span></p>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg border border-slate-200 text-xs text-slate-600 mt-2">
+                        <span class="font-bold text-slate-800">Pembahasan:</span> ${q.explanation}
+                    </div>
+                `;
+
+          list.appendChild(item);
+        });
+      }
+
+      function restartQuiz() {
+        switchView("quiz-stage-2");
+      }
+
+      // On Initialization
+      window.onload = function () {
+        renderDictionaryResults("alang");
+      };
+    </script>
+  </body>
+</html>
