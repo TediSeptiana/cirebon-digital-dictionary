@@ -1,0 +1,41 @@
+id_kandidat,tema,konsep_indonesia,lema_cirebon,makna_dari_csv,contoh_cirebon,terjemahan_contoh,headword_asal,relation,status_seleksi,status_validasi_bahasa,status_contoh,catatan
+"KHS-001","Kekerabatan","Adik","adi","adik","jumlah -- nira ana loro","jumlah adikmu ada dua","adi",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-002","Kekerabatan","Anak","anak","anak","kawin wis suwé tapi durung duwé --,","kawin sudah lama, tetapi belum punya anak","anak",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-003","Kekerabatan","Asuh","momong","pelihara; asuh;",,,"momong",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-004","Kekerabatan","Ayah","rama","ayah;",,,"rama",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-005","Kekerabatan","Ayah","romo","ayah","kang Mas ditimbali --","kakak dipanggil ayah","romo",,"terpilih","belum_divalidasi","belum_diperiksa","Padanan Indonesia sama dengan lema lain; hubungan belum diverifikasi."
+"KHS-006","Kekerabatan","Ayah; Kakek","abah","ayah; kakek","-- Umar siweg lenggih teng ajenge griya; -- lagi gering ning umah","Pak Umar sedang duduk di depan rumah; kakek sedang sakit di rumah sakit","abah",,"terpilih","perlu_verifikasi","perlu_cek_sumber","Headword sama memiliki dua makna tercatat; hubungan makna belum diverifikasi. Pada makna kakek ada perbedaan keterangan tempat: `ning umah` vs `di rumah sakit`."
+"KHS-007","Kekerabatan","Bayi","bayi","bayi","ari péngén nyusu, nangis,","kalau bayi ingin menyusu, menangis","bayi",,"terpilih","belum_divalidasi","perlu_cek_sumber","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan."
+"KHS-008","Kekerabatan","Bertemu","panggih","bertemu","sampun -- dereng?","sudah bertemu belum?","panggih",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-009","Kekerabatan","Bertemu","pendak","berjumpa","kula dereng -- sareng ipuné","saya belum berjumpa dengan ibunya","pendak",,"terpilih","perlu_verifikasi","belum_diperiksa","Kolom form berisi `pendak berjumpa`; perlu cek sumber."
+"KHS-010","Kekerabatan","Cucu","putu","cucu","pa Soma wis dué --","Pak Soma sudah mempunyai cucu","putu",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-011","Kekerabatan","Guru","guru","guru; pengajar; pendidik","-- isun ayu pisan","guru saya cantik sekali","guru",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-012","Kekerabatan","Ibu","emak","ibu","-- sira lunga ning endih?","ibumu pergi ke mana?","emak",,"terpilih","perlu_verifikasi","belum_diperiksa","Padanan Indonesia sama; hubungan belum diverifikasi."
+"KHS-013","Kekerabatan","Ibu","embok","ibu","-- Siti miyong pasar","Ibu Siti pergi ke pasar","embok",,"terpilih","perlu_verifikasi","perlu_cek_sumber","Padanan Indonesia sama; hubungan belum diverifikasi. Pasangan contoh turunan `emboke` perlu diperiksa."
+"KHS-014","Kekerabatan","Ibu","ibu","ibu","sayang pisan ning isun,","ibu sayang sekali kepadaku","ibu",,"terpilih","belum_divalidasi","perlu_cek_sumber","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan."
+"KHS-015","Kekerabatan","Ibu","mbok","ibu","-- Sari dagang bubur","Ibu Sari berdagang bubur","mbok",,"terpilih","perlu_verifikasi","belum_diperiksa","Padanan Indonesia sama; hubungan belum diverifikasi."
+"KHS-016","Kekerabatan","Istri","rabi","istri;",,,"rabi",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-017","Kekerabatan","Kakak","kakang","kakak","isun lagi ujian","kakak saya sedang ujian","kakang",,"terpilih","belum_divalidasi","perlu_cek_sumber","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan."
+"KHS-018","Kekerabatan","Kakek","aba","kakek","-- lagi gering ning umah sakit","kakek sedang sakit di rumah sakit","aba",,"terpilih","belum_divalidasi","belum_diperiksa","Padanan Indonesia sama dengan lema lain; hubungan belum diverifikasi."
+"KHS-019","Kekerabatan","Kakek","babah","kakek","isun lagi ning mesjid","kakek saya sedang di mesjid","babah",,"terpilih","perlu_verifikasi","perlu_cek_sumber","Padanan Indonesia sama; hubungan belum diverifikasi. Lema/subjek tidak tampak pada contoh, muncul pada terjemahan."
+"KHS-020","Kekerabatan","Kakek; Nenek","embah","kakek; nenek","wis tua","kakek sudah tua","embah",,"terpilih","perlu_verifikasi","perlu_cek_sumber","Makna mencakup kakek; nenek. Contoh tidak memuat subjek; perlu cek sumber."
+"KHS-021","Kekerabatan","Keponakan","keponakan","keponakan","== kula masih alit; == isun dina iki kawin","keponakan saya masih kecil; keponakan saya hari ini menikah","keponakan",,"terpilih","belum_divalidasi","belum_diperiksa","Dua record makna sama, contoh berbeda; tidak dihitung sebagai dua lema unik."
+"KHS-022","Kekerabatan","Laki-laki","lanang","laki-laki","anak -- kakang isun arep disunati","anak laki-laki kakak saya akan dikhitan","lanang",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-023","Kekerabatan","Layan","laden","layan;",,,"laden",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-024","Kekerabatan","Membantu","bantu","bantu","aja dolanan baé, -- mimi ning pawon,","jangan main saja, bantu ibu di dapur;","bantu",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-025","Kekerabatan","Menantu","mantu","mantu;",,,"mantu",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-026","Kekerabatan","Mengajak","ngejak","mengajak","si Badri teka -- mancing","Badri datang mengajak mengail","ngejak",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-027","Kekerabatan","Merawat","rawat","urus;",,,"rawat",,"terpilih","belum_divalidasi","tidak_ada_contoh","Arti tersedia; contoh kosong."
+"KHS-028","Kekerabatan","Murid","murid","murid; siswa","Ani -- kelas telu","Ani murid kelas tiga","murid",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-029","Kekerabatan","Nenek","moyang","nenek","-- bangsa Indonesia itu dari Cina Selatan",,"moyang",,"terpilih","belum_divalidasi","perlu_cek_sumber","`example_indonesia` kosong."
+"KHS-030","Kekerabatan","Orang","wong","orang","-- tua sopo kang mulih","orang tua siapa yang pulang","wong",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-031","Kekerabatan","Paman","mamang","paman","-- nembé teka sing Bali","Paman baru datang dari Bali","mamang",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-032","Kekerabatan","Perempuan","wadon","perempuan","akeh wong -- ning pasar","banyak orang perempuan di pasar","wadon",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-033","Kekerabatan","Saudara","saderek","saudara","Si Inu -- isun","si Inu saudara saya","saderek",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-034","Kekerabatan","Saudara","sanak","saudara","simbah -- eyang kakang","nenek saudaranya kakek","sanak",,"terpilih","perlu_verifikasi","belum_diperiksa","Padanan Indonesia sama; hubungan belum diverifikasi."
+"KHS-035","Kekerabatan","Suami","laki","suami","isun pengen due -- wong Bandung","saya ingin mempunyai suami orang Bandung","laki",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-036","Kekerabatan","Teman","batur","teman; kawan","ning kéné akéh -,","di sini banyak teman;","batur",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-037","Kekerabatan","Teman","sahabat","teman","Si Amir -- Si Badu","si Amir teman si Badu","sahabat",,"terpilih","perlu_verifikasi","belum_diperiksa","Padanan Indonesia sama; hubungan belum diverifikasi."
+"KHS-038","Kekerabatan","Tetangga","tangga","tetangga","wis ngomong-ngomong ning --","sudah bicara-bicara dengan tetangga","tangga",,"terpilih","belum_divalidasi","belum_diperiksa",
+"KHS-039","Kekerabatan","Wanita","estri","wanita","bocah -- aja genjen","anak wanita jangan genit;","estri",,"terpilih","belum_divalidasi","belum_diperiksa","Ada record derived `estri` bermakna “dijadikan istri”."
+"CAD-001","Kekerabatan","Belum dipastikan; jangan pastikan “ayah” dari terjemahan contoh","bapa",,"-- lagi lunga","Bapak sedang pergi","bapa",,"cadangan","belum_divalidasi","belum_diperiksa","Meaning kosong dan form berbeda dari headword. Konsep “ayah” tidak dipastikan hanya dari terjemahan contoh. Ditangguhkan sebagai cadangan; tidak dihitung sebagai lema terpilih."

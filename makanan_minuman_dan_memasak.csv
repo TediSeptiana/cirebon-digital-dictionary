@@ -1,0 +1,53 @@
+id_kandidat,tema,konsep_indonesia,lema_cirebon,makna_dari_csv,contoh_cirebon,terjemahan_contoh,headword_asal,relation,status_seleksi,status_validasi_bahasa,status_contoh,catatan
+MMM-001,"Makanan, minuman, dan memasak",air,banyu,air,"-- kanggo nginum sing bersih,",air untuk minum yang bersih;,banyu,,terpilih,belum_divalidasi,belum_diperiksa,Air; minuman/bahan.
+MMM-002,"Makanan, minuman, dan memasak",alat makan,ajang,piring tempat makan,sira arep mangan wis njukut -- durung?,kamu mau makan sudah mengambil piring belum?,ajang,,terpilih,belum_divalidasi,belum_diperiksa,Alat makan.
+MMM-003,"Makanan, minuman, dan memasak",alat masak,alu,alu (alat untuk menumbuk padi),nutu pari kudu karo --,menumbuk padi harus dengan alu,alu,,terpilih,belum_divalidasi,belum_diperiksa,Alat masak/pengolah padi.
+MMM-004,"Makanan, minuman, dan memasak",alat mengambil air,timba,timba,mama lagi -- banyu,bapak sedang menimba air,timba,,terpilih,perlu_verifikasi,perlu_cek_sumber,"Perlu periksa klasifikasi benda/tindakan; makna CSV hanya `timba`, contoh memakai `menimba`."
+MMM-005,"Makanan, minuman, dan memasak",bahan,asem,asam,-- rasé kecut,asam rasanya masam,asem,,terpilih,belum_divalidasi,belum_diperiksa,Bahan/rasa asam.
+MMM-006,"Makanan, minuman, dan memasak",bahan,bawang,bawang,"Pak Mardi nandur -- abang,",Pak Mardi menanam bawang merah;,bawang,,terpilih,belum_divalidasi,belum_diperiksa,Bahan.
+MMM-007,"Makanan, minuman, dan memasak",bahan,beras,beras,Indramayu iku kutha --,Indramayu itu kota beras,beras,,terpilih,belum_divalidasi,belum_diperiksa,Bahan pokok.
+MMM-008,"Makanan, minuman, dan memasak",bahan,gabah,padi,wong tani ngepe --,orang tani menjemur padi,gabah,,terpilih,belum_divalidasi,belum_diperiksa,Bahan.
+MMM-009,"Makanan, minuman, dan memasak",bahan,klapa,kelapa,wiwitan -- kuen tuwoé gembel pisan,pohon kelapa itu buahnya lebat sekali,klapa,,terpilih,belum_divalidasi,belum_diperiksa,Bahan/buah.
+MMM-010,"Makanan, minuman, dan memasak",bahan,santen,santen;,,,santen,,terpilih,belum_divalidasi,tidak_ada_contoh,Bahan; contoh utama tidak ada.
+MMM-011,"Makanan, minuman, dan memasak",bahan,tepung,tepung,iki -- enggo apa,ini tepung untuk apa,tepung,,terpilih,belum_divalidasi,belum_diperiksa,Bahan.
+MMM-012,"Makanan, minuman, dan memasak",bahan,trasi,terasi,ibu tuku --,ibu membeli terasi,trasi,,terpilih,belum_divalidasi,belum_diperiksa,Bahan.
+MMM-013,"Makanan, minuman, dan memasak",bumbu,rempah,bumbu;,,,rempah,,terpilih,belum_divalidasi,tidak_ada_contoh,Bumbu; contoh utama tidak ada.
+MMM-014,"Makanan, minuman, dan memasak",buah,kates,pepaya,"wiwitan -- ning arep umah, manis pisan","pohon pepaya yang di depan rumah, manis sekali",kates,,terpilih,belum_divalidasi,belum_diperiksa,Buah.
+MMM-015,"Makanan, minuman, dan memasak",buah,pelem,mangga,ana kang turu ning esore -- atawa ning esore blimbing,ada yang tidur di bawah pohon mangga atau di bawah pohon belimbing,pelem,,terpilih,belum_divalidasi,belum_diperiksa,Buah.
+MMM-016,"Makanan, minuman, dan memasak",cabai,rawit,cabe,basoné aja enggo --,basonya jangan pakai cabe,rawit,,terpilih,belum_divalidasi,belum_diperiksa,Cabai/bahan.
+MMM-017,"Makanan, minuman, dan memasak",dandang,dangdang,perluk besar untuk mengukus nasi,mbahé arep tuku --,kakeknya akan membeli dandang,dangdang,,terpilih,belum_divalidasi,belum_diperiksa,Alat masak/dandang.
+MMM-018,"Makanan, minuman, dan memasak",dapur,dapur,dapur,,,dapur,,terpilih,belum_divalidasi,tidak_ada_contoh,Tempat memasak; contoh tidak ada.
+MMM-019,"Makanan, minuman, dan memasak",ikan,grame,ikan gurame,iwak -- enak rasané,ikan gurame enak rasanya,grame,,terpilih,belum_divalidasi,belum_diperiksa,Ikan.
+MMM-020,"Makanan, minuman, dan memasak",ikan,iwak,ikan,"mangané lawu -- ayam,",makannya dengan ikan ayam,iwak,,terpilih,perlu_verifikasi,perlu_cek_sumber,Perlu periksa teks contoh/terjemahan `lawu -- ayam`; jangan diperbaiki.
+MMM-021,"Makanan, minuman, dan memasak",ikan,petek,petek,mangane bari iwak --,makannya dengan ikan petek,petek,,terpilih,perlu_verifikasi,perlu_cek_sumber,Form di CSV `petek petek`; perlu periksa.
+MMM-022,"Makanan, minuman, dan memasak",ikan,teri,teri,isun doyan iwak --,saya suka makan ikan teri,teri,,terpilih,belum_divalidasi,belum_diperiksa,Ikan.
+MMM-023,"Makanan, minuman, dan memasak",lauk,lawuh,lauk-pauk,dina kien -- iwak ayam,hari ini lauknya daging ayam,lawuh,,terpilih,belum_divalidasi,belum_diperiksa,Lauk.
+MMM-024,"Makanan, minuman, dan memasak",makan,dahar,makan,wingi -- teng restoran sareng rencang-rencang,kemarin makan di restoran bersama teman-teman,¹dahar,,terpilih,belum_divalidasi,belum_diperiksa,"Record terpisah dari ²dahar; untuk hitungan unik, dahar = 1."
+MMM-025,"Makanan, minuman, dan memasak",makan,dahar,(halus) makan,punapa?,makannya dengan apa?,²dahar,,terpilih,belum_divalidasi,perlu_cek_sumber,Record terpisah dari ¹dahar; contoh tidak dipindahkan. Contoh `punapa?` dan terjemahan asli; perlu cek sumber; jangan dilengkapi dengan tebakan.
+MMM-026,"Makanan, minuman, dan memasak",makanan,kupat,ketupat,baka raya wong-wong umumé pada gawé --,kalau hari raya (lebaran) orang-orang pada umumnya membuat ketupat,kupat,,terpilih,belum_divalidasi,belum_diperiksa,Makanan.
+MMM-027,"Makanan, minuman, dan memasak",makanan,tumpeng,tumpeng,Ani lagi gawe sega --,Ani sedang membuat nasi tumpeng,tumpeng,,terpilih,belum_divalidasi,belum_diperiksa,Makanan.
+MMM-028,"Makanan, minuman, dan memasak",makanan pokok,sega,nasi,Ahmad tuku -- ning warung,Ahmad membeli nasi di warung,sega,,terpilih,belum_divalidasi,belum_diperiksa,Makanan pokok/nasi.
+MMM-029,"Makanan, minuman, dan memasak",makanan pokok,sekul,nasi;,,,sekul,,terpilih,belum_divalidasi,tidak_ada_contoh,Nasi; contoh utama tidak ada.
+MMM-030,"Makanan, minuman, dan memasak",makanan pokok,uduk,sega - é nasi uduk :,== enak beli !,nasi uduknya enak tidak!,uduk,,terpilih,perlu_verifikasi,perlu_cek_sumber,Teks asli tidak konsisten; simpan apa adanya. Pertahankan meaning dan contoh; jangan menyusun ulang fragmen.
+MMM-031,"Makanan, minuman, dan memasak",mencuci beras,mesusi,mencuci beras,Minah lagi -- ning sumur,Minah sedang mencuci beras di sumur,mesusi,,terpilih,belum_divalidasi,belum_diperiksa,Tindakan mencuci beras.
+MMM-032,"Makanan, minuman, dan memasak",menggoreng,goreng,goreng,,,goreng,,terpilih,belum_divalidasi,tidak_ada_contoh,Tindakan menggoreng; contoh utama tidak ada.
+MMM-033,"Makanan, minuman, dan memasak",merebus,godog,masak; rebus,mimi lagi -- campu,ibu sedang merebus singkong,godog,,terpilih,belum_divalidasi,belum_diperiksa,Tindakan memasak/merebus.
+MMM-034,"Makanan, minuman, dan memasak",minuman,bandrék,bandrek,"Ina lagi nginum wédang -,",Ina sedang minum bandrek;,bandrék,,terpilih,belum_divalidasi,belum_diperiksa,Minuman.
+MMM-035,"Makanan, minuman, dan memasak",minuman,jamu,jamu;,,,jamu,,terpilih,belum_divalidasi,tidak_ada_contoh,"Minuman/jamu; contoh utama tidak ada. Masalah bentuk terkait `jamu kuat` (meaning `kuat`, contoh `kuat jamu kuat`, terjemahan kosong) tidak digunakan untuk mengisi contoh utama jamu."
+MMM-036,"Makanan, minuman, dan memasak",minuman,limun,limun,-- iku minuman sing enak,limun itu minuman yang enak,limun,,terpilih,belum_divalidasi,belum_diperiksa,Minuman.
+MMM-037,"Makanan, minuman, dan memasak",minuman,susu,susu,bayiné nangis baé péngén minum --,bayinya menangis saja ingin minum susu,susu,,terpilih,belum_divalidasi,belum_diperiksa,Minuman/bahan.
+MMM-038,"Makanan, minuman, dan memasak",minuman,wedang,minuman,,,wedang,,terpilih,belum_divalidasi,tidak_ada_contoh,Record makna `minuman`; dipisah dari record makna `minum`.
+MMM-039,"Makanan, minuman, dan memasak",minum,wedang,minum,bapa lagi ==,bapak sedang minum,wedang,,terpilih,belum_divalidasi,belum_diperiksa,Record makna `minum`; contoh tidak dipindahkan ke record `minuman`.
+MMM-040,"Makanan, minuman, dan memasak",pisau,lading,pisau,landep pisan -- pavon iku,tajam sekali pisau dapur itu,lading,,terpilih,belum_divalidasi,belum_diperiksa,Alat masak/pisau.
+MMM-041,"Makanan, minuman, dan memasak",sambal,sambel,sambal,,,sambel,,terpilih,belum_divalidasi,tidak_ada_contoh,Sambal; contoh utama tidak ada.
+MMM-042,"Makanan, minuman, dan memasak",sayur,bayem,bayam,"akéh pitaminé,",bayam banyak vitaminnya,bayem,,terpilih,perlu_verifikasi,perlu_cek_sumber,Contoh Cirebon tidak memuat lema `bayem`; simpan teks asli.
+MMM-043,"Makanan, minuman, dan memasak",sayur,encung,1 sayuran; 2 terong,Jendol kedoyanané --,Jendol kesukaannya terong,encung,,terpilih,perlu_verifikasi,perlu_cek_sumber,Penomoran makna dipertahankan dari sumber; tidak menentukan makna utama.
+MMM-044,"Makanan, minuman, dan memasak",sayur,ketewel,nangka muda,-- enake kanggo digawé jangan,nangka muda enak dibuat sayur,ketewel,,terpilih,belum_divalidasi,belum_diperiksa,Bahan sayur.
+MMM-045,"Makanan, minuman, dan memasak",sayur,sayur,sayur,mangane kudu akèh --,makannya harus banyak sayur,sayur,,terpilih,belum_divalidasi,belum_diperiksa,Sayur.
+MMM-046,"Makanan, minuman, dan memasak",seafood,cumi-cumi,cumi-cumi,urip ning laut,cumi-cumi hidup di laut,cumi-cumi,,terpilih,perlu_verifikasi,perlu_cek_sumber,Contoh Cirebon tidak memuat lema `cumi-cumi`; simpan teks asli.
+MMM-047,"Makanan, minuman, dan memasak",seafood,udang,udang,arep tuku -- ning pasar,mau membeli udang di pasar,udang,,terpilih,belum_divalidasi,belum_diperiksa,Seafood.
+MMM-048,"Makanan, minuman, dan memasak",wadah air,kendi,tempat banyu,tempat air,,kendi,,terpilih,perlu_verifikasi,perlu_cek_sumber,Teks asli `example_cirebon` = `tempat air`; `example_indonesia` kosong. Pertahankan meaning `tempat banyu`.
+MMM-049,"Makanan, minuman, dan memasak",wadah makanan,bakul,tempat nasi,"-- iku digawé kaya piring,",bakul itu dibuat seperti piring;,¹bakul,,terpilih,belum_divalidasi,belum_diperiksa,Wadah makanan. lema_cirebon = bakul; headword_asal = ¹bakul; jangan memasukkan ²bakul.
+MMM-050,"Makanan, minuman, dan memasak",,kacang,,isun nandur -- ning tengah sawah,saya menanam kacang di tengah sawah,kacang,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong di CSV.
+MMM-051,"Makanan, minuman, dan memasak",,kentang,,kula wau enjing dahar --,saya tadi pagi makan kentang,kentang,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong di CSV.
+MMM-052,"Makanan, minuman, dan memasak",,kangkung,,,,kangkung,,cadangan,belum_divalidasi,tidak_ada_contoh,Meaning kosong di CSV. Ada record derived `kangkunge`; tidak dihitung sebagai lema utama.

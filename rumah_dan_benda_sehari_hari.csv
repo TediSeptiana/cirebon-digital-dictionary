@@ -1,0 +1,61 @@
+id_kandidat,tema,konsep_indonesia,lema_cirebon,makna_dari_csv,contoh_cirebon,terjemahan_contoh,headword_asal,relation,status_seleksi,status_validasi_bahasa,status_contoh,catatan
+RBS-001,Rumah dan benda sehari-hari,alu,alu,alu (alat untuk menumbuk padi),nutu pari kudu karo --,menumbuk padi harus dengan alu,alu,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-002,Rumah dan benda sehari-hari,bak,bak,bak,Ang Mul arep adus ning --,Kak Mul mau mandi di bak,¹bak,,terpilih,belum_divalidasi,belum_diperiksa,Headword bernomor; ²bak tidak disertakan.
+RBS-003,Rumah dan benda sehari-hari,bangku,bangku,bangku,-- iki kemot wong loro,bangku ini muat dua orang,bangku,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-004,Rumah dan benda sehari-hari,bantal,bantal,bantal,baka turu kudu nganggo --,kalau tidur harus memakai bantal,bantal,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-005,Rumah dan benda sehari-hari,ban,ban,ban,ning Bogor ana pabrik --,di Bogor ada pabrik ban,ban,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-006,Rumah dan benda sehari-hari,cawan tempat cuci tangan,kobok,cawan tempat cuci tangan,baka arep mangan wis diingin ning --,kalua mai makan harus mencuci tangan dulu di cawan,kobok,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-007,Rumah dan benda sehari-hari,cermin,cermin,kaca untuk bersolek; cermin,dandané ning arep --,bersoleknya di muka cermin,cermin,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-008,Rumah dan benda sehari-hari,dapur,dapur,dapur,,,dapur,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia; tidak menggugurkan entri karena makna ada.
+RBS-009,Rumah dan benda sehari-hari,dinding,tembok,dinding,gambar ana ning -- umah,gambarnya ada di dinding rumah,tembok,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-010,Rumah dan benda sehari-hari,dipan,dipan,tempat tidur; dipan,lagi gawé--,sedang membuat dipan,dipan,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-011,Rumah dan benda sehari-hari,dipan/tempat,baké,dipan; tempat,"kita duwé -- kemot wong telu,",dipan saya muat tiga orang;,baké,,terpilih,perlu_verifikasi,belum_diperiksa,Makna dan hubungan dengan balé-balé belum diverifikasi; bentuk terkait balé-balé tidak disertakan dalam CSV ini.
+RBS-012,Rumah dan benda sehari-hari,ember,ember,alat untuk menampung sesuatu; ember,Ali nggansu karo --,Ali mengambil air dengan ember,ember,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-013,Rumah dan benda sehari-hari,gerobak,grobag,gerobak,,,grobag,,terpilih,belum_divalidasi,tidak_ada_contoh,"Contoh tidak tersedia; derived `grobagé`, `grobag wong andong` tidak disertakan dalam CSV ini."
+RBS-014,Rumah dan benda sehari-hari,gerobak,gotrok,gerobak;,,,gotrok,,terpilih,perlu_verifikasi,tidak_ada_contoh,Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh tidak tersedia.
+RBS-015,Rumah dan benda sehari-hari,grendel,grendel,pegangan pada pintu atau jendela; grendel,lawange wis rusak,grendel pintu sudah rusak,grendel,,terpilih,perlu_verifikasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber.
+RBS-016,Rumah dan benda sehari-hari,halaman,pakarangan,halaman,-- bersih pisan,halamannya bersih sekali,pakarangan,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-017,Rumah dan benda sehari-hari,kasur,kasur,kasur,-- ranjang arep kegedéan,kasur ranjang depan kebesaran,kasur,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-018,Rumah dan benda sehari-hari,kelambu,klambu,kelambu,penganten anyar pesen -- sing regané larang,pengantin baru itu memesan kelambu yang harganya mahal,klambu,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-019,Rumah dan benda sehari-hari,kendi,kendi,tempat banyu,,,kendi,,terpilih,perlu_verifikasi,tidak_ada_contoh,Meaning “tempat banyu” persis sumber; contoh utama kosong dan tidak diisi.
+RBS-020,Rumah dan benda sehari-hari,kereta api,sepur,kereta api,-- jurusan Jakarta tiba ning stasion Bandung,kereta api jurusan Jakarta datang di stasiun Bandung,sepur,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-021,Rumah dan benda sehari-hari,keset,kesed,keset,-- lamun udan kotor,keset kalau hujan kotor,kesed,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-022,Rumah dan benda sehari-hari,lampu,lampu,lampu;,,,lampu,,terpilih,belum_divalidasi,tidak_ada_contoh,"Contoh tidak tersedia; derived `lampu templok`, `lampu gantung` tidak disertakan dalam CSV ini."
+RBS-023,Rumah dan benda sehari-hari,lantai,jogan,lantai,-- umahé bersih pisan,lantai rumahnya bersih sekali,jogan,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-024,Rumah dan benda sehari-hari,lemari,lemari,lemari,iku alus pisan,lemari itu bagus sekali,lemari,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber.
+RBS-025,Rumah dan benda sehari-hari,meja,meja,meja,-- belajaré lagi dicet,meja belajarnya sedang dicat,meja,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-026,Rumah dan benda sehari-hari,pagar,rajeg,pagar,mama lagi gawé --,bapak sedang membuat pagar,rajeg,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-027,Rumah dan benda sehari-hari,pagar dari bambu,gesek,pagar dari bambu,lataré ==,pekarangannya dipagar bambu,gesek,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-028,Rumah dan benda sehari-hari,pakaian,klambi,baju,-- ning pasar bara regané larang kabéh,baju-baju yang ada di pasar baru harganya mahal semua,klambi,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-029,Rumah dan benda sehari-hari,pancuran,grojog,pancuran,isun adus ning ==,saya mandi di pancuran,grojog,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-030,Rumah dan benda sehari-hari,perahu kecil,jukung,jukung (perahu kecil),nyabrang kaliné nunggang --,menyeberang sungai memakai perahu,jukung,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-031,Rumah dan benda sehari-hari,piring tempat makan,ajang,piring tempat makan,sira arep mangan wis njukut -- durung?,kamu mau makan sudah mengambil piring belum?,ajang,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-032,Rumah dan benda sehari-hari,pintu,lawang,pintu,arep kudu ditutup,pintu depan harus ditutup,lawang,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber.
+RBS-033,Rumah dan benda sehari-hari,rumah,griya,rumah,,,griya,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia; derived `griyaé` tidak disertakan dalam CSV ini.
+RBS-034,Rumah dan benda sehari-hari,rumah,umah,rumah,biasané ari dina Minggu mampér ning --,biasanya hari Minggu mampir di rumah,umah,,terpilih,perlu_verifikasi,belum_diperiksa,Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.
+RBS-035,Rumah dan benda sehari-hari,sabun,sabun,sabun,wis tuku -- durung,sudah beli sabun belum,sabun,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-036,Rumah dan benda sehari-hari,sadel sepeda,sadel,sadel sepeda;,,,sadel,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia; derived `sadale` tidak disertakan dalam CSV ini.
+RBS-037,Rumah dan benda sehari-hari,sandal,sandal,sandal,beli duwe -- acan,tidak punya sandal sama sekali,sandal,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-038,Rumah dan benda sehari-hari,sandal,cepék,sandal,bapak mangkat ning mesjid nganggo --,bapak pergi ke mesjid memakai sandal,cepék,,terpilih,perlu_verifikasi,belum_diperiksa,Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.
+RBS-039,Rumah dan benda sehari-hari,sandal kayu,bakiak,sandal yang dibuat dari kayu,"saiki sandal -- wis langka,",sekarang sandal yang dibuat dari kayu sudah tidak ada,bakiak,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-040,Rumah dan benda sehari-hari,sendok,centong,sendok,ari njukut sayur aja karo --,kalau mengambil sayur jangan dengan sendok,centong,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-041,Rumah dan benda sehari-hari,sendok,irus,sendok,nyendok jangané nganggo --,mengambil sayurnya memakai sendok,irus,,terpilih,perlu_verifikasi,belum_diperiksa,Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.
+RBS-042,Rumah dan benda sehari-hari,sisir,sisir,sisir,,,sisir,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia.
+RBS-043,Rumah dan benda sehari-hari,sumur,sumur,sumur,-- pak Amin blenak banyue; -- bor sumur pompa : ning Dermayu aké ==,sumur Pak Amin tidak enak airnya; di Indramayu banyak sumur pompa,sumur,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber; teks contoh dipertahankan utuh.
+RBS-044,Rumah dan benda sehari-hari,tas,tas,tas; kantong,,,tas,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia; derived `tasé` tidak disertakan dalam CSV ini.
+RBS-045,Rumah dan benda sehari-hari,tas,etas,tas,sapa sing bagus iku?,tas siapa yang bagus itu?,etas,,terpilih,perlu_verifikasi,perlu_cek_sumber,Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh perlu pemeriksaan sumber.
+RBS-046,Rumah dan benda sehari-hari,tegel,ubin,tegel,-- umahe bagus pisan,tegel rumahnya bagus sekali,ubin,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-047,Rumah dan benda sehari-hari,tempat air wudu,padasan,tempat air wudu,banyu kanggo wudlu ana ning --,air untuk wudu ada di tempat air wudu,padasan,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-048,Rumah dan benda sehari-hari,tempat beras,padaringan,tempat beras,berasé disimpen ning--,berasnya disimpan di tempat beras,padaringan,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-049,Rumah dan benda sehari-hari,tempat nasi,bakul,tempat nasi,"-- iku digawé kaya piring,",bakul itu dibuat seperti piring;,¹bakul,,terpilih,belum_divalidasi,belum_diperiksa,Headword bernomor; ²bakul tidak disertakan.
+RBS-050,Rumah dan benda sehari-hari,tempat nasi,sangku,tempat nasi;,,,sangku,,terpilih,belum_divalidasi,tidak_ada_contoh,Contoh tidak tersedia; derived `sangkue` tidak disertakan dalam CSV ini.
+RBS-051,Rumah dan benda sehari-hari,tikar,klasa,tikar,ning mesjid oli sumbangan sing man RT,tikar di mesjid itu dapat sumbangan dari Bapak RT,klasa,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber.
+RBS-052,Rumah dan benda sehari-hari,timba,timba,timba,mama lagi -- banyu,bapak sedang menimba air,timba,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh perlu pemeriksaan sumber; klasifikasi benda/tindakan perlu diperiksa.
+RBS-053,Rumah dan benda sehari-hari,topi,topi,topi,bapa tuku --,bapak membeli topi,topi,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-054,Rumah dan benda sehari-hari,uang satu sen,sasen,satu sen,duit -- sakiki mah ora laku,uang satu sen sekarang ini tidak laku,sasen,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-055,Rumah dan benda sehari-hari,wadah,wadah,tempat,endi -- uyah,mana tempat garam,wadah,,terpilih,belum_divalidasi,belum_diperiksa
+RBS-056,Rumah dan benda sehari-hari,gunting,gunting,,rambute dicukur karo --,rambutnya dicukur dengan gunting;,gunting,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong; bentuk terkait `-- pring` tidak disertakan dalam CSV ini.
+RBS-057,Rumah dan benda sehari-hari,kamar,kamar,,"bujang ning paling buri,",kamar pembantu yang paling belakang,kamar,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong.
+RBS-058,Rumah dan benda sehari-hari,lesung,lesung,,biaosé alat kanggo ngalah gaba dadi beras iku nganggo --,biasanya alat untuk menumbuk padi menggunakan lesung,lesung,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong.
+RBS-059,Rumah dan benda sehari-hari,sapu,sapu,,ning pasar tuku --,ke pasar membeli sapu,sapu,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong.
+RBS-060,Rumah dan benda sehari-hari,benggol,benggol,waktu jaman Belanda ana duwit,waktu zaman Belanda ada uang benggol,waktu zaman Belanda ada uang benggol,benggol,,cadangan,belum_divalidasi,perlu_cek_sumber,Isi meaning dan contoh perlu pemeriksaan sumber; jangan dilengkapi dengan tebakan.

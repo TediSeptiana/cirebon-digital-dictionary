@@ -1,0 +1,51 @@
+id_kandidat,tema,konsep_indonesia,lema_cirebon,makna_dari_csv,contoh_cirebon,terjemahan_contoh,headword_asal,relation,status_seleksi,status_validasi_bahasa,status_contoh,catatan
+K-01,Tubuh dan kesehatan sehari-hari,badan,awak,badan,-- wong kuen gedé,badan orang itu besar,awak,,terpilih,belum_divalidasi,belum_diperiksa,Bentuk terkait `awaké` relation `derived`
+K-02,Tubuh dan kesehatan sehari-hari,badan,raga,badan;,,,raga,,terpilih,perlu_verifikasi,tidak_ada_contoh,Berpotensi varian dengan `awak`; verifikasi ragam/pemakaian
+K-03,Tubuh dan kesehatan sehari-hari,bangun,tangi,bangun,esuk-esuk pisan bocah kuh uwis --,pagi-pagi sekali anak itu sudah bangun,tangi,,terpilih,perlu_verifikasi,belum_diperiksa,Bentuk `tangi turu` relation kosong di CSV
+K-04,Tubuh dan kesehatan sehari-hari,batuk,watuk,batuk,ibu lagi --,ibu sedang batuk,watuk,,terpilih,belum_divalidasi,belum_diperiksa,Jangan tertukar dengan entri `batuk` bermakna dahi
+K-05,Tubuh dan kesehatan sehari-hari,berobat/diobati,oreb,diobati,wong gering sobat,orang sakit suka diobati,oreb,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh `oreb` ditandai; lihat record `diobatken`
+K-06,Tubuh dan kesehatan sehari-hari,bisul,odur,bisul;,,,odur,,terpilih,perlu_verifikasi,tidak_ada_contoh,Berpotensi varian dengan `wudun`
+K-07,Tubuh dan kesehatan sehari-hari,bisul,wudun,bisul,-- Adi uwis gedé pisan,bisul Adi sudah besar sekali,wudun,,terpilih,perlu_verifikasi,belum_diperiksa,Perlu verifikasi ragam/pemakaian dengan `odur`
+K-08,Tubuh dan kesehatan sehari-hari,cebok,céwok,cebok,lamun tos ngising kudu --,kalau habis berak harus cebok,céwok,,terpilih,belum_divalidasi,belum_diperiksa,
+K-09,Tubuh dan kesehatan sehari-hari,cuci muka,raup,cuci muka,"baka lagi gering aja adus, -- bae","kalau sedang sakit jangan mandi, cuci muka saja",raup,,terpilih,belum_divalidasi,belum_diperiksa,
+K-10,Tubuh dan kesehatan sehari-hari,demam,greses,panas dingin; demam,ari lagi gering awaké pating --,kalau sedang sakit badan rasanya panas dingin,greses,,terpilih,belum_divalidasi,belum_diperiksa,Bentuk terkait `gresesan` bermakna sakit kencing
+K-11,Tubuh dan kesehatan sehari-hari,gatal,gremet,gatal,awaké --,badannya gatal,gremet,,terpilih,belum_divalidasi,belum_diperiksa,
+K-12,Tubuh dan kesehatan sehari-hari,gigi,untu,gigi;,,,untu,,terpilih,perlu_verifikasi,tidak_ada_contoh,Berpotensi varian dengan `waos`
+K-13,Tubuh dan kesehatan sehari-hari,gigi,waos,gigi,si Adi tugel,gigi si Adi patah,waos,,terpilih,perlu_verifikasi,perlu_cek_sumber,Contoh `waos` ditandai; verifikasi dengan `untu`
+K-14,Tubuh dan kesehatan sehari-hari,hidung,cungur,hidung;,,,cungur,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `cunguré`
+K-15,Tubuh dan kesehatan sehari-hari,ibu jari,jempol,ibu jari;,biasané -- sikil kang sering kesandung,biasanya jempol kaki yang sering tersandung,jempol,,terpilih,belum_divalidasi,belum_diperiksa,
+K-16,Tubuh dan kesehatan sehari-hari,kaki,sikil,kaki,-- Ahmad ningkeb tembelé ayam,kaki Ahmad menginjak kotoran ayam,sikil,,terpilih,belum_divalidasi,belum_diperiksa,
+K-17,Tubuh dan kesehatan sehari-hari,kepala,endas,kepala,-- benjol,kepala benjol,endas,,terpilih,belum_divalidasi,belum_diperiksa,Lihat Tabel C untuk record lengkap bentuk terkait
+K-18,Tubuh dan kesehatan sehari-hari,kudis/borok,gudig,borok; kudis,,,gudig,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `gudigen`
+K-19,Tubuh dan kesehatan sehari-hari,kumur,kemu,kumur;,,,kemu,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `kekemu`
+K-20,Tubuh dan kesehatan sehari-hari,lapar,kempong,lapar,wereng isun --,perut saya lapar,kempong,,terpilih,belum_divalidasi,belum_diperiksa,
+K-21,Tubuh dan kesehatan sehari-hari,lecet,lecet,lecet,bocah sing tiba pit iku sampé -- sikilé,anak yang jatuh dari sepeda itu sampai lecet kakinya,lecet,,terpilih,belum_divalidasi,belum_diperiksa,
+K-22,Tubuh dan kesehatan sehari-hari,lelah,pegel,lelah,melaku baé --,berjalan saja lelah,pegel,,terpilih,belum_divalidasi,belum_diperiksa,
+K-23,Tubuh dan kesehatan sehari-hari,lelah; tidak kuat lagi,mopo,"capal, lelah; tidak kuat lagi",Madi ndorong grobag sampé --,Madi mendorong gerobak sampai tidak kuat lagi tenaganya,mopo,,terpilih,perlu_verifikasi,perlu_cek_sumber,Teks makna `capal` ditandai untuk pemeriksaan
+K-24,Tubuh dan kesehatan sehari-hari,lidah,ilat,lidah,godong -- buaya,daun lidah buaya,ilat,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh `ilat` ditandai untuk pemeriksaan
+K-25,Tubuh dan kesehatan sehari-hari,luka,babak,(bundas) terluka,Si Andi tiba dengkulé --,Si Andi jatuh dan lututnya luka,babak,,terpilih,belum_divalidasi,belum_diperiksa,
+K-26,Tubuh dan kesehatan sehari-hari,mandi,adus,mandi,bocah cilik baka isuk beli gelem --,anak kecil kalau pagi tidak mau mandi,adus,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `siram`
+K-27,Tubuh dan kesehatan sehari-hari,mandi,siram,mandi,Pak Camat sampun -- lajeng dandos,Pak Camat sudah mandi terus bersalin pakaian,siram,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `adus`
+K-28,Tubuh dan kesehatan sehari-hari,mata,mripat,mata,umpami sakit -- kedah cepeet dugi sing dokter,"kalau sakit mata, segera pergi ke dokter",mripat,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `mata`
+K-29,Tubuh dan kesehatan sehari-hari,mata,mata,mata;,,,mata,,terpilih,perlu_verifikasi,tidak_ada_contoh,Berpotensi varian dengan `mripat`
+K-30,Tubuh dan kesehatan sehari-hari,mual,muwel,mual,wetengé --,perutnya mual,muwel,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `mules`
+K-31,Tubuh dan kesehatan sehari-hari,mual; mules,mules,mual; mules,wetengé lagi --,perutnya sedang mual,mules,,terpilih,perlu_verifikasi,belum_diperiksa,Polisemi/perlu verifikasi; bandingkan `muwel`
+K-32,Tubuh dan kesehatan sehari-hari,mulut,cangkem,mulut,obaté dimanjing nang ning --,obatnya dimasukkan ke dalam mulut,cangkem,,terpilih,belum_divalidasi,belum_diperiksa,
+K-33,Tubuh dan kesehatan sehari-hari,perut,weteng,perut,bocah cilik lara --,anak kecil sakit perut,weteng,,terpilih,belum_divalidasi,belum_diperiksa,
+K-34,Tubuh dan kesehatan sehari-hari,pijit,pencét,pijit;,,,pencét,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `dipencét`
+K-35,Tubuh dan kesehatan sehari-hari,punggung,gigir,bagian belakang badan,bagian belakang badannya == pada ireng kena awu,bagian belakang badannya hitam kena debu,gigir,,terpilih,belum_divalidasi,perlu_cek_sumber,Contoh `gigir` ditandai untuk pemeriksaan
+K-36,Tubuh dan kesehatan sehari-hari,pusing,bengel,pusing; pening,endasé --,kepalanya pusing,bengel,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `puyeng`
+K-37,Tubuh dan kesehatan sehari-hari,pusing,puyeng,pusing,endasé kerasaa --,kepalanya terasa pusing,puyeng,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `bengel`
+K-38,Tubuh dan kesehatan sehari-hari,rambut,rambut,rambut;,,,rambut,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `rambute`
+K-39,Tubuh dan kesehatan sehari-hari,sakit,lara,sakit,mimi lagi -- mata,ibu sedang sakit mata,lara,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `sakit`
+K-40,Tubuh dan kesehatan sehari-hari,sakit,sakit,sakit,aja udan-udanan engko -- endas,jangan hujan-hujanan nanti sakit kepala,sakit,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `lara`
+K-41,Tubuh dan kesehatan sehari-hari,sakit mata,cindil,sakit mata yang berbentuk benjolan kecil pada pelipis mata,-- dibari karo obat mata,sakit mata diobati dengan obat mata,cindil,,terpilih,belum_divalidasi,belum_diperiksa,
+K-42,Tubuh dan kesehatan sehari-hari,sehat,waras,sehat,uwis -- durung Adi?,sudah sehat belum Adi?,waras,,terpilih,belum_divalidasi,belum_diperiksa,
+K-43,Tubuh dan kesehatan sehari-hari,seriawan,bereng,seriawan,,,bereng,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `berengen`
+K-44,Tubuh dan kesehatan sehari-hari,suntik,suntik,suntik;,,,suntik,,terpilih,belum_divalidasi,tidak_ada_contoh,Bentuk terkait `disuntik`
+K-45,Tubuh dan kesehatan sehari-hari,tangan,tangan,tangan,-- Didi kena paku,tangan Didi kena paku,tangan,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `lengen`
+K-46,Tubuh dan kesehatan sehari-hari,tangan,lengen,tangan,,,lengen,,terpilih,perlu_verifikasi,tidak_ada_contoh,Berpotensi varian dengan `tangan`
+K-47,Tubuh dan kesehatan sehari-hari,telinga,kuping,telinga,-- gunane nganggo ngarongokaken,telinga gunanya untuk mendengar,kuping,,terpilih,belum_divalidasi,belum_diperiksa,
+K-48,Tubuh dan kesehatan sehari-hari,tidur,turu,tidur,Ani wingi -- ning umahé Bibiné,Ani kemarin tidur di rumah bibinya,turu,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `bobo`
+K-49,Tubuh dan kesehatan sehari-hari,tidur,bobo,tidur,bapaé lagi --,bapaknya sedang tidur,bobo,,terpilih,perlu_verifikasi,belum_diperiksa,Berpotensi varian dengan `turu`
+C-01,Tubuh dan kesehatan sehari-hari,,obat,,nenek wis mangan --,nenek sudah makan obat,obat,,cadangan,belum_divalidasi,belum_diperiksa,Meaning kosong; dipindah ke cadangan. Jangan menyimpulkan makna dari contoh atau kemiripan bentuk.
