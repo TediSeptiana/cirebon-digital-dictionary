@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#7060ec" />
+  <meta name="description" content="WordWise, kamus bahasa Inggris yang colorful dan seru untuk siswa SMP. Cari kosakata, simpan favorit, dan bermain kuis." />
+  <title>WordWise ✨ | Learn English, Have Fun!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="background-shape shape-one"></div>
+  <div class="background-shape shape-two"></div>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a href="#home" class="brand" aria-label="WordWise beranda"><span class="brand-icon">W<span>✦</span></span><span>Word<span class="brand-highlight">Wise</span></span></a>
+      <div class="nav-links">
+        <a class="nav-link active" href="#home" data-section="home">Home</a>
+        <a class="nav-link" href="#dictionary" data-section="dictionary">Dictionary</a>
+        <a class="nav-link" href="#favorites" data-section="favorites">My Words</a>
+        <a class="nav-link" href="#quiz" data-section="quiz">Word Quiz</a>
+      </div>
+      <a class="header-cta" href="#dictionary">Let's Learn <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-copy">
+        <span class="eyebrow"><span aria-hidden="true">✨</span> YOUR FUN ENGLISH BUDDY</span>
+        <h1>Learning English is <span>FUN!</span><span class="swoosh" aria-hidden="true"></span></h1>
+        <p>Temukan arti kata, dengarkan pengucapan, simpan kosakata favorit, dan tantang dirimu lewat kuis seru!</p>
+        <div class="hero-actions">
+          <a class="button primary-button" href="#dictionary">Explore Words <span aria-hidden="true">→</span></a>
+          <a class="button secondary-button" href="#quiz">Play a Quiz <span aria-hidden="true">🎮</span></a>
+        </div>
+        <div class="hero-social"><span class="avatar-stack" aria-hidden="true"><span>😊</span><span>😎</span><span>🥳</span></span><span>Belajar bahasa Inggris jadi lebih menyenangkan!</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi belajar kosakata bahasa Inggris">
+        <span class="float-sparkle sparkle-a" aria-hidden="true">✳</span>
+        <span class="float-sparkle sparkle-b" aria-hidden="true">✦</span>
+        <div class="orbit orbit-top">Hello! <span>👋</span></div>
+        <div class="mascot-card"><div class="mascot-face"><span class="mascot-eye"></span><span class="mascot-eye"></span><span class="mascot-smile"></span><span class="mascot-cheek cheek-left"></span><span class="mascot-cheek cheek-right"></span></div><div class="mascot-label">ABC</div></div>
+        <div class="orbit orbit-bottom">Awesome! <span>⭐</span></div>
+        <div class="tiny-doodle doodle-heart">♥</div>
+        <div class="tiny-doodle doodle-star">★</div>
+      </div>
+    </section>
+
+    <section class="search-section" id="dictionary">
+      <div class="container search-layout">
+        <div class="section-intro"><span class="section-kicker">🔎 WORD EXPLORER</span><h2>Let's find a <span>word!</span></h2><p>Ketik kata bahasa Inggris yang ingin kamu pelajari.</p></div>
+        <form class="search-box" id="search-form" role="search"><label class="sr-only" for="search-input">Cari kata bahasa Inggris</label><span class="search-icon" aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Try 'amazing', 'happy', 'school'..." maxlength="60" autocomplete="off" required /><button type="submit">Search <span aria-hidden="true">→</span></button></form>
+        <div class="quick-words"><span>Popular words:</span><button type="button" data-word="happy">😊 happy</button><button type="button" data-word="brave">💪 brave</button><button type="button" data-word="dream">💭 dream</button><button type="button" data-word="friend">🤝 friend</button></div>
+        <div class="result-area" id="result-area" aria-live="polite"><div class="empty-search"><div class="empty-icon">📚</div><strong>Your next word adventure starts here!</strong><p>Cari kata di atas untuk melihat arti dan contoh kalimatnya.</p></div></div>
+      </div>
+    </section>
+
+    <section class="features container" aria-label="Fitur WordWise"><div class="section-intro centered"><span class="section-kicker">🌈 MADE FOR CURIOUS MINDS</span><h2>Learn your <span>way!</span></h2><p>Belajar sedikit setiap hari, makin banyak kata yang kamu kuasai.</p></div><div class="feature-grid"><article class="feature-card yellow-card"><span class="feature-emoji">📖</span><h3>Explore Words</h3><p>Cari definisi, contoh kalimat, sinonim, dan antonim.</p><a href="#dictionary">Discover words →</a></article><article class="feature-card pink-card"><span class="feature-emoji">💗</span><h3>Save Favorites</h3><p>Kumpulkan kosakata favorit untuk dipelajari lagi.</p><a href="#favorites">My collection →</a></article><article class="feature-card blue-card"><span class="feature-emoji">🎯</span><h3>Fun Word Quiz</h3><p>Uji kosakatamu dengan permainan pilihan ganda.</p><a href="#quiz">Start playing →</a></article></div></section>
+
+    <section class="daily-section"><div class="container daily-grid"><div><span class="section-kicker">☀️ A LITTLE LEARNING EVERY DAY</span><h2>Word of the <span>Day!</span></h2><p>Satu kata baru, satu langkah lebih pintar. Yuk, coba gunakan dalam percakapan hari ini!</p></div><div class="daily-card"><div class="daily-card-top"><span>✨ TODAY'S WORD</span><span class="daily-sticker">🌟</span></div><h3 id="daily-word">curious</h3><p id="daily-meaning">Penasaran, ingin tahu</p><div class="daily-example" id="daily-example">“I am curious about the stars.”</div><button id="daily-speak" type="button" class="sound-button">🔊 Hear the word</button></div></div></section>
+
+    <section class="favorites-section container" id="favorites"><div class="section-intro"><span class="section-kicker">💖 YOUR PERSONAL COLLECTION</span><h2>My <span>Words</span></h2><p>Kata yang kamu simpan akan muncul di sini, bahkan setelah browser ditutup.</p></div><div class="favorite-grid" id="favorite-list" aria-live="polite"></div></section>
+
+    <section class="quiz-section" id="quiz"><div class="container quiz-layout"><div class="quiz-intro"><span class="section-kicker">🎮 READY FOR A CHALLENGE?</span><h2>Let's play a <span>Word Quiz!</span></h2><p>Pilih arti bahasa Indonesia yang tepat. Ada 5 soal seru menunggumu!</p><div class="quiz-stats">🧠 Think • Tap • Learn • Repeat</div></div><div class="quiz-card" id="quiz-card"><div class="quiz-top"><span>WORD CHALLENGE</span><span id="quiz-progress">Question 1 / 5</span></div><div id="quiz-content"></div></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a href="#home" class="brand"><span class="brand-icon">W<span>✦</span></span><span>Word<span class="brand-highlight">Wise</span></span></a><p>Big words. Bright minds. Happy learning! ✨</p><span>Made for English learners 💜</span></div></footer>
+</body>
+</html>
