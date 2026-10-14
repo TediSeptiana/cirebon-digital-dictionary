@@ -1,0 +1,13 @@
+{
+  "folders": [
+	{
+		"path": "."
+	},
+	{
+		"path": "../../Downloads/wordwise-smp (1)"
+	}
+],
+  "settings": {
+    "liveServer.settings.multiRootWorkspaceName": "kamus-web-coba"
+  }
+}
