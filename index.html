@@ -1,0 +1,1426 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamus Digital Bahasa Cirebon | Jelajah Bahasa & Budaya</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: {
+                50: "#FFFDF7",
+                100: "#FAF4E8",
+                200: "#F3E9D7",
+                300: "#E7D7C1",
+              },
+              navy: {
+                800: "#1E293B",
+                900: "#0F172A",
+              },
+              coral: {
+                400: "#FF8577",
+                500: "#FF6B6B",
+                600: "#E04F4F",
+              },
+              turquoise: {
+                400: "#38BDF8",
+                500: "#0EA5E9",
+                600: "#0284C7",
+              },
+              warmyellow: "#F59E0B",
+              leafgreen: "#10B981",
+              softpurple: "#8B5CF6",
+            },
+            fontFamily: {
+              nunito: ["Nunito", "sans-serif"],
+              jakarta: ["Plus Jakarta Sans", "sans-serif"],
+            },
+            boxShadow: {
+              "playful-sm": "0 3px 0 0 #0F172A",
+              playful: "0 5px 0 0 #0F172A",
+              "playful-lg": "0 8px 0 0 #0F172A",
+              "playful-coral": "0 5px 0 0 #FF6B6B",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Papa Parse CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Fuse.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #fffdf7;
+        color: #0f172a;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .font-fun {
+        font-family: "Nunito", sans-serif;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #fffdf7;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #0ea5e9;
+        border-radius: 999px;
+        border: 2px solid #fffdf7;
+      }
+
+      /* Bouncy Button Transitions */
+      .btn-bounce {
+        transition:
+          transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+          box-shadow 0.18s ease;
+      }
+      .btn-bounce:hover {
+        transform: translateY(-2px);
+      }
+      .btn-bounce:active {
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 0 #0f172a !important;
+      }
+
+      /* Megamendung Motif Pattern Overlay */
+      .bg-megamendung-pattern {
+        background-image:
+          radial-gradient(#0ea5e9 0.8px, transparent 0.8px),
+          radial-gradient(#ff6b6b 0.8px, #fffdf7 0.8px);
+        background-size: 32px 32px;
+        background-position:
+          0 0,
+          16px 16px;
+        opacity: 0.12;
+      }
+
+      /* Subtle Alternating Card Rotations */
+      .card-tilt-left {
+        transform: rotate(-0.75deg);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .card-tilt-right {
+        transform: rotate(0.75deg);
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .card-tilt-left:hover,
+      .card-tilt-right:hover {
+        transform: translateY(-5px) rotate(0deg);
+      }
+
+      /* Glassmorphism Header */
+      .nav-glass {
+        background: rgba(255, 253, 247, 0.88);
+        backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+      }
+      .nav-glass.scrolled {
+        box-shadow: 0 5px 0 0 #0f172a;
+        border-color: #0f172a;
+      }
+
+      /* Floating Animation Keyframes */
+      @keyframes floatSlow {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-8px) rotate(2deg);
+        }
+      }
+      .animate-float {
+        animation: floatSlow 5s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="antialiased selection:bg-warmyellow selection:text-navy-900">
+    <!-- Background Pattern -->
+    <div
+      class="fixed inset-0 bg-megamendung-pattern pointer-events-none -z-20"
+    ></div>
+
+    <!-- Floating Megamendung Decorative Stickers -->
+    <div
+      class="fixed top-28 left-6 hidden lg:block opacity-25 pointer-events-none -z-10 animate-float"
+    >
+      <svg
+        width="110"
+        height="70"
+        viewBox="0 0 120 80"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M20 50 C20 30, 40 30, 50 40 C60 20, 90 20, 100 40 C110 40, 115 55, 100 65 C90 75, 30 75, 20 50 Z"
+          stroke="#FF6B6B"
+          stroke-width="4"
+          fill="#F59E0B"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+    <div
+      class="fixed bottom-16 right-8 hidden lg:block opacity-25 pointer-events-none -z-10 animate-float"
+      style="animation-delay: -2.5s"
+    >
+      <svg
+        width="90"
+        height="90"
+        viewBox="0 0 100 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="50"
+          cy="50"
+          r="40"
+          stroke="#0EA5E9"
+          stroke-width="4"
+          fill="#38BDF8"
+          stroke-dasharray="6 6"
+        />
+        <path
+          d="M30 50 Q50 20 70 50 T30 50"
+          stroke="#0F172A"
+          stroke-width="3"
+          fill="none"
+        />
+      </svg>
+    </div>
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-4 z-40 max-w-6xl mx-auto px-4">
+      <nav
+        id="navbar"
+        class="nav-glass rounded-2xl border-3 border-navy-900 px-5 py-3 flex items-center justify-between shadow-playful transition-all duration-300"
+      >
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div
+            class="w-10 h-10 rounded-xl bg-warmyellow border-2 border-navy-900 flex items-center justify-center font-fun font-extrabold text-xl shadow-playful-sm text-navy-900 group-hover:rotate-6 transition-transform"
+          >
+            🎭
+          </div>
+          <div>
+            <span
+              class="font-fun text-xl sm:text-2xl font-extrabold tracking-tight text-navy-900 block leading-none"
+            >
+              Kamus<span class="text-coral-500">Cirebon</span>
+            </span>
+            <span
+              class="text-[10px] font-bold uppercase tracking-wider text-turquoise-600 block"
+              >Digital Cultural Dictionary</span
+            >
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div
+          class="hidden md:flex items-center gap-8 font-fun font-bold text-navy-800 text-base"
+        >
+          <a href="#hero" class="hover:text-coral-500 transition-colors"
+            >Beranda</a
+          >
+          <a
+            href="#search-section"
+            class="hover:text-turquoise-600 transition-colors"
+            >Jelajah</a
+          >
+          <a href="#tentang" class="hover:text-leafgreen transition-colors"
+            >Tentang</a
+          >
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="triggerRandomWord()"
+            class="btn-bounce bg-coral-500 text-white font-fun font-bold px-4 py-2 rounded-xl border-2 border-navy-900 shadow-playful-sm flex items-center gap-2 text-sm"
+          >
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Kata Acak</span>
+          </button>
+
+          <!-- CSV Upload Modal Toggle Button -->
+          <button
+            onclick="openCsvModal()"
+            class="btn-bounce bg-cream-100 text-navy-900 p-2 rounded-xl border-2 border-navy-900 shadow-playful-sm text-sm"
+            title="Unggah CSV Kamus Kustom"
+          >
+            <i data-lucide="upload" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Mobile Menu Hamburger Button -->
+          <button
+            id="hamburger-btn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden btn-bounce bg-turquoise-400 text-navy-900 p-2 rounded-xl border-2 border-navy-900 shadow-playful-sm"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Drawer Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden mt-2 bg-cream-50 border-3 border-navy-900 rounded-2xl p-5 shadow-playful space-y-3 font-fun font-bold text-navy-900"
+      >
+        <a
+          href="#hero"
+          onclick="toggleMobileMenu()"
+          class="block py-2 border-b border-cream-200 hover:text-coral-500"
+          >Beranda</a
+        >
+        <a
+          href="#search-section"
+          onclick="toggleMobileMenu()"
+          class="block py-2 border-b border-cream-200 hover:text-turquoise-600"
+          >Jelajah Kamus</a
+        >
+        <a
+          href="#tentang"
+          onclick="toggleMobileMenu()"
+          class="block py-2 hover:text-leafgreen"
+          >Tentang Project</a
+        >
+      </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 space-y-16 pt-8 pb-20">
+      <!-- HERO SECTION -->
+      <section
+        id="hero"
+        class="relative pt-6 pb-6 text-center max-w-3xl mx-auto space-y-6"
+      >
+        <div
+          class="inline-flex items-center gap-2 bg-warmyellow/20 border-2 border-navy-900 px-4 py-1.5 rounded-full shadow-playful-sm text-xs sm:text-sm font-bold font-fun text-navy-900"
+        >
+          <span>🌸</span> Bebas Dialek • Edukatif • Modern Search
+        </div>
+
+        <h1
+          class="text-4xl sm:text-6xl font-extrabold leading-tight tracking-tight text-navy-900 font-fun"
+        >
+          Kenalan dengan Bahasa
+          <span
+            class="text-coral-500 relative inline-block underline decoration-wavy decoration-turquoise-400"
+            >Cirebon</span
+          >
+          🎭
+        </h1>
+
+        <p
+          class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-2xl mx-auto"
+        >
+          Temukan kata, makna, dan contoh penggunaannya dalam bahasa Cirebon
+          secara mudah, interaktif, dan akurat.
+        </p>
+
+        <!-- Prominent Hero Search Container -->
+        <div id="search-section" class="pt-4 scroll-mt-28">
+          <div
+            class="bg-white border-3 border-navy-900 p-3 sm:p-4 rounded-3xl shadow-playful-lg flex flex-col sm:flex-row items-center gap-3 relative"
+          >
+            <div class="relative w-full flex-1 flex items-center">
+              <i
+                data-lucide="search"
+                class="w-6 h-6 absolute left-4 text-slate-400"
+              ></i>
+              <input
+                type="text"
+                id="main-search-input"
+                oninput="handleSearch()"
+                placeholder="Cari kata Cirebon atau Indonesia... (contoh: abah, alang, merah)"
+                class="w-full pl-12 pr-10 py-3.5 text-base sm:text-lg font-bold font-fun text-navy-900 bg-cream-50/60 rounded-2xl border-2 border-slate-200 focus:outline-none focus:border-navy-900 focus:bg-white transition-all"
+              />
+              <button
+                id="clear-search-btn"
+                onclick="clearSearch()"
+                class="hidden absolute right-3 text-slate-400 hover:text-navy-900 p-1"
+              >
+                <i data-lucide="x-circle" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <button
+              onclick="executeSearchTrigger()"
+              class="btn-bounce w-full sm:w-auto bg-turquoise-500 text-white font-fun font-bold px-7 py-3.5 rounded-2xl border-2 border-navy-900 shadow-playful-sm flex items-center justify-center gap-2 text-base"
+            >
+              <span>Cari Kata</span>
+              <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <!-- Quick Filter Info Badges -->
+          <div
+            class="flex flex-wrap items-center justify-center gap-2 pt-4 text-xs font-bold font-fun"
+          >
+            <span class="text-slate-500">Pencarian Cepat:</span>
+            <button
+              onclick="setQuickSearch('abah')"
+              class="px-3 py-1 bg-cream-100 hover:bg-warmyellow border border-navy-900 rounded-full transition-colors"
+            >
+              #abah
+            </button>
+            <button
+              onclick="setQuickSearch('alang')"
+              class="px-3 py-1 bg-cream-100 hover:bg-warmyellow border border-navy-900 rounded-full transition-colors"
+            >
+              #alang
+            </button>
+            <button
+              onclick="setQuickSearch('abang')"
+              class="px-3 py-1 bg-cream-100 hover:bg-warmyellow border border-navy-900 rounded-full transition-colors"
+            >
+              #abang
+            </button>
+            <button
+              onclick="setQuickSearch('abdi')"
+              class="px-3 py-1 bg-cream-100 hover:bg-warmyellow border border-navy-900 rounded-full transition-colors"
+            >
+              #abdi
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DYNAMIC FILTER SECTION ("JELAJAH KAMUS") -->
+      <section id="jelajah" class="space-y-6 scroll-mt-24">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-3"
+        >
+          <div>
+            <span
+              class="text-xs font-extrabold uppercase tracking-widest text-turquoise-600 font-fun"
+              >Kategori Data</span
+            >
+            <h2
+              class="text-2xl sm:text-4xl font-extrabold font-fun text-navy-900"
+            >
+              Jelajahi Kamus 📚
+            </h2>
+          </div>
+          <div class="text-xs font-fun font-bold text-slate-500">
+            Menampilkan berdasarkan hubungan bentuk kata
+          </div>
+        </div>
+
+        <!-- Dynamic Relation Filter Pills -->
+        <div id="filter-pills-container" class="flex flex-wrap gap-2.5">
+          <button
+            onclick="filterByRelation('ALL')"
+            id="filter-btn-all"
+            class="filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-navy-900 text-white"
+          >
+            🌟 Semua (<span id="count-all">0</span>)
+          </button>
+          <button
+            onclick="filterByRelation('ROOT')"
+            id="filter-btn-root"
+            class="filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-white text-navy-900 hover:bg-cream-100"
+          >
+            📖 Kata Dasar (<span id="count-root">0</span>)
+          </button>
+          <button
+            onclick="filterByRelation('DERIVED')"
+            id="filter-btn-derived"
+            class="filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-white text-navy-900 hover:bg-cream-100"
+          >
+            🌱 Bentuk Turunan (<span id="count-derived">0</span>)
+          </button>
+        </div>
+      </section>
+
+      <!-- WORD CARDS GRID CONTAINER -->
+      <section class="space-y-6">
+        <div
+          class="flex items-center justify-between border-b-2 border-navy-900/10 pb-3"
+        >
+          <div
+            class="font-fun font-bold text-navy-900 text-lg sm:text-xl flex items-center gap-2"
+          >
+            <i data-lucide="book-open" class="w-5 h-5 text-coral-500"></i>
+            <span>Daftar Lema Kata</span>
+            <span
+              id="results-count-badge"
+              class="bg-turquoise-400 text-navy-900 text-xs px-2.5 py-0.5 rounded-full border border-navy-900"
+              >0 entry</span
+            >
+          </div>
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2 text-xs font-fun font-bold">
+            <label class="text-slate-500 hidden sm:inline">Urutan:</label>
+            <select
+              id="sort-select"
+              onchange="renderCards()"
+              class="bg-white border-2 border-navy-900 rounded-xl px-3 py-1.5 focus:outline-none shadow-playful-sm"
+            >
+              <option value="az">A ke Z (Headword)</option>
+              <option value="za">Z ke A (Headword)</option>
+              <option value="meaning">Arti (Bahasa Indonesia)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div
+          id="cards-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <!-- Populated dynamically via JavaScript -->
+        </div>
+
+        <!-- Friendly Empty State -->
+        <div
+          id="empty-state"
+          class="hidden text-center py-16 bg-white rounded-3xl border-3 border-navy-900 shadow-playful space-y-4 max-w-md mx-auto"
+        >
+          <div class="text-6xl animate-bounce">🔍😅</div>
+          <h3 class="font-fun text-2xl font-bold text-navy-900">
+            Belum ketemu. Coba kata lain.
+          </h3>
+          <p class="text-slate-600 text-sm max-w-xs mx-auto">
+            Kata yang kamu cari tidak ada di database saat ini. Coba kata kunci
+            lain atau reset filter.
+          </p>
+          <button
+            onclick="resetAllFilters()"
+            class="btn-bounce bg-coral-500 text-white font-fun font-bold px-6 py-2.5 rounded-xl border-2 border-navy-900 shadow-playful-sm text-sm"
+          >
+            Tampilkan Semua Kata
+          </button>
+        </div>
+      </section>
+
+      <!-- STATISTIK SECTION (DYNAMIC GSAP COUNTERS) -->
+      <section
+        id="stats-section"
+        class="bg-warmyellow/20 border-3 border-navy-900 rounded-3xl p-6 sm:p-8 shadow-playful relative overflow-hidden"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+          <div class="space-y-1">
+            <div
+              id="stat-words"
+              class="font-fun text-4xl sm:text-5xl font-extrabold text-navy-900"
+            >
+              0
+            </div>
+            <div
+              class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700 font-fun"
+            >
+              Total Entries
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div
+              id="stat-headwords"
+              class="font-fun text-4xl sm:text-5xl font-extrabold text-coral-500"
+            >
+              0
+            </div>
+            <div
+              class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700 font-fun"
+            >
+              Headword Utama
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div
+              id="stat-derived"
+              class="font-fun text-4xl sm:text-5xl font-extrabold text-turquoise-600"
+            >
+              0
+            </div>
+            <div
+              class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700 font-fun"
+            >
+              Bentuk Turunan
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT PROJECT SECTION -->
+      <section
+        id="tentang"
+        class="bg-white border-3 border-navy-900 rounded-3xl p-6 sm:p-10 shadow-playful space-y-6 scroll-mt-24"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7 space-y-4">
+            <span
+              class="text-xs font-bold uppercase tracking-widest text-coral-500 font-fun"
+              >Informasi Kebudayaan</span
+            >
+            <h2 class="text-3xl font-extrabold font-fun text-navy-900">
+              Tentang Kamus Digital Cirebon 📖
+            </h2>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Project ini dikembangkan sebagai sarana digital yang edukatif,
+              modern, dan accessible untuk melestarikan dan memperkenalkan
+              kekayaan kosakata bahasa Cirebon. Struktur leksikon diproses
+              secara transparan dari data kata dasar hingga bentuk-bentuk
+              turunannya.
+            </p>
+            <div class="grid grid-cols-2 gap-4 pt-2 font-fun text-xs font-bold">
+              <div
+                class="bg-cream-100 p-3.5 rounded-2xl border border-navy-900"
+              >
+                <span class="block text-coral-500">🚀 Native Tech Stack</span>
+                <span>Vanilla JS, Tailwind CSS, PapaParse, Fuse.js</span>
+              </div>
+              <div
+                class="bg-cream-100 p-3.5 rounded-2xl border border-navy-900"
+              >
+                <span class="block text-turquoise-600">📂 Sumber Dataset</span>
+                <span>Parsed secara dinamis dari <code>kamus.csv</code></span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="md:col-span-5 bg-warmyellow/20 border-2 border-navy-900 rounded-2xl p-6 text-center space-y-3"
+          >
+            <div class="text-5xl">🏛️✨</div>
+            <h3 class="font-fun text-xl font-bold text-navy-900">
+              Ragam Bentuk Kata
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Bahasa Cirebon memiliki sistem afiksasi dan derivasi kata yang
+              kaya. Temukan perbandingan kata dasar (headword) dan bentuk
+              imbuhannya (derived form) dalam satu tampilan terpadu.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-navy-900 text-white border-t-4 border-navy-900 py-10 font-fun"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-6"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-xl bg-warmyellow text-navy-900 border-2 border-white flex items-center justify-center font-bold text-xl"
+          >
+            🎭
+          </div>
+          <div>
+            <div class="font-bold text-lg text-cream-50">
+              Kamus Digital Bahasa Cirebon
+            </div>
+            <div class="text-xs text-slate-400">
+              Media Pelestarian Leksikografi & Budaya Cirebon
+            </div>
+          </div>
+        </div>
+        <div class="text-xs text-slate-400 text-center sm:text-right">
+          Matur Kesuwun Sampun Rawuh! ✨ <br />
+          Personal Educational Project • Native HTML & JS
+        </div>
+      </div>
+    </footer>
+
+    <!-- WORD DETAIL MODAL -->
+    <div
+      id="word-modal"
+      class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        class="bg-white border-4 border-navy-900 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-playful-lg relative space-y-5 max-h-[90vh] overflow-y-auto"
+      >
+        <button
+          onclick="closeWordModal()"
+          class="btn-bounce absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 hover:bg-coral-500 hover:text-white border-2 border-navy-900 font-bold flex items-center justify-center transition-colors"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Modal Header -->
+        <div class="space-y-2 border-b-2 border-slate-100 pb-4">
+          <div class="flex items-center gap-2">
+            <span
+              id="modal-relation-badge"
+              class="bg-cream-200 text-navy-900 text-xs font-fun font-bold px-3 py-1 rounded-full border border-navy-900"
+            >
+              Kata Dasar
+            </span>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <h3
+              id="modal-headword"
+              class="font-fun text-4xl font-extrabold text-navy-900"
+            >
+              headword
+            </h3>
+            <button
+              id="modal-audio-btn"
+              onclick="speakCurrentModalWord()"
+              class="btn-bounce w-10 h-10 rounded-xl bg-warmyellow border-2 border-navy-900 flex items-center justify-center text-navy-900 shadow-playful-sm"
+              title="Pengucapan Audio"
+            >
+              <i data-lucide="volume-2" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <p
+            id="modal-meaning"
+            class="font-fun text-xl font-bold text-coral-500"
+          >
+            meaning
+          </p>
+          <div class="text-xs font-bold text-slate-500 font-sans">
+            Bentuk kata:
+            <span id="modal-form" class="text-navy-900 font-bold">form</span>
+          </div>
+        </div>
+
+        <!-- Usage Example Box -->
+        <div
+          id="modal-example-container"
+          class="space-y-2 bg-cream-100 p-4 rounded-2xl border-2 border-dashed border-navy-900/30"
+        >
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-slate-500 font-fun"
+            >Contoh Kalimat:</span
+          >
+          <p
+            id="modal-example-cirebon"
+            class="text-base font-bold text-navy-900 font-sans"
+          >
+            "—"
+          </p>
+          <p
+            id="modal-example-indonesia"
+            class="text-sm text-slate-600 font-medium font-sans italic"
+          >
+            "—"
+          </p>
+        </div>
+
+        <!-- Derived Forms Section (If Available) -->
+        <div id="modal-derived-container" class="hidden space-y-3 pt-2">
+          <h4
+            class="font-fun text-base font-extrabold text-navy-900 flex items-center gap-2"
+          >
+            <span>🌱 Bentuk Turunan (Derived Forms):</span>
+          </h4>
+          <div id="modal-derived-list" class="space-y-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RANDOM WORD MODAL -->
+    <div
+      id="random-modal"
+      class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        class="bg-white border-4 border-navy-900 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-playful-lg relative space-y-5 text-center"
+      >
+        <button
+          onclick="closeRandomModal()"
+          class="btn-bounce absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 border-2 border-navy-900 font-bold flex items-center justify-center"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="text-5xl animate-bounce">🎲✨</div>
+        <div class="space-y-1">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-coral-500 font-fun"
+            >Kata Hari Ini</span
+          >
+          <h3
+            id="random-headword"
+            class="font-fun text-4xl font-extrabold text-navy-900"
+          >
+            ...
+          </h3>
+          <p
+            id="random-meaning"
+            class="font-fun text-xl font-bold text-turquoise-600"
+          >
+            ...
+          </p>
+          <div class="text-xs font-bold text-slate-500 pt-1">
+            Bentuk: <span id="random-form" class="text-navy-900">...</span>
+          </div>
+        </div>
+
+        <div
+          id="random-example-box"
+          class="bg-cream-100 p-3.5 rounded-2xl border-2 border-navy-900 text-left text-xs space-y-1 font-sans"
+        >
+          <span class="font-fun font-bold text-navy-900 block">Contoh:</span>
+          <p id="random-example-cirebon" class="font-bold text-navy-900">...</p>
+          <p id="random-example-indonesia" class="text-slate-600 italic">...</p>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button
+            onclick="triggerRandomWord()"
+            class="btn-bounce flex-1 bg-warmyellow text-navy-900 font-fun font-bold py-3 rounded-2xl border-2 border-navy-900 shadow-playful-sm text-sm"
+          >
+            Acak Lagi 🎲
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSV UPLOAD MODAL -->
+    <div
+      id="csv-modal"
+      class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+    >
+      <div
+        class="bg-white border-4 border-navy-900 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-playful-lg relative space-y-5"
+      >
+        <button
+          onclick="closeCsvModal()"
+          class="btn-bounce absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-100 border-2 border-navy-900 font-bold flex items-center justify-center"
+        >
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <div class="text-center space-y-1">
+          <div class="text-4xl">📂</div>
+          <h3 class="font-fun text-2xl font-bold text-navy-900">
+            Unggah CSV Kamus Kustom
+          </h3>
+          <p class="text-xs text-slate-500">
+            Pilih file <code>kamus.csv</code> lokal kamu untuk memperbarui
+            database secara langsung.
+          </p>
+        </div>
+
+        <div
+          class="border-2 border-dashed border-navy-900 rounded-2xl p-6 text-center bg-cream-50 space-y-3"
+        >
+          <i
+            data-lucide="file-spreadsheet"
+            class="w-10 h-10 mx-auto text-turquoise-600"
+          ></i>
+          <input
+            type="file"
+            id="csv-file-input"
+            accept=".csv"
+            class="hidden"
+            onchange="handleFileUpload(event)"
+          />
+          <button
+            onclick="document.getElementById('csv-file-input').click()"
+            class="btn-bounce bg-turquoise-500 text-white font-fun font-bold px-5 py-2.5 rounded-xl border-2 border-navy-900 shadow-playful-sm text-sm"
+          >
+            Pilih File CSV
+          </button>
+          <p id="csv-file-name" class="text-xs font-bold text-slate-500">
+            Belum ada file dipilih
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT LOGIC -->
+    <script>
+      /* ----------------------------------------------------
+           1. EMBEDDED SAMPLE DATASET FALLBACK
+        ---------------------------------------------------- */
+      const fallbackCsvData = `headword,form,meaning,example_cirebon,example_indonesia,relation
+abah,abah,kakek,-- lagi gering ning umah,kakek sedang sakit di rumah sakit,
+alang,alang,halang; rintang,,,
+alang,ngolang-alangi,menghalangi; merintangi,sapa sing -- maksudmu?,siapa yang menghalangi maksudmu?,derived
+alang,dialangi,dihalangi; dihadang; dicegat,wong mlaku beli kena ==,orang berjalan tidak boleh dihalangi,derived
+aba,aba,kakek,-- lagi gering ning umah sakit,kakek sedang sakit di rumah sakit,
+abah,abah,ayah,-- Umar siweg lenggih teng ajenge griya,Pak Umar sedang duduk di depan rumah,
+aban,aban,abang suaranya,-- bedug luhur,beduk lohor suaranya besar sekali,
+aban-aban,aban-aban,menurut berita,-- tangga arep hajatan,menurut berita tetangga akan melaksanakan selamatan,
+abang,abang,merah,warna klambi iku --,warna baju itu merah,
+abdi,abdi,aku; saya,-- bade tindak ke pasar,saya akan pergi ke pasar,
+aben,aben,perbuatan bahan makanan yang terakhir dengan bentuk paling besar daripada yang lainnya,abah gawe -- misro,Bapak sedang membuat misro yang terbesar,
+banyu,banyu,air,banyu kanggo nginum sing bersih,air untuk minum yang bersih,
+mangan,mangan,makan,hayu kita -- sega lengko,ayo kita makan nasi lengko,
+teka,teka,datang,bocah kuen nembe -- saka sekolah,anak itu baru datang dari sekolah,`;
+
+      // APPLICATION STATE
+      let rawDictionary = [];
+      let dictionaryData = []; // processed data with resolved placeholders
+      let fuseEngine = null;
+      let selectedRelationFilter = "ALL"; // 'ALL', 'ROOT', 'DERIVED'
+      let currentActiveWord = null;
+
+      /* ----------------------------------------------------
+           2. INITIALIZATION & PLACEHOLDER ENGINE
+        ---------------------------------------------------- */
+      window.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+        initLenisScroll();
+        initNavbarScrollEffect();
+
+        // Fetch dynamic CSV file with Fallback
+        fetch("raw_data/kamus.csv")
+          .then((response) => {
+            if (!response.ok)
+              throw new Error("File CSV lokal tidak ditemukan.");
+            return response.text();
+          })
+          .then((csvText) => {
+            parseAndInitializeData(csvText);
+          })
+          .catch(() => {
+            // Fallback to embedded sample CSV dataset
+            parseAndInitializeData(fallbackCsvData);
+          });
+      });
+
+      function parseAndInitializeData(csvString) {
+        Papa.parse(csvString, {
+          header: true,
+          skipEmptyLines: true,
+          dynamicTyping: true,
+          complete: function (results) {
+            processParsedData(results.data);
+          },
+          error: function (err) {
+            console.error("PapaParse error:", err);
+          },
+        });
+      }
+
+      /* ----------------------------------------------------
+           3. PLACEHOLDER PROCESSING LOGIC
+           -- -> headword
+           == -> form
+        ---------------------------------------------------- */
+      function processPlaceholder(exampleText, headwordVal, formVal) {
+        if (!exampleText || exampleText === "..." || exampleText === "null")
+          return "";
+        let processed = String(exampleText);
+
+        // Replace '--' with headword
+        if (headwordVal) {
+          processed = processed.replace(/--/g, headwordVal);
+        }
+
+        // Replace '==' with form
+        if (formVal) {
+          processed = processed.replace(/==/g, formVal);
+        }
+
+        return processed.trim();
+      }
+
+      function processParsedData(rawData) {
+        rawDictionary = rawData;
+
+        dictionaryData = rawData
+          .map((row, idx) => {
+            const headwordClean = cleanText(row.headword);
+            const formClean = cleanText(row.form) || headwordClean;
+            const meaningClean = cleanText(row.meaning);
+            const exampleCirebonRaw = cleanText(row.example_cirebon);
+            const exampleIndonesiaClean = cleanText(row.example_indonesia);
+            const relationClean = cleanText(row.relation);
+
+            // Process placeholders in Cirebon example
+            const processedExampleCirebon = processPlaceholder(
+              exampleCirebonRaw,
+              headwordClean,
+              formClean,
+            );
+
+            return {
+              id: `word-${idx + 1}`,
+              headword: headwordClean,
+              form: formClean,
+              meaning: meaningClean,
+              example_cirebon: processedExampleCirebon,
+              example_indonesia: exampleIndonesiaClean,
+              relation: relationClean === "derived" ? "derived" : "",
+            };
+          })
+          .filter((item) => item.headword !== "" && item.meaning !== "");
+
+        initFuseSearch();
+        renderFilterCounts();
+        renderCards();
+        updateStatisticsCounters();
+      }
+
+      function cleanText(val) {
+        if (!val || val === "..." || val === "null" || val === "undefined")
+          return "";
+        return String(val).trim();
+      }
+
+      /* ----------------------------------------------------
+           4. FUSE.JS FUZZY SEARCH SETUP
+        ---------------------------------------------------- */
+      function initFuseSearch() {
+        const options = {
+          keys: [
+            { name: "headword", weight: 0.35 },
+            { name: "form", weight: 0.25 },
+            { name: "meaning", weight: 0.25 },
+            { name: "example_cirebon", weight: 0.1 },
+            { name: "example_indonesia", weight: 0.05 },
+          ],
+          threshold: 0.35,
+          ignoreLocation: true,
+        };
+        fuseEngine = new Fuse(dictionaryData, options);
+      }
+
+      /* ----------------------------------------------------
+           5. FILTERING & CARDS RENDERING
+        ---------------------------------------------------- */
+      function renderFilterCounts() {
+        const total = dictionaryData.length;
+        const rootCount = dictionaryData.filter(
+          (d) => d.relation !== "derived",
+        ).length;
+        const derivedCount = dictionaryData.filter(
+          (d) => d.relation === "derived",
+        ).length;
+
+        document.getElementById("count-all").textContent = total;
+        document.getElementById("count-root").textContent = rootCount;
+        document.getElementById("count-derived").textContent = derivedCount;
+      }
+
+      function filterByRelation(type) {
+        selectedRelationFilter = type;
+
+        document.querySelectorAll(".filter-pill").forEach((btn) => {
+          btn.className =
+            "filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-white text-navy-900 hover:bg-cream-100";
+        });
+
+        if (type === "ALL") {
+          document.getElementById("filter-btn-all").className =
+            "filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-navy-900 text-white";
+        } else if (type === "ROOT") {
+          document.getElementById("filter-btn-root").className =
+            "filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-coral-500 text-white";
+        } else if (type === "DERIVED") {
+          document.getElementById("filter-btn-derived").className =
+            "filter-pill btn-bounce border-2 border-navy-900 font-fun font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-playful-sm bg-turquoise-500 text-white";
+        }
+
+        renderCards();
+      }
+
+      function resetAllFilters() {
+        document.getElementById("main-search-input").value = "";
+        document.getElementById("clear-search-btn").classList.add("hidden");
+        filterByRelation("ALL");
+      }
+
+      function renderCards() {
+        const grid = document.getElementById("cards-grid");
+        const emptyState = document.getElementById("empty-state");
+        const query = document.getElementById("main-search-input").value.trim();
+        const sortMode = document.getElementById("sort-select").value;
+
+        grid.innerHTML = "";
+        let filtered = [];
+
+        // 1. Fuse.js Fuzzy Search
+        if (query !== "" && fuseEngine) {
+          const results = fuseEngine.search(query);
+          filtered = results.map((r) => r.item);
+        } else {
+          filtered = [...dictionaryData];
+        }
+
+        // 2. Relation Filter
+        if (selectedRelationFilter === "ROOT") {
+          filtered = filtered.filter((item) => item.relation !== "derived");
+        } else if (selectedRelationFilter === "DERIVED") {
+          filtered = filtered.filter((item) => item.relation === "derived");
+        }
+
+        // 3. Sorting
+        filtered.sort((a, b) => {
+          if (sortMode === "az") return a.headword.localeCompare(b.headword);
+          if (sortMode === "za") return b.headword.localeCompare(a.headword);
+          if (sortMode === "meaning") return a.meaning.localeCompare(b.meaning);
+          return 0;
+        });
+
+        document.getElementById("results-count-badge").textContent =
+          `${filtered.length} entry`;
+
+        if (filtered.length === 0) {
+          emptyState.classList.remove("hidden");
+          return;
+        } else {
+          emptyState.classList.add("hidden");
+        }
+
+        filtered.forEach((item, index) => {
+          const isDerived = item.relation === "derived";
+          const tiltClass =
+            index % 2 === 0 ? "card-tilt-left" : "card-tilt-right";
+          const hasExample = item.example_cirebon !== "";
+
+          const cardHTML = `
+                    <div onclick="openWordModal('${item.id}')" class="${tiltClass} bg-white border-3 border-navy-900 rounded-3xl p-5 shadow-playful cursor-pointer flex flex-col justify-between space-y-4 hover:shadow-playful-lg">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-fun font-bold px-3 py-1 rounded-full border border-navy-900 ${isDerived ? "bg-turquoise-400 text-navy-900" : "bg-warmyellow text-navy-900"}">
+                                    ${isDerived ? "🌱 Bentuk Turunan" : "📖 Kata Dasar"}
+                                </span>
+                                <button onclick="event.stopPropagation(); speakWord('${escapeQuotes(item.form)}')" class="btn-bounce w-8 h-8 rounded-xl bg-cream-100 border-2 border-navy-900 flex items-center justify-center text-navy-900" title="Dengar Suara">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div>
+                                <h3 class="font-fun text-3xl font-extrabold text-navy-900 tracking-wide">${item.headword}</h3>
+                                <p class="font-fun text-lg font-bold text-coral-500">${item.meaning}</p>
+                                <div class="text-xs font-bold text-slate-500 font-sans pt-1">Bentuk: <span class="text-navy-900">${item.form}</span></div>
+                            </div>
+
+                            ${
+                              hasExample
+                                ? `
+                                <div class="bg-cream-100 p-3 rounded-2xl border border-navy-900/20 text-xs space-y-0.5 font-sans">
+                                    <p class="font-bold text-navy-900">"— ${item.example_cirebon}"</p>
+                                    ${item.example_indonesia ? `<p class="text-slate-500 italic font-medium">"${item.example_indonesia}"</p>` : ""}
+                                </div>
+                            `
+                                : ""
+                            }
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between border-t border-slate-100 text-[11px] font-fun font-bold text-slate-400">
+                            <span>Lihat detail kata ➡️</span>
+                        </div>
+                    </div>
+                `;
+          grid.innerHTML += cardHTML;
+        });
+
+        lucide.createIcons();
+
+        // GSAP Card Stagger Animation
+        gsap.from("#cards-grid > div", {
+          opacity: 0,
+          y: 12,
+          duration: 0.3,
+          stagger: 0.03,
+          ease: "power2.out",
+        });
+      }
+
+      /* ----------------------------------------------------
+           6. SEARCH INPUT CONTROLLERS
+        ---------------------------------------------------- */
+      function handleSearch() {
+        const query = document.getElementById("main-search-input").value.trim();
+        document
+          .getElementById("clear-search-btn")
+          .classList.toggle("hidden", query === "");
+        renderCards();
+      }
+
+      function clearSearch() {
+        document.getElementById("main-search-input").value = "";
+        document.getElementById("clear-search-btn").classList.add("hidden");
+        renderCards();
+      }
+
+      function setQuickSearch(word) {
+        document.getElementById("main-search-input").value = word;
+        document.getElementById("clear-search-btn").classList.remove("hidden");
+        renderCards();
+      }
+
+      function executeSearchTrigger() {
+        document
+          .getElementById("search-section")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      /* ----------------------------------------------------
+           7. DETAILED WORD MODAL (WITH DERIVED FORMS GROUPING)
+        ---------------------------------------------------- */
+      function openWordModal(id) {
+        const item = dictionaryData.find((d) => d.id === id);
+        if (!item) return;
+
+        currentActiveWord = item;
+
+        const isDerived = item.relation === "derived";
+        const relationBadge = document.getElementById("modal-relation-badge");
+        relationBadge.textContent = isDerived
+          ? "🌱 Bentuk Turunan"
+          : "📖 Kata Dasar";
+        relationBadge.className = `text-xs font-fun font-bold px-3 py-1 rounded-full border border-navy-900 ${isDerived ? "bg-turquoise-400 text-navy-900" : "bg-warmyellow text-navy-900"}`;
+
+        document.getElementById("modal-headword").textContent = item.headword;
+        document.getElementById("modal-meaning").textContent = item.meaning;
+        document.getElementById("modal-form").textContent = item.form;
+
+        const exampleBox = document.getElementById("modal-example-container");
+        if (item.example_cirebon) {
+          exampleBox.classList.remove("hidden");
+          document.getElementById("modal-example-cirebon").textContent =
+            `"— ${item.example_cirebon}"`;
+          document.getElementById("modal-example-indonesia").textContent =
+            item.example_indonesia ? `"${item.example_indonesia}"` : "";
+        } else {
+          exampleBox.classList.add("hidden");
+        }
+
+        // Find all related derived forms sharing the same headword
+        const derivedForms = dictionaryData.filter(
+          (d) =>
+            d.headword.toLowerCase() === item.headword.toLowerCase() &&
+            d.relation === "derived",
+        );
+        const derivedContainer = document.getElementById(
+          "modal-derived-container",
+        );
+        const derivedList = document.getElementById("modal-derived-list");
+
+        if (derivedForms.length > 0) {
+          derivedContainer.classList.remove("hidden");
+          derivedList.innerHTML = "";
+          derivedForms.forEach((df) => {
+            derivedList.innerHTML += `
+                        <div class="bg-cream-50 p-3 rounded-xl border border-navy-900 font-sans text-xs space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-extrabold text-navy-900 text-sm">${df.form}</span>
+                                <span class="text-coral-500 font-bold">${df.meaning}</span>
+                            </div>
+                            ${df.example_cirebon ? `<p class="text-slate-700 italic">"${df.example_cirebon}"</p>` : ""}
+                        </div>
+                    `;
+          });
+        } else {
+          derivedContainer.classList.add("hidden");
+        }
+
+        const modal = document.getElementById("word-modal");
+        modal.classList.remove("hidden");
+
+        gsap.from("#word-modal > div", {
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.25,
+          ease: "back.out(1.4)",
+        });
+      }
+
+      function closeWordModal() {
+        document.getElementById("word-modal").classList.add("hidden");
+      }
+
+      /* ----------------------------------------------------
+           8. RANDOM WORD MODAL
+        ---------------------------------------------------- */
+      function triggerRandomWord() {
+        if (dictionaryData.length === 0) return;
+
+        const randomIndex = Math.floor(Math.random() * dictionaryData.length);
+        const randomItem = dictionaryData[randomIndex];
+
+        document.getElementById("random-headword").textContent =
+          randomItem.headword;
+        document.getElementById("random-meaning").textContent =
+          randomItem.meaning;
+        document.getElementById("random-form").textContent = randomItem.form;
+
+        const exampleBox = document.getElementById("random-example-box");
+        if (randomItem.example_cirebon) {
+          exampleBox.classList.remove("hidden");
+          document.getElementById("random-example-cirebon").textContent =
+            `"— ${randomItem.example_cirebon}"`;
+          document.getElementById("random-example-indonesia").textContent =
+            randomItem.example_indonesia
+              ? `"${randomItem.example_indonesia}"`
+              : "";
+        } else {
+          exampleBox.classList.add("hidden");
+        }
+
+        const modal = document.getElementById("random-modal");
+        modal.classList.remove("hidden");
+
+        confetti({
+          particleCount: 30,
+          spread: 50,
+          origin: { y: 0.6 },
+        });
+
+        gsap.from("#random-modal > div", {
+          scale: 0.85,
+          opacity: 0,
+          duration: 0.25,
+          ease: "back.out(1.6)",
+        });
+      }
+
+      function closeRandomModal() {
+        document.getElementById("random-modal").classList.add("hidden");
+      }
+
+      /* ----------------------------------------------------
+           9. STATISTICAL COUNTERS (GSAP SCROLLTRIGGER)
+        ---------------------------------------------------- */
+      function updateStatisticsCounters() {
+        const totalWords = dictionaryData.length;
+        const totalHeadwords = new Set(dictionaryData.map((d) => d.headword))
+          .size;
+        const totalDerived = dictionaryData.filter(
+          (d) => d.relation === "derived",
+        ).length;
+
+        animateCounter("stat-words", totalWords);
+        animateCounter("stat-headwords", totalHeadwords);
+        animateCounter("stat-derived", totalDerived);
+      }
+
+      function animateCounter(elementId, targetValue) {
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: targetValue,
+          duration: 1.5,
+          ease: "power1.out",
+          onUpdate: () => {
+            document.getElementById(elementId).textContent = Math.floor(
+              obj.val,
+            ).toLocaleString("id-ID");
+          },
+        });
+      }
+
+      /* ----------------------------------------------------
+           10. SPEECH SYNTHESIS & CSV UPLOAD
+        ---------------------------------------------------- */
+      function speakWord(text) {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "id-ID";
+          utterance.rate = 0.9;
+          window.speechSynthesis.speak(utterance);
+        }
+      }
+
+      function speakCurrentModalWord() {
+        if (currentActiveWord) speakWord(currentActiveWord.form);
+      }
+
+      function openCsvModal() {
+        document.getElementById("csv-modal").classList.remove("hidden");
+      }
+
+      function closeCsvModal() {
+        document.getElementById("csv-modal").classList.add("hidden");
+      }
+
+      function handleFileUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          document.getElementById("csv-file-name").textContent = file.name;
+          Papa.parse(file, {
+            header: true,
+            skipEmptyLines: true,
+            dynamicTyping: true,
+            complete: function (results) {
+              processParsedData(results.data);
+              closeCsvModal();
+              confetti({ particleCount: 50, spread: 70 });
+            },
+          });
+        }
+      }
+
+      /* ----------------------------------------------------
+           11. SCROLL & NAVIGATION UTILITIES
+        ---------------------------------------------------- */
+      function initLenisScroll() {
+        const lenis = new Lenis({
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        });
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+
+      function initNavbarScrollEffect() {
+        window.addEventListener("scroll", () => {
+          const nav = document.getElementById("navbar");
+          if (window.scrollY > 40) {
+            nav.classList.add("scrolled");
+          } else {
+            nav.classList.remove("scrolled");
+          }
+        });
+      }
+
+      function toggleMobileMenu() {
+        const menu = document.getElementById("mobile-menu");
+        menu.classList.toggle("hidden");
+      }
+
+      function escapeQuotes(str) {
+        if (!str) return "";
+        return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+      }
+    </script>
+  </body>
+</html>
