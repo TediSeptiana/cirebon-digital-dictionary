@@ -89,7 +89,9 @@ function bersihkan_placeholder(?string $text, ?string $pengganti): string {
 
     $hasil = preg_replace_callback(
         '/\s*(?:--|==)\s*/u',
-        static fn(): string => ' ' . $pengganti . ' ',
+        function() use ($pengganti) {
+            return ' ' . $pengganti . ' ';
+        },
         $text
     );
 

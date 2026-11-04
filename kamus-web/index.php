@@ -1,7 +1,64 @@
 <?php
 // Beranda Kamus Digital Cirebon — PHP Native.
-// Form pencarian diarahkan ke features/pencarian/search.php?q=...&arah=...
+require_once __DIR__ . '/config/database.php';
+
+if (!isset($pdo) || !$pdo instanceof PDO) {
+    http_response_code(500);
+    exit('Koneksi database belum tersedia. Periksa config/database.php.');
+}
+
 $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
+
+$themes = [];
+$words = [];
+$total_kosakata = 0;
+$total_tema = 0;
+
+// Helper untuk Emoji & Warna
+// GANTI YANG LAMA DENGAN INI (PHP 7 Compatible)
+function themeEmoji(string $name): string {
+    $n = mb_strtolower($name);
+    if (strpos($n, 'alam') !== false) return '🏞️';
+    if (strpos($n, 'hewan') !== false || strpos($n, 'binatang') !== false) return '🐃';
+    if (strpos($n, 'tumbuh') !== false) return '🌿';
+    if (strpos($n, 'manusia') !== false || strpos($n, 'keluarga') !== false) return '🧑‍🤝‍🧑';
+    if (strpos($n, 'budaya') !== false) return '🎨';
+    if (strpos($n, 'kegiatan') !== false || strpos($n, 'tindakan') !== false) return '🏃';
+    if (strpos($n, 'kata') !== false) return '💬';
+    return '📚';
+}
+function themeColor(int $index): string {
+    return ['mint','butter','blush','sky','lilac','peach'][$index % 6];
+}
+
+try {
+    // Ambil 6 tema dengan jumlah kata terbanyak
+    $themes = $pdo->query("
+        SELECT t.nama_tema, COUNT(k.id_kandidat) AS jumlah
+        FROM tema t
+        LEFT JOIN kosakata k ON k.id_tema = t.id_tema
+        GROUP BY t.id_tema, t.nama_tema
+        ORDER BY jumlah DESC, t.nama_tema ASC
+        LIMIT 6
+    ")->fetchAll(PDO::FETCH_ASSOC);
+
+    // Ambil 4 kosakata acak untuk pilihan
+    $words = $pdo->query("
+        SELECT k.id_kandidat, k.lema_cirebon, k.konsep_indonesia, k.makna, t.nama_tema
+        FROM kosakata k
+        LEFT JOIN tema t ON t.id_tema = k.id_tema
+        ORDER BY RANDOM()
+        LIMIT 4
+    ")->fetchAll(PDO::FETCH_ASSOC);
+
+    // Hitung total untuk statistik
+    $total_kosakata = (int)$pdo->query("SELECT COUNT(*) FROM kosakata")->fetchColumn();
+    $total_tema = (int)$pdo->query("SELECT COUNT(*) FROM tema")->fetchColumn();
+
+} catch (Throwable $e) {
+    error_log("Homepage DB error: " . $e->getMessage());
+    // Biarkan array kosong jika error, halaman tetap tampil
+}
 ?>
 <!doctype html>
 <html lang="id">
@@ -73,7 +130,7 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
     .section-link { white-space: nowrap; border: 1px solid #c7d9cc; border-radius: 999px; padding: 9px 14px; font-weight: 800; font-size: .86rem; background: white; }
     .section-link:hover { background: var(--mint); }
     .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
-    .category { min-height: 155px; padding: 18px 12px; text-align: center; border-radius: 22px; transition: transform .2s, box-shadow .2s; }
+    .category { min-height: 155px; padding: 18px 12px; text-align: center; border-radius: 22px; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column; justify-content: center; align-items: center; }
     .category:hover, .word-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .category .emoji { display: block; font-size: 2.5rem; margin-bottom: 8px; }
     .category strong { display: block; font-size: .98rem; }
@@ -82,11 +139,11 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
     .sky { background: #dff3ff; } .lilac { background: #eee5ff; } .peach { background: #ffead7; }
     .words-section { background: #eff8e9; position: relative; overflow: hidden; }
     .word-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
-    .word-card { background: white; border: 1px solid #edf0e9; padding: 18px; border-radius: 19px; box-shadow: 0 5px 14px #234b3510; transition: transform .2s, box-shadow .2s; }
-    .tag { display: inline-block; border-radius: 999px; padding: 4px 9px; font-size: .72rem; font-weight: 900; background: var(--mint); color: var(--green); }
+    .word-card { background: white; border: 1px solid #edf0e9; padding: 18px; border-radius: 19px; box-shadow: 0 5px 14px #234b3510; transition: transform .2s, box-shadow .2s; display: flex; flex-direction: column;}
+    .tag { display: inline-block; border-radius: 999px; padding: 4px 9px; font-size: .72rem; font-weight: 900; background: var(--mint); color: var(--green); align-self: flex-start; }
     .word-card h3 { margin: 12px 0 0; font-size: 1.45rem; }
     .word-card p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
-    .word-card .word-emoji { float: right; font-size: 2rem; }
+    .word-card .word-emoji { float: right; font-size: 2rem; margin-top: -10px;}
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 38px 0; }
     .stat { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .stat-icon { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: var(--green); color: white; font-size: 1.4rem; }
@@ -159,15 +216,18 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
         <span class="eyebrow">✨ Ayo jelajahi bahasa daerah!</span>
         <h1>Temukan Kata dalam <span class="highlight">Bahasa Cirebon</span></h1>
         <p class="hero-copy">Belajar mengenal dan melestarikan bahasa Cirebon dengan cara yang mudah, menyenangkan, dan interaktif.</p>
-        <form class="search-box" action="features/pencarian/search.php" method="get">
-          <span aria-hidden="true" style="align-self:center;padding-left:9px;font-size:1.2rem">🔎</span>
-          <input type="search" name="q" value="<?= htmlspecialchars($kata, ENT_QUOTES, 'UTF-8') ?>" placeholder="Ketik kata dalam bahasa Indonesia atau Cirebon..." aria-label="Kata yang ingin dicari" required>
-          <button type="submit">Cari kata →</button>
+        
+        <form action="features/pencarian/search.php" method="get">
+          <div class="search-box">
+            <span aria-hidden="true" style="align-self:center;padding-left:9px;font-size:1.2rem">🔎</span>
+            <input type="search" name="q" value="<?= htmlspecialchars($kata, ENT_QUOTES, 'UTF-8') ?>" placeholder="Ketik kata dalam bahasa Indonesia atau Cirebon..." aria-label="Kata yang ingin dicari" required>
+            <button type="submit">Cari kata →</button>
+          </div>
+          <div class="direction" aria-label="Arah terjemahan">
+            <label><input type="radio" name="arah" value="id-to-crb" checked> 🇮🇩 Indonesia → Cirebon</label>
+            <label><input type="radio" name="arah" value="crb-to-id"> 🔁 Cirebon → Indonesia</label>
+          </div>
         </form>
-        <div class="direction" aria-label="Arah terjemahan">
-          <label><input type="radio" name="arah-choice" value="id-to-crb" checked> 🇮🇩 Indonesia → Cirebon</label>
-          <label><input type="radio" name="arah-choice" value="crb-to-id"> 🔁 Cirebon → Indonesia</label>
-        </div>
       </div>
       <div class="hero-art" aria-label="Ilustrasi buku belajar bahasa Cirebon">
         <div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
@@ -189,12 +249,17 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
         <a class="section-link" href="kategori.php">Lihat semua kategori →</a>
       </div>
       <div class="category-grid">
-        <a class="category mint" href="kategori.php?tema=Alam"><span class="emoji">🏞️</span><strong>Alam</strong><small>Jelajahi sekitar</small></a>
-        <a class="category butter" href="kategori.php?tema=Hewan"><span class="emoji">🐃</span><strong>Hewan</strong><small>Teman berbulu</small></a>
-        <a class="category blush" href="kategori.php?tema=Tumbuhan"><span class="emoji">🌿</span><strong>Tumbuhan</strong><small>Dunia hijau</small></a>
-        <a class="category sky" href="kategori.php?tema=Manusia"><span class="emoji">🧑‍🤝‍🧑</span><strong>Manusia</strong><small>Keluarga & teman</small></a>
-        <a class="category lilac" href="kategori.php?tema=Kehidupan"><span class="emoji">🏡</span><strong>Kehidupan sehari-hari</strong><small>Kata sehari-hari</small></a>
-        <a class="category peach" href="kategori.php?tema=Budaya"><span class="emoji">🎨</span><strong>Budaya</strong><small>Warisan lokal</small></a>
+        <?php if (!empty($themes)): ?>
+          <?php foreach ($themes as $i => $theme): ?>
+            <a class="category <?= themeColor($i) ?>" href="kategori.php?tema=<?= rawurlencode($theme['nama_tema']) ?>">
+              <span class="emoji"><?= themeEmoji($theme['nama_tema']) ?></span>
+              <strong><?= htmlspecialchars($theme['nama_tema']) ?></strong>
+              <small><?= number_format((int)$theme['jumlah'],0,',','.') ?> kata</small>
+            </a>
+          <?php endforeach; ?>
+        <?php else: ?>
+            <p style="grid-column: 1/-1; text-align: center; color: var(--muted);">Belum ada data kategori di database.</p>
+        <?php endif; ?>
       </div>
     </div>
   </section>
@@ -206,18 +271,36 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
         <a class="section-link" href="features/pencarian/search.php">Jelajahi kosakata →</a>
       </div>
       <div class="word-grid">
-        <a class="word-card" href="features/pencarian/search.php?q=awan"><span class="tag">Alam</span><span class="word-emoji">☁️</span><h3>awan</h3><p>Contoh kata — cari detailnya</p></a>
-        <a class="word-card" href="features/pencarian/search.php?q=manuk"><span class="tag" style="background:#fff0bf;color:#8c6100">Hewan</span><span class="word-emoji">🐦</span><h3>manuk</h3><p>Burung</p></a>
-        <a class="word-card" href="features/pencarian/search.php?q=sengon"><span class="tag" style="background:#ffe5eb;color:#a73c50">Tumbuhan</span><span class="word-emoji">🌳</span><h3>sengon</h3><p>Pohon sengon</p></a>
-        <a class="word-card" href="features/pencarian/search.php?q=omah"><span class="tag" style="background:#dff3ff;color:#226a91">Kehidupan</span><span class="word-emoji">🏠</span><h3>omah</h3><p>Rumah</p></a>
+        <?php if (!empty($words)): ?>
+          <?php foreach ($words as $word): ?>
+            <a class="word-card" href="detail.php?id=<?= rawurlencode((string)$word['id_kandidat']) ?>">
+              <span class="tag"><?= htmlspecialchars($word['nama_tema'] ?? 'Tanpa tema') ?></span>
+              <span class="word-emoji">📖</span>
+              <h3><?= htmlspecialchars($word['lema_cirebon']) ?></h3>
+              <p><?= htmlspecialchars($word['makna'] ?: $word['konsep_indonesia'] ?: 'Makna belum tersedia') ?></p>
+            </a>
+          <?php endforeach; ?>
+        <?php else: ?>
+            <p style="grid-column: 1/-1; text-align: center; color: var(--muted);">Belum ada data kosakata di database.</p>
+        <?php endif; ?>
       </div>
     </div>
   </section>
 
-  <section id="tentang" style="padding:24px 0 38px">
+  <section id="tentang" style="padding:50px 0 38px">
+    <div class="wrap" style="margin-bottom: 40px;">
+      <div style="background: #fff; border-radius: 22px; padding: 35px; box-shadow: var(--shadow); max-width: 800px; margin: 0 auto; text-align: center; border: 1px solid #edf0e9;">
+        <div class="kicker" style="margin-bottom: 10px;">📖 Sekilas Tentang</div>
+        <h2 style="margin-top: 0; color: var(--green); margin-bottom: 15px;">Apa itu Kamus Cirebon?</h2>
+        <p style="color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 0;">
+          Kamus Cirebon adalah platform digital yang didedikasikan untuk melestarikan dan memperkenalkan Bahasa Cirebon kepada generasi muda. 
+          Dengan semangat <em>"Leluhur, Luhung, Lestari"</em>, kami mengumpulkan kosakata, makna, dan contoh kalimat sehari-hari agar kekayaan budaya ini tetap hidup dan mudah dipelajari oleh siapa saja.
+        </p>
+      </div>
+    </div>
     <div class="wrap stats">
-      <div class="stat"><span class="stat-icon">📖</span><div><strong>Ribuan kata</strong><small>Terus bertambah</small></div></div>
-      <div class="stat"><span class="stat-icon" style="background:#e8a900">▦</span><div><strong>Beragam tema</strong><small>Belajar sesuai minat</small></div></div>
+      <div class="stat"><span class="stat-icon">📖</span><div><strong><?= number_format($total_kosakata, 0, ',', '.') ?> Kata</strong><small>Terus bertambah</small></div></div>
+      <div class="stat"><span class="stat-icon" style="background:#e8a900">▦</span><div><strong><?= number_format($total_tema, 0, ',', '.') ?> Tema</strong><small>Belajar sesuai minat</small></div></div>
       <div class="stat"><span class="stat-icon" style="background:#e8786b">♡</span><div><strong>Untuk semua</strong><small>Siswa & masyarakat</small></div></div>
       <div class="stat"><span class="stat-icon" style="background:#6a83c9">🌱</span><div><strong>Bahasa lestari</strong><small>Warisan kita bersama</small></div></div>
     </div>
@@ -237,19 +320,6 @@ $kata = isset($_GET['q']) ? trim($_GET['q']) : '';
   menuToggle.addEventListener('click', () => {
     const opened = navLinks.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(opened));
-  });
-
-  // Teruskan pilihan arah pencarian sebagai parameter form.
-  document.querySelector('.search-box').addEventListener('submit', function () {
-    const selected = document.querySelector('input[name="arah-choice"]:checked');
-    let hidden = this.querySelector('input[name="arah"]');
-    if (!hidden) {
-      hidden = document.createElement('input');
-      hidden.type = 'hidden';
-      hidden.name = 'arah';
-      this.appendChild(hidden);
-    }
-    hidden.value = selected ? selected.value : 'id-to-crb';
   });
 </script>
 </body>

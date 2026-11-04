@@ -45,13 +45,13 @@ try {
         $params[':q2'] = '%' . $q . '%';
         $params[':q3'] = '%' . $q . '%';
     }
-    if ($statusFilter !== '' && in_array($statusFilter, ['belum_divalidasi','sudah_divalidasi'], true)) {
-        if ($statusFilter === 'belum_divalidasi') {
-            $where[] = "v.status_validasi_bahasa = 'belum_divalidasi'";
-        } else {
-            $where[] = "v.status_validasi_bahasa <> 'belum_divalidasi'";
-        }
+    
+    // Perbaikan Filter: Spesifik per status
+    if ($statusFilter !== '' && in_array($statusFilter, $allowedStatuses, true)) {
+        $where[] = "v.status_validasi_bahasa = :status";
+        $params[':status'] = $statusFilter;
     }
+    
     $whereSql = $where ? 'WHERE ' . implode(' AND ', $where) : '';
 
     $countStmt = $pdo->prepare("
@@ -79,7 +79,7 @@ try {
                    (SELECT c.status_contoh
                     FROM contoh c
                     WHERE c.id_kandidat = v.id_kandidat
-                    ORDER BY c.id_kandidat
+                    ORDER BY c.id_contoh
                     LIMIT 1),
                    '—'
                ) AS status_contoh,
@@ -147,16 +147,11 @@ $flash = (string)($_SESSION['flash'] ?? '');
 unset($_SESSION['flash']);
 function statusLabel(string $status): string {
     switch ($status) {
-        case 'belum_divalidasi':
-            return 'Belum divalidasi';
-        case 'valid':
-            return 'Valid';
-        case 'perlu_perbaikan':
-            return 'Perlu perbaikan';
-        case 'ditolak':
-            return 'Ditolak';
-        default:
-            return $status !== '' ? $status : 'Belum diisi';
+        case 'belum_divalidasi': return 'Belum divalidasi';
+        case 'valid': return 'Valid';
+        case 'perlu_perbaikan': return 'Perlu perbaikan';
+        case 'ditolak': return 'Ditolak';
+        default: return $status !== '' ? $status : 'Belum diisi';
     }
 }
 ?>
@@ -180,7 +175,13 @@ function statusLabel(string $status): string {
 </nav><div class="navlabel">Akun</div><nav class="nav"><a href="logout.php"><span>↪</span>Keluar</a></nav>
 </aside>
 <div class="main">
-<header class="topbar"><strong>Validasi Bahasa</strong><span class="user">Admin: <b><?= e((string)($_SESSION['admin_username'] ?? 'Admin')) ?></b></span></header>
+<header class="topbar">
+  <strong>Validasi Bahasa</strong>
+  <div style="display:flex; align-items:center; gap:15px;">
+    <a href="../../index.php" target="_blank" style="background:var(--mint); color:var(--green); padding:7px 12px; border-radius:8px; font-weight:800; font-size:.85rem; border:1px solid #bce1cb;">🌐 Lihat Website</a>
+    <span class="user">Admin: <b><?= e((string)($_SESSION['admin_username'] ?? 'Admin')) ?></b></span>
+  </div>
+</header>
 <main class="content">
 <section class="heading"><h1>Periksa kosakata ✨</h1><p>Tinjau status validasi bahasa dan perbarui statusnya langsung dari panel admin.</p></section>
 <?php if ($flash !== ''): ?><div class="flash"><?= e($flash) ?></div><?php endif; ?>
@@ -190,7 +191,17 @@ function statusLabel(string $status): string {
 <div class="stats"><div class="stat"><small>Total data validasi</small><strong><?= number_format($total,0,',','.') ?></strong></div><div class="stat"><small>Belum divalidasi (semua data)</small><strong><?= number_format($totalPending,0,',','.') ?></strong></div></div>
 <section class="panel">
 <div class="panel-head"><h2>Daftar validasi</h2><small>Halaman <?= $page ?> dari <?= $totalPages ?></small></div>
-<form class="toolbar" method="get"><input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari ID, lema Cirebon, atau konsep Indonesia"><select name="status"><option value="">Semua status</option><option value="belum_divalidasi" <?= $statusFilter==='belum_divalidasi'?'selected':'' ?>>Belum divalidasi</option><option value="sudah_divalidasi" <?= $statusFilter==='sudah_divalidasi'?'selected':'' ?>>Sudah divalidasi</option></select><button class="btn" type="submit">Filter</button></form>
+<form class="toolbar" method="get">
+  <input type="search" name="q" value="<?= e($q) ?>" placeholder="Cari ID, lema Cirebon, atau konsep Indonesia">
+  <select name="status">
+    <option value="">Semua status</option>
+    <option value="belum_divalidasi" <?= $statusFilter==='belum_divalidasi'?'selected':'' ?>>Belum divalidasi</option>
+    <option value="valid" <?= $statusFilter==='valid'?'selected':'' ?>>Valid</option>
+    <option value="perlu_perbaikan" <?= $statusFilter==='perlu_perbaikan'?'selected':'' ?>>Perlu Perbaikan</option>
+    <option value="ditolak" <?= $statusFilter==='ditolak'?'selected':'' ?>>Ditolak</option>
+  </select>
+  <button class="btn" type="submit">Filter</button>
+</form>
 <?php if (!$rows): ?><div class="empty">Tidak ada data yang cocok dengan filter.</div><?php else: ?>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>Kosakata</th><th>Makna</th><th>Status bahasa</th><th>Status contoh</th><th>Catatan / QC</th><th>Ubah status</th></tr></thead><tbody>
 <?php foreach ($rows as $row): $st=(string)$row['status_validasi_bahasa']; ?>

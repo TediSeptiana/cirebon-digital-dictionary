@@ -17,18 +17,20 @@ $offset = ($page - 1) * $perPage;
 function e(?string $value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
+// KODE BARU (PHP 7 Compatible)
 function themeEmoji(string $name): string {
     $n = mb_strtolower($name);
-    if (str_contains($n, 'alam')) return '🏞️';
-    if (str_contains($n, 'hewan') || str_contains($n, 'binatang')) return '🐃';
-    if (str_contains($n, 'tumbuh')) return '🌿';
-    if (str_contains($n, 'manusia') || str_contains($n, 'keluarga')) return '🧑‍🤝‍🧑';
-    if (str_contains($n, 'budaya')) return '🎨';
-    if (str_contains($n, 'tubuh') || str_contains($n, 'kesehatan')) return '🩺';
-    if (str_contains($n, 'kegiatan') || str_contains($n, 'tindakan')) return '🏃';
-    if (str_contains($n, 'kata')) return '💬';
+    if (strpos($n, 'alam') !== false) return '🏞️';
+    if (strpos($n, 'hewan') !== false || strpos($n, 'binatang') !== false) return '🐃';
+    if (strpos($n, 'tumbuh') !== false) return '🌿';
+    if (strpos($n, 'manusia') !== false || strpos($n, 'keluarga') !== false) return '🧑‍🤝‍🧑';
+    if (strpos($n, 'budaya') !== false) return '🎨';
+    if (strpos($n, 'tubuh') !== false || strpos($n, 'kesehatan') !== false) return '🩺';
+    if (strpos($n, 'kegiatan') !== false || strpos($n, 'tindakan') !== false) return '🏃';
+    if (strpos($n, 'kata') !== false) return '💬';
     return '📚';
 }
+
 function themeColor(int $index): string {
     return ['mint','butter','blush','sky','lilac','peach'][$index % 6];
 }
