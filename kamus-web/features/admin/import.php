@@ -30,7 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $pdo->exec("TRUNCATE TABLE staging_csv");
                 $message = 'Data di staging berhasil dibersihkan.';
             } catch (Throwable $ex) {
-                $message = 'Gagal membersihkan staging: ' . $ex->getMessage(); $error = true;
+                error_log('Clear staging error: ' . $ex->getMessage());
+                $message = 'Gagal membersihkan staging. Silakan coba lagi atau hubungi administrator.'; $error = true;
             }
         }
     }
@@ -91,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } catch (Throwable $ex) {
                         if ($pdo->inTransaction()) $pdo->rollBack();
                         error_log('CSV import error: ' . $ex->getMessage());
-                        $message = 'Upload gagal. Detail: ' . $ex->getMessage(); $error = true;
+                        $message = 'Upload gagal diproses. Periksa format CSV dan coba lagi atau hubungi administrator.'; $error = true;
                     }
                     fclose($fh);
                 }
@@ -190,7 +191,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } catch (Throwable $ex) {
                 if ($pdo->inTransaction()) $pdo->rollBack();
                 error_log('Promote error: ' . $ex->getMessage());
-                $message = 'Gagal memproses data: ' . $ex->getMessage(); $error = true;
+                $message = 'Gagal memproses data ke tabel utama. Silakan coba lagi atau hubungi administrator.'; $error = true;
             }
         }
     }

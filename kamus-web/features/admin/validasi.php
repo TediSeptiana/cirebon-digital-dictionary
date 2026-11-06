@@ -106,7 +106,7 @@ try {
 } catch (Throwable $ex) {
     http_response_code(500);
     error_log('Validation page error: ' . $ex->getMessage());
-    $pageError = $ex->getMessage();
+    $pageError = 'Halaman validasi belum bisa memuat data karena masalah pada server. Silakan coba beberapa saat lagi atau hubungi administrator.';
     $rows = [];
     $total = 0;
     $totalPages = 1;
