@@ -13,6 +13,7 @@ $themes = [];
 $words = [];
 $total_kosakata = 0;
 $total_tema = 0;
+$dataError = false;
 
 // Helper untuk Emoji & Warna
 // GANTI YANG LAMA DENGAN INI (PHP 7 Compatible)
@@ -57,7 +58,8 @@ try {
 
 } catch (Throwable $e) {
     error_log("Homepage DB error: " . $e->getMessage());
-    // Biarkan array kosong jika error, halaman tetap tampil
+    $dataError = true;
+    http_response_code(503);
 }
 ?>
 <!doctype html>
@@ -210,6 +212,9 @@ try {
 </header>
 
 <main>
+  <?php if ($dataError): ?>
+  <div class="wrap" style="margin-top:20px"><div style="background:#ffe5eb;color:#9b3348;padding:14px 18px;border-radius:14px;font-weight:800">Sebagian data beranda tidak dapat dimuat karena masalah pada server. Silakan coba beberapa saat lagi atau hubungi administrator.</div></div>
+  <?php endif; ?>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
@@ -249,7 +254,9 @@ try {
         <a class="section-link" href="kategori.php">Lihat semua kategori →</a>
       </div>
       <div class="category-grid">
-        <?php if (!empty($themes)): ?>
+        <?php if ($dataError): ?>
+            <p style="grid-column: 1/-1; text-align: center; color: #9b3348;">Data kategori tidak dapat dimuat saat ini. Silakan coba beberapa saat lagi.</p>
+        <?php elseif (!empty($themes)): ?>
           <?php foreach ($themes as $i => $theme): ?>
             <a class="category <?= themeColor($i) ?>" href="kategori.php?tema=<?= rawurlencode($theme['nama_tema']) ?>">
               <span class="emoji"><?= themeEmoji($theme['nama_tema']) ?></span>
@@ -271,7 +278,9 @@ try {
         <a class="section-link" href="features/pencarian/search.php">Jelajahi kosakata →</a>
       </div>
       <div class="word-grid">
-        <?php if (!empty($words)): ?>
+        <?php if ($dataError): ?>
+            <p style="grid-column: 1/-1; text-align: center; color: #9b3348;">Data kosakata tidak dapat dimuat saat ini. Silakan coba beberapa saat lagi.</p>
+        <?php elseif (!empty($words)): ?>
           <?php foreach ($words as $word): ?>
             <a class="word-card" href="detail.php?id=<?= rawurlencode((string)$word['id_kandidat']) ?>">
               <span class="tag"><?= htmlspecialchars($word['nama_tema'] ?? 'Tanpa tema') ?></span>
@@ -299,8 +308,8 @@ try {
       </div>
     </div>
     <div class="wrap stats">
-      <div class="stat"><span class="stat-icon">📖</span><div><strong><?= number_format($total_kosakata, 0, ',', '.') ?> Kata</strong><small>Terus bertambah</small></div></div>
-      <div class="stat"><span class="stat-icon" style="background:#e8a900">▦</span><div><strong><?= number_format($total_tema, 0, ',', '.') ?> Tema</strong><small>Belajar sesuai minat</small></div></div>
+      <div class="stat"><span class="stat-icon">📖</span><div><strong><?= $dataError ? '&#8212;' : number_format($total_kosakata, 0, ',', '.') . ' Kata' ?></strong><small>Terus bertambah</small></div></div>
+      <div class="stat"><span class="stat-icon" style="background:#e8a900">▦</span><div><strong><?= $dataError ? '&#8212;' : number_format($total_tema, 0, ',', '.') . ' Tema' ?></strong><small>Belajar sesuai minat</small></div></div>
       <div class="stat"><span class="stat-icon" style="background:#e8786b">♡</span><div><strong>Untuk semua</strong><small>Siswa & masyarakat</small></div></div>
       <div class="stat"><span class="stat-icon" style="background:#6a83c9">🌱</span><div><strong>Bahasa lestari</strong><small>Warisan kita bersama</small></div></div>
     </div>

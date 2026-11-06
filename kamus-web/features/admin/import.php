@@ -198,7 +198,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $count = 0;
-if ($stagingColumns) { try { $count = (int)$pdo->query('SELECT COUNT(*) FROM staging_csv')->fetchColumn(); } catch (Throwable $ex) {} }
+$countError = false;
+if ($stagingColumns) {
+    try {
+        $count = (int)$pdo->query('SELECT COUNT(*) FROM staging_csv')->fetchColumn();
+    } catch (Throwable $ex) {
+        error_log('Staging count error: ' . $ex->getMessage());
+        $countError = true;
+    }
+}
 ?>
 <!doctype html>
 <html lang="id"><head>
@@ -226,13 +234,14 @@ if ($stagingColumns) { try { $count = (int)$pdo->query('SELECT COUNT(*) FROM sta
 <section class="heading"><h1>Masukkan data kamus 📥</h1><p>Unggah CSV untuk memasukkan banyak baris sekaligus.</p></section>
 
 <?php if ($message !== ''): ?><div class="flash <?= $error ? 'error' : 'success' ?>"><?= e($message) ?></div><?php endif; ?>
+<?php if ($countError): ?><div class="flash error">Jumlah baris staging tidak dapat dimuat karena masalah pada server. Coba muat ulang halaman atau hubungi administrator.</div><?php endif; ?>
 
 <div class="stat-wrap">
   <div>
     <small>Jumlah baris di staging_csv</small>
     <strong><?= number_format($count,0,',','.') ?> baris</strong>
   </div>
-  <?php if ($count > 0): ?>
+  <?php if ($count > 0 && !$countError): ?>
   <form method="post" onsubmit="return confirm('Yakin ingin menghapus semua data di staging? Data yang sudah di staging tidak akan bisa dikembalikan.');">
     <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
     <input type="hidden" name="action" value="clear">
