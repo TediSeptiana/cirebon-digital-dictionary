@@ -28,6 +28,17 @@ $offset = ($page - 1) * $perPage;
 // FITUR EKSPOR CSV
 // ==========================================
 if (isset($_GET['action']) && $_GET['action'] === 'export') {
+    // Helper: netralkan formula saat CSV dibuka di spreadsheet.
+    // Excel/LibreOffice menganggap sel berawalan = + - @ sebagai formula
+    // dan bisa mengeksekusinya. Apostrof membuat sel diperlakukan sebagai teks.
+    $safeCsvCell = static function ($value): string {
+        $value = (string)$value;
+        if (preg_match('/^[\t\r\n ]*[=+\-@]/u', $value)) {
+            return "'" . $value;
+        }
+        return $value;
+    };
+
     try {
         $stmt = $pdo->query("
             SELECT k.id_kandidat, t.nama_tema, k.konsep_indonesia, k.lema_cirebon,
@@ -52,15 +63,24 @@ if (isset($_GET['action']) && $_GET['action'] === 'export') {
         // Tulis Data
         foreach ($exportData as $row) {
             fputcsv($output, [
-                $row['id_kandidat'], $row['nama_tema'], $row['konsep_indonesia'],
-                $row['lema_cirebon'], $row['makna'], $row['headword_asal'],
-                $row['relation'], $row['catatan'], $row['qc_score'], $row['qc_status_detail']
+                $safeCsvCell($row['id_kandidat'] ?? ''),
+                $safeCsvCell($row['nama_tema'] ?? ''),
+                $safeCsvCell($row['konsep_indonesia'] ?? ''),
+                $safeCsvCell($row['lema_cirebon'] ?? ''),
+                $safeCsvCell($row['makna'] ?? ''),
+                $safeCsvCell($row['headword_asal'] ?? ''),
+                $safeCsvCell($row['relation'] ?? ''),
+                $safeCsvCell($row['catatan'] ?? ''),
+                is_numeric($row['qc_score']) ? $row['qc_score'] : $safeCsvCell($row['qc_score'] ?? ''),
+                $safeCsvCell($row['qc_status_detail'] ?? ''),
             ]);
         }
         fclose($output);
         exit;
     } catch (Throwable $e) {
-        die("Gagal mengekspor data: " . $e->getMessage());
+        error_log('CSV export error: ' . $e->getMessage());
+        http_response_code(500);
+        exit('Gagal mengekspor data. Silakan coba lagi atau hubungi administrator.');
     }
 }
 
