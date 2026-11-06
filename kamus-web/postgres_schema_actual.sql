@@ -318,6 +318,8 @@ CREATE INDEX idx_contoh_kandidat ON public.contoh USING btree (id_kandidat);
 -- Name: idx_kosakata_konsep; Type: INDEX; Schema: public; Owner: -
 --
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 CREATE INDEX idx_kosakata_konsep ON public.kosakata USING btree (lower((konsep_indonesia)::text));
 
 
@@ -333,6 +335,30 @@ CREATE INDEX idx_kosakata_lema ON public.kosakata USING btree (lower((lema_cireb
 --
 
 CREATE INDEX idx_kosakata_tema ON public.kosakata USING btree (id_tema);
+
+--
+-- Name: idx_kosakata_konsep_trgm; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_kosakata_konsep_trgm ON public.kosakata USING gin (konsep_indonesia gin_trgm_ops);
+
+--
+-- Name: idx_kosakata_lema_trgm; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_kosakata_lema_trgm ON public.kosakata USING gin (lema_cirebon gin_trgm_ops);
+
+--
+-- Name: idx_kosakata_makna_trgm; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_kosakata_makna_trgm ON public.kosakata USING gin (makna gin_trgm_ops);
+
+--
+-- Name: idx_kosakata_headword_trgm; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX idx_kosakata_headword_trgm ON public.kosakata USING gin (headword_asal gin_trgm_ops);
 
 
 --
