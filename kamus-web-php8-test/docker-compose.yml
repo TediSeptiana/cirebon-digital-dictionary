@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  web:
+    image: php:8.3-apache
+    container_name: kamus-php8-test
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - PHP_DISPLAY_ERRORS=1
+      - PHP_ERROR_REPORTING=E_ALL
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_pgsql pgsql && apache2-foreground"
