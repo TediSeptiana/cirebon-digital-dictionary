@@ -136,10 +136,10 @@ if (!$notFound && is_array($word)) {
 <script>
   // Loader CarakanJS dengan fallback CDN
   (function () {
+    if (window.CarakanJS) return;
     var cdns = [
       'https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js',
-      'https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js',
-      'https://cdn.jsdelivr.net/npm/carakanjs/dist/umd/index.min.js'
+      'https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js'
     ];
     var i = 0;
     function next() {
@@ -276,7 +276,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (konversiSemua()) return;
 
   var attempts = 0;
-  var timer = setInterval(function () {
+  var timer = setInterval(function () { if (window.CarakanJS) return;
     attempts++;
     if (konversiSemua() || attempts > 30) {
       clearInterval(timer);

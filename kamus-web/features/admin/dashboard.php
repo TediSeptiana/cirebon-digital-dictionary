@@ -6,6 +6,9 @@ if (!isset($_SESSION['admin_id'])) {
     header('Location: login.php');
     exit;
 }
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 require_once __DIR__ . '/../../config/database.php';
 
 function e(?string $v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
@@ -80,7 +83,7 @@ try {
 <a href="import.php"><span>⇧</span>Import CSV</a>
 </nav>
 <div class="navlabel">Akun</div>
-<nav class="nav"><a href="logout.php"><span>↪</span>Keluar</a></nav>
+<nav class="nav"><a href="logout.php?token=<?= e($_SESSION['csrf_token'] ?? '') ?>"><span>↪</span>Keluar</a></nav>
 </aside>
 <div class="main">
 <header class="topbar">

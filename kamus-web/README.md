@@ -48,3 +48,11 @@ varchar qc_status_detail
     MAKNA ||--o{ CONTOH_PENGGUNAAN : memiliki
     KOSAKATA ||--o{ RELASI_LINGUISTIK : sumber
     KOSAKATA ||--o{ RELASI_LINGUISTIK : tujuan
+
+## Setup Database
+Aplikasi ini menggunakan **PostgreSQL**. Jalankan:
+
+    createdb kamus_cirebon
+    psql -d kamus_cirebon -f postgres_schema_actual.sql
+
+> `_arsip/database.mysql-legacy.sql` adalah skema versi lama (MySQL), **tidak dipakai**.

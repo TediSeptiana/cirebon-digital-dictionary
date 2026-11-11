@@ -221,7 +221,7 @@ if ($stagingColumns) {
 <a class="brand" href="dashboard.php"><span class="mark">📚</span><span>Kamus Cirebon<small>Admin Panel</small></span></a>
 <div class="navlabel">Menu utama</div><nav class="nav">
 <a href="dashboard.php"><span>▦</span>Dashboard</a><a href="kosakata.php"><span>📖</span>Kelola Kosakata</a><a href="validasi.php"><span>✓</span>Validasi Bahasa</a><a class="active" href="import.php"><span>⇧</span>Import CSV</a>
-</nav><div class="navlabel">Akun</div><nav class="nav"><a href="logout.php"><span>↪</span>Keluar</a></nav>
+</nav><div class="navlabel">Akun</div><nav class="nav"><a href="logout.php?token=<?= e($_SESSION['csrf_token'] ?? '') ?>"><span>↪</span>Keluar</a></nav>
 </aside><div class="main">
     <header class="topbar">
   <strong>Import CSV</strong>

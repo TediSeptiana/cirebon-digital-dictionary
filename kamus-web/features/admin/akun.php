@@ -129,10 +129,10 @@ $currentUser = $stmt->fetchColumn();
 <div class="navlabel">Akun</div>
 <nav class="nav">
   <a href="akun.php"><span>⚙️</span>Pengaturan Akun</a>
-  <a href="logout.php"><span>↪</span>Keluar</a>
+  <a href="logout.php?token=<?= e($_SESSION['csrf_token'] ?? '') ?>"><span>↪</span>Keluar</a>
 </nav>
 <a class="active" href="akun.php"><span>⚙️</span>Pengaturan Akun</a>
-<a href="logout.php"><span>↪</span>Keluar</a>
+<a href="logout.php?token=<?= e($_SESSION['csrf_token'] ?? '') ?>"><span>↪</span>Keluar</a>
 </nav>
 </aside>
 <div class="main">
