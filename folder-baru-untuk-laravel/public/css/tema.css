@@ -1,0 +1,15 @@
+.form-inline{display:flex;gap:10px;align-items:center;}
+.form-inline input{flex:1;border:1px solid #d8e4da;border-radius:11px;padding:11px 13px;font:inherit}
+.panel-body{padding:20px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:13px 20px;border-bottom:1px solid #edf1ed;font-size:.9rem}
+th{background:#fbfcfa;color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+td form{display:flex;gap:8px;align-items:center;margin:0}
+td input{border:1px solid #d8e4da;border-radius:8px;padding:8px;font:inherit;font-size:.85rem;width:100%;max-width:300px;}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--mint);color:var(--green);font-weight:900;font-size:.76rem;}
+.flash{margin-bottom:15px;padding:12px 15px;border-radius:12px;background:var(--mint);color:var(--green);font-weight:800}
+.flash.error{background:#ffe5eb;color:#9b3348;}
+@media(max-width:850px){
+    .form-inline{flex-direction:column;align-items:stretch;}
+    .form-inline input{width:100%}
+}

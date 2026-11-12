@@ -1,0 +1,27 @@
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;padding:15px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+.toolbar input{flex:1;min-width:200px;border:1px solid #d8e4da;border-radius:11px;padding:11px 13px;font:inherit}
+.btn{border:0;border-radius:11px;padding:11px 15px;background:var(--green);color:white;font-weight:900;cursor:pointer;transition:opacity .2s}
+.btn:hover{opacity:0.9}
+.btn.secondary{background:#fff0bf;color:#6f5200}
+.btn-danger{background:#e74c3c !important;color:white;}
+.heading{padding:23px 25px;border-radius:22px;background:linear-gradient(120deg,#dff7ff,#f1ffed 60%,#fff0c9);margin-bottom:20px}
+.heading h1{margin:0 0 5px;font-size:clamp(1.6rem,3vw,2.3rem)}
+.heading p{margin:0;color:#5e7368}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:20px;}
+.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h2{margin:0;font-size:1.1rem}
+.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:var(--mint);color:var(--green);font-weight:900;font-size:.76rem}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:1000px}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #edf1ed;font-size:.87rem;vertical-align:top}
+th{background:#fbfcfa;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
+td strong{display:block}td small{color:var(--muted)}
+.edit-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:280px}
+.edit-form input{width:100%;min-width:0;border:1px solid #d8e4da;border-radius:8px;padding:8px;font:inherit;font-size:.82rem}
+.edit-form input[name=makna]{grid-column:1/-1}
+.edit-form .action-btns{grid-column:1/-1;display:flex;gap:8px;}
+.flash{margin-bottom:15px;padding:12px 15px;border-radius:12px;background:var(--mint);color:var(--green);font-weight:800}
+.flash.error{background:#ffe5eb;color:#9b3348;}
+.empty{text-align:center;padding:35px;color:var(--muted)}
+.pagination{display:flex;justify-content:center;gap:10px;padding:20px}
+.pagination a{border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--green);font-weight:900}

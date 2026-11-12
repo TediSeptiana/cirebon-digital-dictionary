@@ -12,6 +12,15 @@ php -v
 composer -V
 ```
 
+{
+"type": "sse",
+"url": "http://127.0.0.1:64442/sse",
+"headers": {
+"IJ_MCP_SERVER_PROJECT_PATH": "C:/Users/ASUS/filevsscode/kamus-web-coba/folder-baru-untuk-laravel"
+}
+}
+
+
 If either command is unavailable, detect the user's operating system and install the prerequisites with the appropriate command:
 
 macOS:

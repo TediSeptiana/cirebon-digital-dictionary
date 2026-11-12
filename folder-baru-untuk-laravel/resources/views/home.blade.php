@@ -1,7 +1,7 @@
 <x-layouts.app title="Kamus Cirebon — Ayo Jelajahi!">
 
   @if ($dataError)
-    <div class="wrap" style="margin-top:20px">
+        <div class="wrap" style="margin-top:20px">
       <div style="background:#ffe5eb;color:#9b3348;padding:14px 18px;border-radius:14px;font-weight:800">
         Sebagian data beranda tidak dapat dimuat karena masalah pada server. Silakan coba beberapa saat lagi atau hubungi administrator.
       </div>
