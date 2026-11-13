@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Throwable;
@@ -94,9 +95,7 @@ class ImportController extends Controller
 
     public function promote()
     {
-        $stagingRows = DB::table('staging_csv')->get();
-
-        if ($stagingRows->isEmpty()) {
+        if (! DB::table('staging_csv')->exists()) {
             return back()->with('flash_error', 'Tabel staging kosong. Tidak ada data untuk diproses.');
         }
 
@@ -104,62 +103,13 @@ class ImportController extends Controller
             DB::beginTransaction();
             $processed = 0;
 
-            foreach ($stagingRows as $row) {
-                $id = trim((string)($row->id_kandidat ?? ''));
-                if ($id === '') continue;
+            DB::table('staging_csv')
+                ->orderBy('id_kandidat')
+                ->chunk(500, function (Collection $stagingRows) use (&$processed): void {
+                    $processed += $this->promoteStagingChunk($stagingRows);
+                });
 
-                if (mb_strlen($id) > 20) {
-                    throw new \Exception("Gagal: ID Kandidat '{$id}' terlalu panjang. Maksimal 20 karakter.");
-                }
-
-                // 1. Handle Tema
-                $id_tema = null;
-                $temaName = trim((string)($row->tema ?? ''));
-                if ($temaName !== '') {
-                    DB::table('tema')->insertOrIgnore(['nama_tema' => $temaName]);
-                    $id_tema = DB::table('tema')->where('nama_tema', $temaName)->value('id_tema');
-                }
-
-                // 2. Handle Kosakata (Update jika ada, Insert jika belum)
-                DB::table('kosakata')->updateOrInsert(
-                    ['id_kandidat' => $id],
-                    [
-                        'id_tema' => $id_tema,
-                        'konsep_indonesia' => trim((string)($row->konsep_indonesia ?? '')),
-                        'lema_cirebon' => trim((string)($row->lema_cirebon ?? '')),
-                        'makna' => trim((string)($row->makna_dari_csv ?? '')),
-                        'headword_asal' => trim((string)($row->headword_asal ?? '')),
-                        'relation' => trim((string)($row->relation ?? '')),
-                        'catatan' => trim((string)($row->catatan ?? '')),
-                        'qc_score' => !empty($row->qc_score) ? $row->qc_score : null,
-                        'qc_status_detail' => trim((string)($row->qc_status_detail ?? '')),
-                    ]
-                );
-
-                // 3. Handle Contoh (Hanya Insert jika id_kandidat belum ada di tabel contoh)
-                if (!DB::table('contoh')->where('id_kandidat', $id)->exists()) {
-                    DB::table('contoh')->insert([
-                        'id_kandidat' => $id,
-                        'contoh_cirebon' => trim((string)($row->contoh_cirebon ?? '')),
-                        'terjemahan_contoh' => trim((string)($row->terjemahan_contoh ?? '')),
-                        'status_contoh' => trim((string)($row->status_contoh ?? '')),
-                    ]);
-                }
-
-                // 4. Handle Validasi (Hanya Insert jika belum ada)
-                if (!DB::table('validasi')->where('id_kandidat', $id)->exists()) {
-                    DB::table('validasi')->insert([
-                        'id_kandidat' => $id,
-                        'status_seleksi' => trim((string)($row->status_seleksi ?? '')),
-                        'status_validasi_bahasa' => trim((string)($row->status_validasi_bahasa ?? 'belum_divalidasi')),
-                    ]);
-                }
-
-                $processed++;
-            }
-
-            // Kosongkan staging setelah sukses
-            DB::table('staging_csv')->truncate();
+            DB::table('staging_csv')->delete();
             DB::commit();
 
             return back()->with('flash_success', "Berhasil memproses {$processed} baris ke tabel utama. Staging kini kosong.");
@@ -167,7 +117,134 @@ class ImportController extends Controller
         } catch (Throwable $ex) {
             DB::rollBack();
             report($ex);
-            return back()->with('flash_error', 'Gagal memproses data: ' . $ex->getMessage());
+
+            return back()->with('flash_error', 'Gagal memproses data: '.$ex->getMessage());
         }
+    }
+
+    private function promoteStagingChunk(Collection $stagingRows): int
+    {
+        $firstRowsById = [];
+        $lastRowsById = [];
+        $themeNames = [];
+        $processed = 0;
+
+        foreach ($stagingRows as $row) {
+            $id = trim((string) ($row->id_kandidat ?? ''));
+
+            if ($id === '') {
+                continue;
+            }
+
+            if (mb_strlen($id) > 20) {
+                throw new \RuntimeException("Gagal: ID Kandidat '{$id}' terlalu panjang. Maksimal 20 karakter.");
+            }
+
+            $firstRowsById[$id] ??= $row;
+            $lastRowsById[$id] = $row;
+
+            $themeName = trim((string) ($row->tema ?? ''));
+
+            if ($themeName !== '') {
+                $themeNames[$themeName] = true;
+            }
+
+            $processed++;
+        }
+
+        if ($lastRowsById === []) {
+            return $processed;
+        }
+
+        $themeIdsByName = [];
+
+        if ($themeNames !== []) {
+            $names = array_keys($themeNames);
+
+            DB::table('tema')->insertOrIgnore(
+                array_map(fn (string $name): array => ['nama_tema' => $name], $names)
+            );
+
+            $themeIdsByName = DB::table('tema')
+                ->whereIn('nama_tema', $names)
+                ->pluck('id_tema', 'nama_tema')
+                ->all();
+        }
+
+        $wordRows = [];
+
+        foreach ($lastRowsById as $id => $row) {
+            $themeName = trim((string) ($row->tema ?? ''));
+
+            $wordRows[] = [
+                'id_kandidat' => $id,
+                'id_tema' => $themeName === '' ? null : ($themeIdsByName[$themeName] ?? null),
+                'konsep_indonesia' => trim((string) ($row->konsep_indonesia ?? '')),
+                'lema_cirebon' => trim((string) ($row->lema_cirebon ?? '')),
+                'makna' => trim((string) ($row->makna_dari_csv ?? '')),
+                'headword_asal' => trim((string) ($row->headword_asal ?? '')),
+                'relation' => trim((string) ($row->relation ?? '')),
+                'catatan' => trim((string) ($row->catatan ?? '')),
+                'qc_score' => ! empty($row->qc_score) ? $row->qc_score : null,
+                'qc_status_detail' => trim((string) ($row->qc_status_detail ?? '')),
+            ];
+        }
+
+        DB::table('kosakata')->upsert(
+            $wordRows,
+            ['id_kandidat'],
+            [
+                'id_tema',
+                'konsep_indonesia',
+                'lema_cirebon',
+                'makna',
+                'headword_asal',
+                'relation',
+                'catatan',
+                'qc_score',
+                'qc_status_detail',
+            ]
+        );
+
+        $ids = array_keys($lastRowsById);
+        $existingExampleIds = array_fill_keys(
+            DB::table('contoh')->whereIn('id_kandidat', $ids)->pluck('id_kandidat')->all(),
+            true
+        );
+        $existingValidationIds = array_fill_keys(
+            DB::table('validasi')->whereIn('id_kandidat', $ids)->pluck('id_kandidat')->all(),
+            true
+        );
+        $exampleRows = [];
+        $validationRows = [];
+
+        foreach ($firstRowsById as $id => $row) {
+            if (! isset($existingExampleIds[$id])) {
+                $exampleRows[] = [
+                    'id_kandidat' => $id,
+                    'contoh_cirebon' => trim((string) ($row->contoh_cirebon ?? '')),
+                    'terjemahan_contoh' => trim((string) ($row->terjemahan_contoh ?? '')),
+                    'status_contoh' => trim((string) ($row->status_contoh ?? '')),
+                ];
+            }
+
+            if (! isset($existingValidationIds[$id])) {
+                $validationRows[] = [
+                    'id_kandidat' => $id,
+                    'status_seleksi' => trim((string) ($row->status_seleksi ?? '')),
+                    'status_validasi_bahasa' => trim((string) ($row->status_validasi_bahasa ?? 'belum_divalidasi')),
+                ];
+            }
+        }
+
+        if ($exampleRows !== []) {
+            DB::table('contoh')->insert($exampleRows);
+        }
+
+        if ($validationRows !== []) {
+            DB::table('validasi')->insert($validationRows);
+        }
+
+        return $processed;
     }
 }

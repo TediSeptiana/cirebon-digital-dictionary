@@ -208,7 +208,7 @@
         <article class="finding-card" data-category="database">
             <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
                 <span class="finding-heading">
-                    <span class="badge warning">Warning</span>
+                    <span class="badge warning">Warning</span><span class="badge fixed">Diperbaiki</span>
                     <span><span class="finding-title">Promote impor memuat seluruh staging ke memori dan menjalankan query berulang per baris</span>
                     <span class="finding-path">app/Http/Controllers/Admin/ImportController.php:97-150</span></span>
                 </span>
@@ -216,26 +216,23 @@
             </button>
             <div class="finding-content">
                 <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p><code>get()</code> membuat koleksi seluruh tabel staging di memori. Loop berikutnya menjalankan upsert kosakata dan pemeriksaan keberadaan contoh/validasi per baris; jumlah round-trip database bertambah seiring ukuran impor. Unggahan besar dapat meningkatkan penggunaan memori dan waktu pemrosesan.</p>
+                <p>Audit menemukan <code>get()</code> memuat seluruh tabel staging ke memori. Loop berikutnya menjalankan upsert kosakata dan pemeriksaan contoh/validasi satu per satu, sehingga round-trip database bertambah seiring ukuran impor. Pemrosesan kini menggunakan chunk 500 baris, upsert massal, dan pemeriksaan/penyimpanan relasi per batch.</p>
                 <div class="section-title">Rekomendasi Perbaikan</div>
                 <ol class="step-list">
-                    <li>Proses staging secara bertahap/streaming agar seluruh hasil tidak ditampung sebagai koleksi sekaligus.</li>
-                    <li>Ambil ID terkait secara berkelompok, lalu gunakan operasi upsert/bulk yang sesuai dengan unique key skema dan ukuran batch yang terukur.</li>
-                    <li>Tambahkan pengujian impor dengan beberapa batch dan pastikan transaksi tetap atomik.</li>
+                    <li>Proses staging per batch terbatas dan hindari memuat seluruh tabel ke memori.</li>
+                    <li>Kelompokkan lookup relasi dan gunakan upsert/insert massal yang selaras dengan unique key database.</li>
+                    <li>Uji pemrosesan lintas batch dan pastikan kegagalan membatalkan seluruh transaksi.</li>
                 </ol>
-                <div class="section-title">Perubahan lokal untuk mengurangi koleksi di memori</div>
+                <div class="section-title">Perubahan yang diterapkan</div>
                 <div class="code-comparison">
-                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$stagingRows = DB::table('staging_csv')-&gt;get();
-foreach ($stagingRows as $row) {
-    // proses baris
-}</code></pre></div>
-                    <div class="code-box after"><div class="code-box-header">Contoh streaming baris</div><pre><code>foreach (DB::table('staging_csv')
+                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$stagingRows = DB::table('staging_csv')-&gt;get();</code></pre></div>
+                    <div class="code-box after"><div class="code-box-header">Pemrosesan bertahap</div><pre><code>DB::table('staging_csv')
     -&gt;orderBy('id_kandidat')
-    -&gt;cursor() as $row) {
-    // proses baris
-}</code></pre></div>
+    -&gt;chunk(500, function (Collection $stagingRows) use (&amp;$processed): void {
+        $processed += $this-&gt;promoteStagingChunk($stagingRows);
+    });</code></pre></div>
                 </div>
-                <p class="muted">Contoh ini membatasi koleksi aplikasi, tetapi tidak menghilangkan query berulang di dalam loop. Optimasi batching perlu disesuaikan dengan skema tabel yang sebenarnya.</p>
+                <p class="muted">Feature tests memverifikasi pemrosesan 501 baris lintas batch, jumlah query relasi yang tetap terbatas, preservasi relasi yang sudah ada, dan rollback ketika ID tidak valid.</p>
             </div>
         </article>
 
