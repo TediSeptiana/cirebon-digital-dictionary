@@ -50,13 +50,13 @@ class PencarianController extends Controller
 
                 if ($arah === 'id-to-crb') {
                     $query->where(function ($sub) use ($like) {
-                        $sub->where('k.konsep_indonesia', 'ILIKE', $like)
-                            ->orWhere('k.makna', 'ILIKE', $like);
+                        $sub->whereLike('k.konsep_indonesia', $like)
+                            ->orWhereLike('k.makna', $like);
                     });
                 } else {
                     $query->where(function ($sub) use ($like) {
-                        $sub->where('k.lema_cirebon', 'ILIKE', $like)
-                            ->orWhere('k.headword_asal', 'ILIKE', $like);
+                        $sub->whereLike('k.lema_cirebon', $like)
+                            ->orWhereLike('k.headword_asal', $like);
                     });
                 }
 

@@ -21,10 +21,10 @@ class KosakataController extends Controller
         if ($q !== '') {
             $like = "%{$q}%";
             $query->where(function ($sub) use ($like) {
-                $sub->where('k.id_kandidat', 'ILIKE', $like)
-                    ->orWhere('k.konsep_indonesia', 'ILIKE', $like)
-                    ->orWhere('k.lema_cirebon', 'ILIKE', $like)
-                    ->orWhere('k.makna', 'ILIKE', $like);
+                $sub->whereLike('k.id_kandidat', $like)
+                    ->orWhereLike('k.konsep_indonesia', $like)
+                    ->orWhereLike('k.lema_cirebon', $like)
+                    ->orWhereLike('k.makna', $like);
             });
         }
 

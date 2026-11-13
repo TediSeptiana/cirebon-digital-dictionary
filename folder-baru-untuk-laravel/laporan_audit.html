@@ -182,7 +182,7 @@
         <article class="finding-card" data-category="database">
             <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
                 <span class="finding-heading">
-                    <span class="badge warning">Warning</span>
+                    <span class="badge warning">Warning</span><span class="badge fixed">Diperbaiki</span>
                     <span><span class="finding-title">Operator pencarian PostgreSQL tidak selaras dengan konfigurasi default SQLite</span>
                     <span class="finding-path">config/database.php:20; app/Http/Controllers/PencarianController.php:53-59</span></span>
                 </span>
@@ -190,18 +190,18 @@
             </button>
             <div class="finding-content">
                 <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Konfigurasi default memilih SQLite, sementara beberapa controller memakai operator SQL <code>ILIKE</code> yang khusus PostgreSQL. Jika aplikasi dijalankan dengan koneksi default tersebut, permintaan pencarian terkait dapat gagal. Berkas <code>.env</code> lokal tidak dibaca, jadi koneksi aktif tidak dapat dipastikan.</p>
+                <p>Konfigurasi default memilih SQLite, sementara pencarian di controller publik dan admin sebelumnya memakai operator SQL <code>ILIKE</code> yang khusus PostgreSQL. Jika aplikasi dijalankan dengan koneksi SQLite atau MySQL, permintaan pencarian terkait dapat gagal. Berkas <code>.env</code> lokal tidak dibaca.</p>
                 <div class="section-title">Rekomendasi Perbaikan</div>
                 <ol class="step-list">
-                    <li>Tentukan apakah PostgreSQL merupakan satu-satunya database yang didukung. Jika ya, set konfigurasi deployment dan contoh environment ke PostgreSQL.</li>
-                    <li>Jika SQLite juga harus didukung, ganti pencarian case-insensitive dengan ekspresi yang kompatibel dengan kedua engine dan uji pada keduanya.</li>
+                    <li>Ganti operator khusus PostgreSQL dengan metode pencarian case-insensitive bawaan Laravel agar grammar driver menyusun query sesuai database yang digunakan.</li>
+                    <li>Uji perilaku pencarian case-insensitive pada tiap driver yang akan didukung.</li>
                 </ol>
-                <div class="section-title">Contoh arah perubahan (jika SQLite memang target)</div>
+                <div class="section-title">Perbaikan yang diterapkan</div>
                 <div class="code-comparison">
                     <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$sub-&gt;where('k.konsep_indonesia', 'ILIKE', $like);</code></pre></div>
-                    <div class="code-box after"><div class="code-box-header">Alternatif case-insensitive</div><pre><code>$sub-&gt;whereRaw('LOWER(k.konsep_indonesia) LIKE LOWER(?)', [$like]);</code></pre></div>
+                    <div class="code-box after"><div class="code-box-header">Diterapkan di seluruh pencarian</div><pre><code>$sub-&gt;whereLike('k.konsep_indonesia', $like);</code></pre></div>
                 </div>
-                <p class="muted">Periksa perilaku wildcard dan collation yang diinginkan sebelum mengganti operator pada seluruh controller.</p>
+                <p class="muted">Laravel menyusun pencarian berdasarkan grammar driver (SQLite LIKE, MySQL LIKE, PostgreSQL ILIKE). Feature test memverifikasi pencarian case-insensitive SQLite untuk karakter ASCII; perilaku Unicode pada SQLite bergantung pada dukungan ICU, sedangkan MySQL mengikuti collation. Lingkungan MySQL dan PostgreSQL belum dijalankan dalam sesi ini.</p>
             </div>
         </article>
 
