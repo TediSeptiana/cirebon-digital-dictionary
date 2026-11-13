@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ $description ?? 'Jelajahi kosakata Bahasa Cirebon dengan cara yang menyenangkan.' }}">
   <title>{{ $title ?? 'Kamus Cirebon — Ayo Jelajahi!' }}</title>
-  <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=999">
   @stack('styles')
 </head>
 <body>
@@ -20,7 +20,7 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    if (menuToggle && navLinks) {
+if (menuToggle && navLinks) {
       menuToggle.addEventListener('click', () => {
         const opened = navLinks.classList.toggle('open');
         menuToggle.setAttribute('aria-expanded', String(opened));

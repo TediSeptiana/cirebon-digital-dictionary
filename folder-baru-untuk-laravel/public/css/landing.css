@@ -13,12 +13,17 @@
     --white: #fff;
     --shadow: 0 12px 28px rgba(36, 72, 55, 0.09);
 }
-* {
+
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
 }
+
 body {
     margin: 0;
     color: var(--ink);
@@ -26,19 +31,24 @@ body {
     font-family: "Trebuchet MS", Arial, sans-serif;
     line-height: 1.55;
 }
+
 a {
     color: inherit;
     text-decoration: none;
 }
+
 button,
 input,
 select {
     font: inherit;
 }
+
 .wrap {
     width: min(1160px, calc(100% - 40px));
     margin: auto;
 }
+
+/* ---------- Topbar ---------- */
 .topbar {
     position: sticky;
     top: 0;
@@ -47,6 +57,7 @@ select {
     backdrop-filter: blur(12px);
     border-bottom: 1px solid #e9eee8;
 }
+
 .nav {
     min-height: 76px;
     display: flex;
@@ -54,6 +65,7 @@ select {
     justify-content: space-between;
     gap: 24px;
 }
+
 .brand {
     display: flex;
     align-items: center;
@@ -62,6 +74,7 @@ select {
     font-size: 1.22rem;
     line-height: 1.1;
 }
+
 .brand-mark {
     width: 45px;
     height: 45px;
@@ -72,6 +85,7 @@ select {
     font-size: 1.6rem;
     transform: rotate(-5deg);
 }
+
 .brand small {
     display: block;
     color: var(--muted);
@@ -79,30 +93,36 @@ select {
     font-weight: 600;
     margin-top: 4px;
 }
+
 .brand span em {
     color: #f4a900;
     font-style: normal;
 }
+
 .nav-links {
     display: flex;
     align-items: center;
     gap: 8px;
 }
+
 .nav-links a {
     padding: 10px 15px;
     border-radius: 999px;
     font-weight: 700;
     font-size: 0.92rem;
 }
+
 .nav-links a:hover,
 .nav-links .active {
     background: var(--mint);
     color: var(--green);
 }
+
 .nav-links .admin-link {
     background: var(--yellow);
     color: #3d321b;
 }
+
 .menu-toggle {
     display: none;
     border: 0;
@@ -110,12 +130,15 @@ select {
     border-radius: 12px;
     padding: 9px 12px;
 }
+
+/* ---------- Hero ---------- */
 .hero {
     position: relative;
     overflow: hidden;
     padding: 66px 0 72px;
     background: linear-gradient(135deg, #dff7ff 0%, #f3fbff 43%, #fff1cb 100%);
 }
+
 .hero:before,
 .hero:after {
     content: "";
@@ -123,6 +146,7 @@ select {
     border-radius: 50%;
     pointer-events: none;
 }
+
 .hero:before {
     width: 310px;
     height: 310px;
@@ -130,6 +154,7 @@ select {
     bottom: -190px;
     background: #bde9cf;
 }
+
 .hero:after {
     width: 250px;
     height: 250px;
@@ -138,6 +163,7 @@ select {
     background: #ffe08a;
     opacity: 0.75;
 }
+
 .hero-grid {
     position: relative;
     z-index: 1;
@@ -146,6 +172,7 @@ select {
     gap: 40px;
     align-items: center;
 }
+
 .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -158,21 +185,25 @@ select {
     font-weight: 800;
     font-size: 0.83rem;
 }
+
 h1 {
     margin: 18px 0 16px;
     font-size: clamp(2.4rem, 5vw, 4.35rem);
     line-height: 1.04;
     letter-spacing: -2px;
 }
+
 h1 .highlight {
-    color: #e99b00;
-    text-shadow: 2px 3px 0 #ffdfa0;
+    color: #8a4f00;
+    text-shadow: none;
 }
+
 .hero-copy {
     max-width: 570px;
     color: #50665d;
     font-size: 1.08rem;
 }
+
 .search-box {
     display: flex;
     gap: 8px;
@@ -183,6 +214,7 @@ h1 .highlight {
     border-radius: 19px;
     box-shadow: var(--shadow);
 }
+
 .search-box input {
     min-width: 0;
     flex: 1;
@@ -191,6 +223,7 @@ h1 .highlight {
     outline: 0;
     background: transparent;
 }
+
 .search-box button {
     border: 0;
     border-radius: 13px;
@@ -200,16 +233,19 @@ h1 .highlight {
     padding: 13px 22px;
     cursor: pointer;
 }
+
 .search-box button:hover {
     background: var(--green-dark);
     transform: translateY(-1px);
 }
+
 .direction {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-top: 13px;
 }
+
 .direction label {
     cursor: pointer;
     border: 1px solid #d4dfd6;
@@ -219,15 +255,19 @@ h1 .highlight {
     font-size: 0.85rem;
     font-weight: 700;
 }
+
 .direction input {
     accent-color: var(--green);
 }
+
+/* ---------- Hero art (kartu lema Cirebon) ---------- */
 .hero-art {
     min-height: 310px;
     position: relative;
     display: grid;
     place-items: center;
 }
+
 .art-cloud {
     position: absolute;
     width: 190px;
@@ -236,6 +276,7 @@ h1 .highlight {
     opacity: 0.8;
     border-radius: 60px;
 }
+
 .art-cloud:before,
 .art-cloud:after {
     content: "";
@@ -243,98 +284,132 @@ h1 .highlight {
     background: inherit;
     border-radius: 50%;
 }
+
 .art-cloud:before {
     width: 70px;
     height: 70px;
     left: 25px;
     top: -28px;
 }
+
 .art-cloud:after {
     width: 95px;
     height: 95px;
     right: 25px;
     top: -45px;
 }
+
 .cloud-one {
     top: 45px;
     left: 0;
     transform: scale(0.7);
 }
+
 .cloud-two {
     bottom: 42px;
     right: -8px;
     transform: scale(0.55);
 }
-.book-scene {
-    width: min(100%, 380px);
-    aspect-ratio: 1 / 0.83;
-    position: relative;
-    display: grid;
-    place-items: center;
-}
-.sun {
-    position: absolute;
-    right: 24px;
-    top: 2px;
-    width: 90px;
-    height: 90px;
-    border-radius: 50%;
-    background: #ffcf4f;
-    box-shadow: 0 0 0 15px #ffcf4f33;
-}
-.big-book {
-    z-index: 1;
-    width: 215px;
-    height: 190px;
-    border-radius: 25px 25px 30px 30px;
-    background: var(--green);
-    color: white;
-    display: grid;
-    place-items: center;
-    text-align: center;
-    font-size: 4.6rem;
-    box-shadow: 10px 14px 0 #0c4938;
-    transform: rotate(-6deg);
-    border: 5px solid #fff;
-}
-.big-book small {
+
+.hero-word-link {
     display: block;
-    font-size: 1rem;
-    font-weight: 900;
-    margin-top: -28px;
+    color: inherit;
+    text-decoration: none;
 }
-.float {
-    position: absolute;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 72px;
-    height: 72px;
-    border-radius: 22px;
-    background: white;
+
+.hero-word-link:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 6px;
+    border-radius: 28px;
+}
+
+.hero-word-card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 340px);
+    background: #fff;
+    border: 1px solid #e5efe8;
+    border-radius: 26px;
+    padding: 28px 26px 50px; /* Ubah bagian bawah jadi 50px agar ada ruang untuk badge */
     box-shadow: var(--shadow);
-    font-size: 2.2rem;
+    transform: rotate(-3deg);
+    text-align: left;
 }
-.float-one {
-    top: 35px;
-    left: 36px;
-    transform: rotate(-10deg);
+
+
+.hero-word-label {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 5px 10px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
-.float-two {
-    bottom: 12px;
-    left: 40px;
-    background: #ffe8ec;
-    transform: rotate(8deg);
+
+.hero-word-card strong {
+    display: block;
+    margin: 12px 0 8px;
+    color: var(--green-dark);
+    font-size: 2.1rem;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
 }
-.float-three {
+
+.hero-word-meaning {
+    display: block;
+    padding-top: 10px;
+    border-top: 1px dashed #e2eae4;
+    color: var(--muted);
+    font-size: 1rem;
+}
+
+.hero-word-hint {
+    display: block;
+    margin-top: 14px;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-right: 100px; /* Beri jarak agar teks tidak menabrak badge kuning */
+}
+
+.hero-badge {
+    position: absolute;
+    right: 10px;
     bottom: 18px;
-    right: 20px;
-    background: #fff0c5;
-    transform: rotate(-8deg);
+    z-index: 2;
+    background: var(--yellow);
+    color: #3d321b;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    transform: rotate(3deg);
+    box-shadow: 0 8px 18px rgba(36, 72, 55, 0.12);
 }
+
+/* ---------- Alert error ---------- */
+.alert-wrap {
+    margin-top: 20px;
+}
+
+.alert-error {
+    background: #ffe5eb;
+    color: #9b3348;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+}
+
+/* ---------- Sections umum ---------- */
 section {
     padding: 62px 0;
 }
+
 .section-head {
     display: flex;
     justify-content: space-between;
@@ -342,17 +417,20 @@ section {
     gap: 18px;
     margin-bottom: 24px;
 }
+
 .kicker {
     color: var(--green);
     font-weight: 900;
     font-size: 0.88rem;
 }
+
 h2 {
     margin: 5px 0 0;
     font-size: clamp(1.7rem, 3vw, 2.45rem);
     line-height: 1.15;
     letter-spacing: -0.8px;
 }
+
 .section-link {
     white-space: nowrap;
     border: 1px solid #c7d9cc;
@@ -362,14 +440,18 @@ h2 {
     font-size: 0.86rem;
     background: white;
 }
+
 .section-link:hover {
     background: var(--mint);
 }
+
+/* ---------- Kategori ---------- */
 .category-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
     gap: 14px;
 }
+
 .category {
     min-height: 155px;
     padding: 18px 12px;
@@ -383,53 +465,62 @@ h2 {
     justify-content: center;
     align-items: center;
 }
+
 .category:hover,
 .word-card:hover {
     transform: translateY(-4px);
     box-shadow: var(--shadow);
 }
+
 .category .emoji {
     display: block;
     font-size: 2.5rem;
     margin-bottom: 8px;
 }
+
 .category strong {
     display: block;
     font-size: 0.98rem;
 }
+
 .category small {
     display: block;
     color: #64766c;
     margin-top: 3px;
 }
-.mint {
-    background: #dff5e5;
-}
-.butter {
-    background: #fff0bf;
-}
-.blush {
-    background: #ffe5eb;
-}
+
+/* Palet kategori terkendali */
+.mint,
 .sky {
-    background: #dff3ff;
+    background: #eaf7ee;
+    border: 1px solid #d3eadb;
 }
-.lilac {
-    background: #eee5ff;
-}
+
+.butter,
 .peach {
-    background: #ffead7;
+    background: #fff6db;
+    border: 1px solid #f2e1ad;
 }
+
+.blush,
+.lilac {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+}
+
+/* ---------- Kosakata ---------- */
 .words-section {
     background: #eff8e9;
     position: relative;
     overflow: hidden;
 }
+
 .word-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
+
 .word-card {
     background: white;
     border: 1px solid #edf0e9;
@@ -442,6 +533,7 @@ h2 {
     display: flex;
     flex-direction: column;
 }
+
 .tag {
     display: inline-block;
     border-radius: 999px;
@@ -452,32 +544,47 @@ h2 {
     color: var(--green);
     align-self: flex-start;
 }
+
 .word-card h3 {
-    margin: 12px 0 0;
-    font-size: 1.45rem;
+    margin: 14px 0 6px;
+    font-size: 1.4rem;
+    color: var(--green-dark);
+    letter-spacing: -0.3px;
 }
+
 .word-card p {
-    margin: 2px 0 0;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px dashed #e2eae4;
     color: var(--muted);
     font-size: 0.92rem;
 }
-.word-card .word-emoji {
-    float: right;
-    font-size: 2rem;
-    margin-top: -10px;
+
+.word-meaning-label {
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
+
+/* ---------- Statistik ---------- */
 .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
     padding: 38px 0;
 }
+
 .stat {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
 }
+
 .stat-icon {
     display: grid;
     place-items: center;
@@ -488,37 +595,76 @@ h2 {
     color: white;
     font-size: 1.4rem;
 }
+
+.stat-icon--yellow {
+    background: var(--yellow);
+    color: #3d321b;
+}
+
 .stat strong {
     display: block;
     font-size: 1.3rem;
 }
+
 .stat small {
     color: var(--muted);
 }
+
+/* ---------- Tentang — editorial ---------- */
+.about-section {
+    padding: 50px 0 38px;
+}
+
+.about-editorial {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    padding-left: 20px;
+    border-left: 4px solid var(--yellow);
+}
+
+.about-editorial h2 {
+    margin: 6px 0 12px;
+    color: var(--green-dark);
+}
+
+.about-editorial p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+/* ---------- Footer ---------- */
 footer {
     background: var(--green-dark);
     color: white;
     padding: 28px 0;
 }
+
 .footer-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
 }
+
 footer .brand small {
     color: #d2e4d9;
 }
+
 .footer-links {
     display: flex;
     gap: 18px;
     flex-wrap: wrap;
     font-size: 0.9rem;
 }
+
 .copyright {
     color: #c7d9d0;
     font-size: 0.8rem;
 }
+
+/* ---------- Responsif ---------- */
 @media (max-width: 900px) {
     .hero-grid {
         grid-template-columns: 1fr;
@@ -537,6 +683,7 @@ footer .brand small {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
 @media (max-width: 620px) {
     .wrap {
         width: min(100% - 28px, 1160px);
@@ -590,15 +737,17 @@ footer .brand small {
     .hero-art {
         min-height: 230px;
     }
-    .big-book {
-        width: 170px;
-        height: 150px;
-        font-size: 3.8rem;
+    .hero-word-card {
+        padding: 22px 20px;
     }
-    .float {
-        width: 58px;
-        height: 58px;
-        font-size: 1.8rem;
+    .hero-word-card strong {
+        font-size: 1.7rem;
+    }
+    .hero-badge {
+        position: static;
+        margin-top: 12px;
+        transform: none;
+        display: inline-block;
     }
     section {
         padding: 44px 0;
@@ -638,6 +787,10 @@ footer .brand small {
     }
     .stat strong {
         font-size: 1.05rem;
+    }
+    .about-editorial {
+        padding-left: 16px;
+        margin-bottom: 24px;
     }
     .footer-inner {
         align-items: start;

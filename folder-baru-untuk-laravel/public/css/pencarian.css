@@ -6,14 +6,9 @@
     position: relative;
     overflow: hidden;
 }
-.hero:after {
-    content: "🔎";
-    position: absolute;
-    right: 8%;
-    top: 20px;
-    font-size: 4.5rem;
-    opacity: 0.4;
-}
+
+/* .hero:after (Emoji 🔎) DIHAPUS */
+
 .eyebrow {
     display: inline-block;
     background: #fff;
@@ -24,47 +19,59 @@
     font-size: 0.82rem;
     font-weight: 900;
 }
+
 .crumb {
     margin-bottom: 15px;
     color: var(--muted);
     font-size: 0.88rem;
     font-weight: 700;
 }
+
 .crumb a {
     color: var(--green);
 }
+
 .hero h1 {
     font-size: clamp(1.9rem, 3.6vw, 3rem);
     line-height: 1.1;
     letter-spacing: -1px;
     margin: 14px 0 12px;
 }
+
+/* Kontras warna disesuaikan dengan beranda */
 .hero h1 span {
-    color: #e99b00;
+    color: #8a4f00;
 }
 
-.search-form {
+/* Wrapper Form Baru */
+.search-form-wrap {
+    max-width: 720px;
+    margin-top: 14px;
+}
+
+/* Search Box (Input & Button) */
+.search-box {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-top: 14px;
     padding: 8px;
     background: #fff;
     border: 2px solid #e9f0e9;
     border-radius: 18px;
     box-shadow: var(--shadow);
-    max-width: 720px;
 }
-.search-form input[type="search"] {
+
+.search-box input[type="search"] {
     flex: 1;
     min-width: 0;
-    padding: 12px 12px;
+    padding: 12px;
     border: 0;
     outline: 0;
     background: transparent;
     font-size: 1rem;
 }
-.search-form button {
+
+.search-box button {
     border: 0;
     border-radius: 12px;
     background: var(--green);
@@ -73,16 +80,19 @@
     padding: 12px 20px;
     cursor: pointer;
 }
-.search-form button:hover {
-    background: var(--dark, #124b3d);
+
+.search-box button:hover {
+    background: var(--green-dark, #124b3d);
 }
 
+/* Direction (Radio Buttons) */
 .direction {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin-top: 11px;
 }
+
 .direction label {
     cursor: pointer;
     border: 1px solid #d4dfd6;
@@ -95,19 +105,23 @@
     align-items: center;
     gap: 6px;
 }
+
 .direction label.is-active {
     background: var(--mint);
     border-color: var(--green);
     color: var(--green);
 }
+
 .direction input {
     accent-color: var(--green);
     margin: 0;
 }
 
+/* Main Content */
 main {
     padding: 32px 0 64px;
 }
+
 .section-head {
     display: flex;
     align-items: end;
@@ -115,16 +129,19 @@ main {
     gap: 16px;
     margin-bottom: 20px;
 }
+
 .kicker {
     color: var(--green);
     font-weight: 900;
     font-size: 0.87rem;
 }
+
 main h2 {
     margin: 4px 0 0;
     font-size: clamp(1.4rem, 2.6vw, 1.9rem);
     line-height: 1.2;
 }
+
 .count-pill {
     background: #fff0bf;
     padding: 7px 13px;
@@ -134,55 +151,79 @@ main h2 {
     white-space: nowrap;
 }
 
+/* Grid & Kartu Kosakata (Diselaraskan dengan Beranda) */
 .word-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
 }
+
 .word-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
     background: #fff;
-    border: 1px solid var(--line, #e5ece5);
+    border: 1px solid #edf0e9; /* Gunakan warna solid pengganti var(--line) */
     border-radius: 19px;
     padding: 18px;
-    box-shadow: 0 5px 14px #234b3507;
-    transition:
-        transform 0.18s,
-        box-shadow 0.18s;
+    box-shadow: 0 5px 14px #234b3510;
+    transition: transform 0.18s, box-shadow 0.18s;
 }
+
 .word-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow);
 }
+
 .word-card .tag {
     display: inline-block;
+    align-self: flex-start;
     border-radius: 999px;
     padding: 4px 9px;
     font-size: 0.72rem;
     font-weight: 900;
     background: var(--mint);
     color: var(--green);
-    margin-bottom: 8px;
 }
+
 .word-card strong {
     display: block;
-    font-size: 1.28rem;
-    color: var(--green);
+    margin: 14px 0 6px;
+    font-size: 1.38rem;
+    color: var(--green-dark, #124b3d); /* Gunakan token root.css */
+    letter-spacing: -0.3px;
     overflow-wrap: anywhere;
 }
+
 .word-card .meaning {
     display: block;
-    margin-top: 4px;
+    margin: 0;
+    padding-top: 8px;
+    border-top: 1px dashed #e2eae4; /* Garis pemisah leksikal */
     color: var(--muted);
+    font-size: 0.92rem;
     overflow-wrap: anywhere;
 }
+
+/* Label Artinya */
+.word-meaning-label {
+    display: inline-block;
+    margin-right: 6px;
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
 .word-card .more {
     display: block;
-    margin-top: 12px;
+    margin-top: auto; /* Memastikan teks selalu di bawah */
+    padding-top: 14px;
     color: var(--green);
     font-weight: 900;
     font-size: 0.85rem;
 }
+
 .word-card mark {
     background: #ffdf6b;
     color: inherit;
@@ -190,6 +231,7 @@ main h2 {
     border-radius: 3px;
 }
 
+/* Empty State (Tanpa Emoji) */
 .empty {
     background: #fff;
     border: 2px dashed #d7e5d9;
@@ -198,18 +240,30 @@ main h2 {
     padding: 44px 20px;
     color: var(--muted);
 }
-.empty .big {
-    font-size: 3rem;
-    margin-bottom: 8px;
+
+.empty-badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
+
 .empty h3 {
     margin: 0 0 6px;
     color: var(--ink, #203a32);
 }
+
 .empty p {
     margin: 0;
 }
 
+/* Pagination & Hint */
 .pagination {
     display: flex;
     justify-content: center;
@@ -218,15 +272,17 @@ main h2 {
     margin-top: 25px;
     flex-wrap: wrap;
 }
+
 .pagination a,
 .pagination span {
     background: #fff;
-    border: 1px solid var(--line, #e5ece5);
+    border: 1px solid #edf0e9;
     border-radius: 12px;
     padding: 9px 14px;
     font-weight: 900;
     color: var(--green);
 }
+
 .pagination .current {
     background: var(--green);
     color: #fff;
@@ -235,15 +291,17 @@ main h2 {
 
 .hint {
     background: #fff;
-    border: 1px solid var(--line, #e5ece5);
+    border: 1px solid #edf0e9;
     border-radius: 18px;
     padding: 20px 22px;
     color: var(--muted);
     max-width: 720px;
 }
+
 .hint strong {
     color: var(--ink, #203a32);
 }
+
 .error {
     background: var(--pink);
     color: #9b3348;
@@ -252,21 +310,16 @@ main h2 {
     font-weight: 800;
 }
 
+/* Responsif */
 @media (max-width: 800px) {
     .word-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .hero:after {
-        right: 2%;
-        font-size: 3rem;
-    }
 }
+
 @media (max-width: 560px) {
     .hero {
         padding: 26px 0;
-    }
-    .hero:after {
-        display: none;
     }
     .section-head {
         align-items: start;
@@ -275,10 +328,10 @@ main h2 {
     .word-grid {
         grid-template-columns: 1fr;
     }
-    .search-form input[type="search"] {
+    .search-box input[type="search"] {
         flex-basis: 100%;
     }
-    .search-form button {
+    .search-box button {
         width: 100%;
     }
 }

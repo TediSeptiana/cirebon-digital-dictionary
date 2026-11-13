@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Audit Kode Program Aplikasi</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0f172a;
+            --panel: #1e293b;
+            --panel-soft: #172338;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #818cf8;
+            --border: #334155;
+            --critical: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --success: #10b981;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        .container { max-width: 1180px; margin: 0 auto; }
+
+        header, .stat-card, .finding-card, .scope {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            background: var(--panel);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+        }
+
+        header {
+            padding: 2.25rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #24205a, var(--bg) 72%);
+        }
+
+        h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; }
+        header h1 { color: #a5b4fc; }
+        header p, .muted { color: var(--muted); }
+        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin-top: 1.4rem; color: var(--muted); }
+        .meta-grid strong { color: var(--text); }
+
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+        .stat-card { padding: 1rem; text-align: center; }
+        .stat-card h2 { margin: 0 0 .25rem; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+        .stat-card .value { font-size: 2rem; font-weight: 750; }
+        .total .value { color: var(--accent); }
+        .critical .value { color: var(--critical); }
+        .warning .value { color: var(--warning); }
+        .info .value { color: #60a5fa; }
+
+        .tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid var(--border); margin: 2rem 0 1.25rem; padding-bottom: .75rem; }
+        .tab-btn {
+            border: 1px solid transparent;
+            border-radius: 7px;
+            padding: .55rem .9rem;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            font: inherit;
+        }
+        .tab-btn:hover, .tab-btn:focus-visible { color: var(--text); border-color: var(--border); }
+        .tab-btn.active { color: white; background: #4f46e5; }
+
+        .finding-card { margin-bottom: 1rem; overflow: hidden; }
+        .finding-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            border: 0;
+            padding: 1.1rem 1.25rem;
+            background: var(--panel-soft);
+            color: var(--text);
+            cursor: pointer;
+            text-align: left;
+            font: inherit;
+        }
+        .finding-header:hover { background: #22314a; }
+        .finding-heading { display: flex; align-items: center; gap: .9rem; min-width: 0; }
+        .finding-title { font-weight: 650; }
+        .finding-path { margin-top: .15rem; color: var(--muted); font: .83rem/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+        .badge { flex: 0 0 auto; border-radius: 999px; padding: .2rem .65rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
+        .badge.warning { color: #fde68a; background: rgba(245, 158, 11, .13); border: 1px solid rgba(245, 158, 11, .35); }
+        .badge.info { color: #bfdbfe; background: rgba(59, 130, 246, .13); border: 1px solid rgba(59, 130, 246, .35); }
+        .finding-content { display: none; padding: 1.35rem; }
+        .finding-content.open { display: block; }
+        .section-title { margin: 1.1rem 0 .35rem; color: #a5b4fc; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+        .section-title:first-child { margin-top: 0; }
+        .finding-content p { margin: .25rem 0 .8rem; }
+        .step-list { margin: .35rem 0 1rem; padding-left: 1.3rem; }
+        .step-list li { margin: .25rem 0; }
+        .code-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: .8rem; }
+        .code-box { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #0b1120; }
+        .code-box-header { padding: .5rem .8rem; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 650; }
+        .before .code-box-header { color: #fca5a5; }
+        .after .code-box-header { color: #6ee7b7; }
+        pre { margin: 0; padding: .9rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+        code { color: #cbd5e1; font: .84rem/1.6 Consolas, "Courier New", monospace; }
+        .scope { margin-top: 1.5rem; padding: 1.25rem; }
+        .scope h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+        .scope ul { margin: .4rem 0 0; padding-left: 1.25rem; }
+        .scope li { margin: .25rem 0; color: #d3deeb; }
+        .empty { color: var(--muted); padding: 1rem 0; }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            header { padding: 1.4rem; }
+            .finding-heading { align-items: flex-start; flex-wrap: wrap; }
+            .finding-header { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<main class="container">
+    <header>
+        <h1>Laporan Audit Kode Program</h1>
+        <p>Analisis keamanan, kualitas kode, database, serta konfigurasi infrastruktur berdasarkan berkas yang tersedia.</p>
+        <div class="meta-grid">
+            <div>Aplikasi: <strong>Kamus Cirebon (folder-baru-untuk-laravel)</strong></div>
+            <div>Tanggal audit: <strong>13 November 2026</strong></div>
+            <div>Auditor: <strong>AI assistant menggunakan Copilot SDK di VS Code</strong></div>
+            <div>Mode: <strong>Read-only; tidak menjalankan eksploitasi</strong></div>
+        </div>
+    </header>
+
+    <section class="stats" aria-label="Ringkasan temuan">
+        <div class="stat-card total"><h2>Total Temuan</h2><div class="value">4</div></div>
+        <div class="stat-card critical"><h2>Kritis</h2><div class="value">0</div></div>
+        <div class="stat-card warning"><h2>Peringatan</h2><div class="value">3</div></div>
+        <div class="stat-card info"><h2>Informasi</h2><div class="value">1</div></div>
+    </section>
+
+    <nav class="tabs" aria-label="Filter kategori temuan">
+        <button class="tab-btn active" type="button" aria-pressed="true" onclick="filterCategory('all', this)">Semua Temuan</button>
+        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('security', this)">Keamanan</button>
+        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('quality', this)">Struktur &amp; Kualitas</button>
+        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('database', this)">Database</button>
+        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('infrastructure', this)">Infrastruktur</button>
+    </nav>
+
+    <section id="findings-list" aria-label="Daftar temuan audit">
+        <article class="finding-card" data-category="security">
+            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
+                <span class="finding-heading">
+                    <span class="badge warning">Warning · Medium</span>
+                    <span><span class="finding-title">Fallback CDN memuat CarakanJS tanpa versi yang dipatok</span>
+                    <span class="finding-path">resources/views/kamus/show.blade.php:138</span></span>
+                </span>
+                <span class="toggle-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="finding-content">
+                <div class="section-title">Deskripsi &amp; Dampak</div>
+                <p>Fallback CDN menggunakan URL paket tanpa versi tertentu, sementara kode halaman memilih URL dan memuatnya sebagai JavaScript. Konten yang berubah atau kompromi pada rilis paket dapat mengeksekusi skrip pada origin aplikasi. Penilaian ini berasal dari tinjauan keamanan statis; tidak ada eksploitasi yang dijalankan.</p>
+                <div class="section-title">Rekomendasi Perbaikan</div>
+                <ol class="step-list">
+                    <li>Hapus fallback yang tidak dipatok, atau gunakan versi yang sama persis dengan URL utama.</li>
+                    <li>Untuk mitigasi tambahan, simpan aset secara lokal atau verifikasi Subresource Integrity (SRI) dan konfigurasi CORS yang sesuai.</li>
+                </ol>
+                <div class="section-title">Perbandingan URL</div>
+                <div class="code-comparison">
+                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>https://cdn.jsdelivr.net/npm/carakanjs/dist/umd/index.min.js</code></pre></div>
+                    <div class="code-box after"><div class="code-box-header">Contoh versi dipatok</div><pre><code>https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js</code></pre></div>
+                </div>
+                <p class="muted">Versi contoh mengikuti versi yang disebutkan pada URL CDN lain di halaman tersebut. Pastikan versi dan hash integritas diverifikasi sebelum diterapkan.</p>
+            </div>
+        </article>
+
+        <article class="finding-card" data-category="database">
+            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
+                <span class="finding-heading">
+                    <span class="badge warning">Warning</span>
+                    <span><span class="finding-title">Operator pencarian PostgreSQL tidak selaras dengan konfigurasi default SQLite</span>
+                    <span class="finding-path">config/database.php:20; app/Http/Controllers/PencarianController.php:53-59</span></span>
+                </span>
+                <span class="toggle-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="finding-content">
+                <div class="section-title">Deskripsi &amp; Dampak</div>
+                <p>Konfigurasi default memilih SQLite, sementara beberapa controller memakai operator SQL <code>ILIKE</code> yang khusus PostgreSQL. Jika aplikasi dijalankan dengan koneksi default tersebut, permintaan pencarian terkait dapat gagal. Berkas <code>.env</code> lokal tidak dibaca, jadi koneksi aktif tidak dapat dipastikan.</p>
+                <div class="section-title">Rekomendasi Perbaikan</div>
+                <ol class="step-list">
+                    <li>Tentukan apakah PostgreSQL merupakan satu-satunya database yang didukung. Jika ya, set konfigurasi deployment dan contoh environment ke PostgreSQL.</li>
+                    <li>Jika SQLite juga harus didukung, ganti pencarian case-insensitive dengan ekspresi yang kompatibel dengan kedua engine dan uji pada keduanya.</li>
+                </ol>
+                <div class="section-title">Contoh arah perubahan (jika SQLite memang target)</div>
+                <div class="code-comparison">
+                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$sub-&gt;where('k.konsep_indonesia', 'ILIKE', $like);</code></pre></div>
+                    <div class="code-box after"><div class="code-box-header">Alternatif case-insensitive</div><pre><code>$sub-&gt;whereRaw('LOWER(k.konsep_indonesia) LIKE LOWER(?)', [$like]);</code></pre></div>
+                </div>
+                <p class="muted">Periksa perilaku wildcard dan collation yang diinginkan sebelum mengganti operator pada seluruh controller.</p>
+            </div>
+        </article>
+
+        <article class="finding-card" data-category="database">
+            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
+                <span class="finding-heading">
+                    <span class="badge warning">Warning</span>
+                    <span><span class="finding-title">Promote impor memuat seluruh staging ke memori dan menjalankan query berulang per baris</span>
+                    <span class="finding-path">app/Http/Controllers/Admin/ImportController.php:97-150</span></span>
+                </span>
+                <span class="toggle-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="finding-content">
+                <div class="section-title">Deskripsi &amp; Dampak</div>
+                <p><code>get()</code> membuat koleksi seluruh tabel staging di memori. Loop berikutnya menjalankan upsert kosakata dan pemeriksaan keberadaan contoh/validasi per baris; jumlah round-trip database bertambah seiring ukuran impor. Unggahan besar dapat meningkatkan penggunaan memori dan waktu pemrosesan.</p>
+                <div class="section-title">Rekomendasi Perbaikan</div>
+                <ol class="step-list">
+                    <li>Proses staging secara bertahap/streaming agar seluruh hasil tidak ditampung sebagai koleksi sekaligus.</li>
+                    <li>Ambil ID terkait secara berkelompok, lalu gunakan operasi upsert/bulk yang sesuai dengan unique key skema dan ukuran batch yang terukur.</li>
+                    <li>Tambahkan pengujian impor dengan beberapa batch dan pastikan transaksi tetap atomik.</li>
+                </ol>
+                <div class="section-title">Perubahan lokal untuk mengurangi koleksi di memori</div>
+                <div class="code-comparison">
+                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$stagingRows = DB::table('staging_csv')-&gt;get();
+foreach ($stagingRows as $row) {
+    // proses baris
+}</code></pre></div>
+                    <div class="code-box after"><div class="code-box-header">Contoh streaming baris</div><pre><code>foreach (DB::table('staging_csv')
+    -&gt;orderBy('id_kandidat')
+    -&gt;cursor() as $row) {
+    // proses baris
+}</code></pre></div>
+                </div>
+                <p class="muted">Contoh ini membatasi koleksi aplikasi, tetapi tidak menghilangkan query berulang di dalam loop. Optimasi batching perlu disesuaikan dengan skema tabel yang sebenarnya.</p>
+            </div>
+        </article>
+
+        <article class="finding-card" data-category="database">
+            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
+                <span class="finding-heading">
+                    <span class="badge info">Info</span>
+                    <span><span class="finding-title">Migrasi skema domain kamus tidak ditemukan di repositori</span>
+                    <span class="finding-path">database/migrations/0001_01_01_000000_create_users_table.php:14-30; app/Http/Controllers/Admin/ImportController.php:15</span></span>
+                </span>
+                <span class="toggle-icon" aria-hidden="true">▼</span>
+            </button>
+            <div class="finding-content">
+                <div class="section-title">Deskripsi &amp; Dampak</div>
+                <p>Migrasi yang tersedia membuat tabel framework seperti <code>users</code>, sesi, cache, dan antrean, tetapi tidak mendefinisikan tabel domain yang dipakai aplikasi, misalnya <code>staging_csv</code>, <code>kosakata</code>, <code>tema</code>, <code>contoh</code>, dan <code>validasi</code>. Jika skema itu dikelola di luar repositori, dependensi deployment dan indeksnya tidak dapat diverifikasi dari audit ini; jika tidak, instalasi ulang tidak dapat mereproduksi skema aplikasi secara mandiri.</p>
+                <div class="section-title">Rekomendasi</div>
+                <ol class="step-list">
+                    <li>Konfirmasi sumber otoritatif skema domain (migrasi terpisah, sistem eksternal, atau proses manual).</li>
+                    <li>Jika skema menjadi tanggung jawab aplikasi, tambahkan migrasi Laravel yang mencakup kolom, constraint foreign key, unique key, dan indeks berdasarkan pola query.</li>
+                    <li>Dokumentasikan prosedur instalasi bila skema memang dikelola di luar repositori.</li>
+                </ol>
+                <p class="muted">Struktur tabel tidak ditebak dalam contoh kode karena definisi skema aktual tidak tersedia.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="scope">
+        <h2>Cakupan dan batasan audit</h2>
+        <ul>
+            <li>Audit statis pada aplikasi Laravel; tidak menjalankan eksploitasi, migrasi, atau perubahan data.</li>
+            <li>Isi berkas <code>.env</code> tidak dibaca; keberadaan berkas lokal hanya dicatat.</li>
+            <li>Direktori dependensi, metadata, lockfile, dan aset statis dikecualikan. Tidak ditemukan konfigurasi Docker/Nginx pada lokasi aplikasi yang diperiksa.</li>
+            <li>Skema database aktif, indeks runtime, konfigurasi TLS/server produksi, dan pengaturan deployment tidak dapat dipastikan dari berkas yang diperiksa.</li>
+            <li>Worktree memiliki perubahan pengguna yang belum di-commit. Berkas sumber tidak diubah oleh audit ini.</li>
+        </ul>
+    </section>
+</main>
+<script>
+    function toggleDetails(button) {
+        const content = button.nextElementSibling;
+        const isOpen = content.classList.toggle('open');
+        button.setAttribute('aria-expanded', String(isOpen));
+        button.querySelector('.toggle-icon').textContent = isOpen ? '▲' : '▼';
+    }
+
+    function filterCategory(category, activeButton) {
+        document.querySelectorAll('.tab-btn').forEach((button) => {
+            const active = button === activeButton;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        });
+
+        document.querySelectorAll('.finding-card').forEach((card) => {
+            card.hidden = category !== 'all' && card.dataset.category !== category;
+        });
+    }
+</script>
+</body>
+</html>

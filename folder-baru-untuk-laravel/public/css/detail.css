@@ -6,11 +6,13 @@
     position: relative;
     overflow: hidden;
 }
+
 .crumb {
     font-size: 0.88rem;
     color: var(--muted);
     font-weight: 700;
 }
+
 .crumb a {
     color: var(--green);
 }
@@ -25,6 +27,7 @@
     position: relative;
     z-index: 1;
 }
+
 .badge {
     display: inline-block;
     background: var(--mint);
@@ -34,35 +37,35 @@
     font-weight: 900;
     font-size: 0.8rem;
 }
+
 .word-top {
     display: flex;
     justify-content: space-between;
-    align-items: start;
-    gap: 18px;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
 }
+
+.word-head-main {
+    flex: 1 1 320px;
+}
+
 .word-top h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 1.05;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    line-height: 1.06;
     letter-spacing: -1.5px;
-    margin: 14px 0 6px;
+    margin: 14px 0 8px;
+    color: var(--green-dark, #124b3d);
     overflow-wrap: anywhere;
 }
+
 .concept {
     font-size: 1.15rem;
     color: var(--muted);
     margin: 0;
 }
-.book-icon {
-    font-size: clamp(3.5rem, 8vw, 6rem);
-    background: #fff0bf;
-    border-radius: 28px;
-    width: clamp(88px, 15vw, 140px);
-    height: clamp(88px, 15vw, 140px);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-    transform: rotate(4deg);
-}
+
+/* Penghapusan .book-icon sudah dilakukan */
 
 .meaning {
     border-left: 5px solid var(--yellow);
@@ -71,6 +74,7 @@
     background: #fffaf0;
     border-radius: 0 15px 15px 0;
 }
+
 .meaning small,
 .label {
     font-size: 0.76rem;
@@ -79,6 +83,7 @@
     font-weight: 900;
     color: var(--green);
 }
+
 .meaning p {
     font-size: 1.2rem;
     font-weight: 800;
@@ -88,6 +93,7 @@
 .content {
     padding: 35px 0 60px;
 }
+
 .section-title {
     font-size: 1.6rem;
     margin: 0 0 16px;
@@ -97,6 +103,7 @@
     display: grid;
     gap: 14px;
 }
+
 .example {
     background: #fff;
     border: 1px solid var(--line, #e5ece5);
@@ -104,19 +111,23 @@
     padding: 20px;
     box-shadow: 0 5px 14px #234b3508;
 }
+
 .example .label {
     display: block;
     margin-bottom: 6px;
 }
+
 .example .crb {
     font-size: 1.12rem;
     font-weight: 800;
     margin: 0 0 6px;
 }
+
 .example .idn {
     color: var(--muted);
     margin: 0;
 }
+
 .empty-example {
     background: #fff;
     border: 2px dashed #d7e5d9;
@@ -125,53 +136,77 @@
     color: var(--muted);
 }
 
+/* Metadata Sumber Leksikon yang Tenang */
+.lexicon-meta {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #e5ece5;
+}
+
 .meta-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-top: 28px;
 }
+
 .meta {
-    padding: 16px;
-    border-radius: 17px;
-    background: var(--mint);
+    padding: 14px 16px;
+    border-radius: 15px;
+    background: #fff;
+    border: 1px solid #e8eee7;
 }
-.meta:nth-child(2) {
-    background: var(--blue);
-}
-.meta:nth-child(3) {
-    background: var(--purple);
-}
+
 .meta small {
     display: block;
     color: var(--muted);
     font-weight: 800;
 }
+
 .meta strong {
     display: block;
     margin-top: 4px;
     overflow-wrap: anywhere;
 }
 
+.meta-note {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Kartu Terkait */
 .related {
     margin-top: 36px;
 }
+
 .related-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
 }
+
 .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
     background: #fff;
-    border: 1px solid var(--line, #e5ece5);
+    border: 1px solid #edf0e9;
     border-radius: 16px;
     padding: 15px;
+    transition: transform 0.18s, box-shadow 0.18s;
 }
+
+.related-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
 .related-card strong {
     display: block;
-    color: var(--green);
+    color: var(--green-dark, #124b3d);
     font-size: 1.15rem;
 }
+
 .related-card small {
     color: var(--muted);
 }
@@ -182,6 +217,7 @@
     flex-wrap: wrap;
     margin-top: 25px;
 }
+
 .btn {
     display: inline-block;
     padding: 11px 16px;
@@ -190,70 +226,102 @@
     background: var(--green);
     color: #fff;
 }
+
 .btn.alt {
     background: var(--yellow);
     color: #3b321b;
 }
 
+/* Not Found (Tanpa Emoji) */
 .notfound {
     text-align: center;
     padding: 60px 18px;
 }
-.notfound .emoji {
-    font-size: 4rem;
+
+.notfound-badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 0.78rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
+
 .notfound h1 {
     margin-bottom: 8px;
 }
 
-/* Aksara Carakan */
+/* Aksara Carakan - Penyelarasan Palet */
 .aksara-wrap {
-    margin-top: 6px;
-    padding: 10px 12px;
-    background: #f4f0ff;
-    border: 1px solid #e4daff;
-    border-radius: 12px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: var(--cream, #fffaf0);
+    border: 1px solid #e6dec8;
+    border-radius: 14px;
 }
+
+.aksara-hero {
+    flex: 0 1 auto;
+    min-width: 220px;
+    max-width: 100%;
+    margin-top: 0;
+    padding: 16px 22px;
+    background: #f5fbf7;
+    border: 1px solid #d5e8dc;
+    border-radius: 20px;
+}
+
 .aksara-wrap .aksara-label {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     letter-spacing: 0.7px;
     text-transform: uppercase;
     font-weight: 900;
-    color: #6a4bb3;
-    margin-bottom: 2px;
+    color: var(--green);
+    margin-bottom: 4px;
 }
+
 .aksara-wrap .aksara-text {
     font-family: "Noto Sans Javanese", "Noto Sans Java", sans-serif;
-    font-size: 1.35rem;
-    line-height: 1.9;
-    color: #2b1f4d;
+    font-size: 1.45rem;
+    line-height: 2;
+    color: var(--green-dark, #124b3d);
     overflow-wrap: anywhere;
     word-break: break-word;
 }
+
+.aksara-hero .aksara-text {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    line-height: 1.95;
+}
+
 .aksara-wrap.is-empty {
     display: none;
 }
+
 .aksara-wrap.is-error {
     background: #fff4f4;
     border-color: #ffd6d6;
 }
+
 .aksara-wrap.is-error .aksara-label {
     color: #b34b4b;
 }
 
+/* Responsif */
 @media (max-width: 650px) {
     .word-top {
-        gap: 10px;
+        gap: 15px;
     }
     .word-top h1 {
         font-size: 2.4rem;
     }
-    .book-icon {
-        width: 76px;
-        height: 76px;
-        font-size: 2.6rem;
-        border-radius: 20px;
+    .aksara-hero {
+        width: 100%;
     }
     .meta-grid {
         grid-template-columns: 1fr;
