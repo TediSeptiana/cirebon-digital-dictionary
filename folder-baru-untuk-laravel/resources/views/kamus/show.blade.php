@@ -134,8 +134,7 @@
             (function () {
                 var cdns = [
                     'https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js',
-                    'https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js',
-                    'https://cdn.jsdelivr.net/npm/carakanjs/dist/umd/index.min.js'
+                    'https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js'
                 ];
                 var i = 0;
                 function next() {

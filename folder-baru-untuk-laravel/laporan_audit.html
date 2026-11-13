@@ -95,6 +95,7 @@
         .badge { flex: 0 0 auto; border-radius: 999px; padding: .2rem .65rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
         .badge.warning { color: #fde68a; background: rgba(245, 158, 11, .13); border: 1px solid rgba(245, 158, 11, .35); }
         .badge.info { color: #bfdbfe; background: rgba(59, 130, 246, .13); border: 1px solid rgba(59, 130, 246, .35); }
+        .badge.fixed { color: #a7f3d0; background: rgba(16, 185, 129, .13); border: 1px solid rgba(16, 185, 129, .35); }
         .finding-content { display: none; padding: 1.35rem; }
         .finding-content.open { display: block; }
         .section-title { margin: 1.1rem 0 .35rem; color: #a5b4fc; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -137,7 +138,7 @@
     </header>
 
     <section class="stats" aria-label="Ringkasan temuan">
-        <div class="stat-card total"><h2>Total Temuan</h2><div class="value">4</div></div>
+        <div class="stat-card total"><h2>Total Temuan Saat Audit</h2><div class="value">4</div></div>
         <div class="stat-card critical"><h2>Kritis</h2><div class="value">0</div></div>
         <div class="stat-card warning"><h2>Peringatan</h2><div class="value">3</div></div>
         <div class="stat-card info"><h2>Informasi</h2><div class="value">1</div></div>
@@ -155,7 +156,7 @@
         <article class="finding-card" data-category="security">
             <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
                 <span class="finding-heading">
-                    <span class="badge warning">Warning · Medium</span>
+                    <span class="badge warning">Warning · Medium</span><span class="badge fixed">Diperbaiki</span>
                     <span><span class="finding-title">Fallback CDN memuat CarakanJS tanpa versi yang dipatok</span>
                     <span class="finding-path">resources/views/kamus/show.blade.php:138</span></span>
                 </span>
@@ -163,7 +164,7 @@
             </button>
             <div class="finding-content">
                 <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Fallback CDN menggunakan URL paket tanpa versi tertentu, sementara kode halaman memilih URL dan memuatnya sebagai JavaScript. Konten yang berubah atau kompromi pada rilis paket dapat mengeksekusi skrip pada origin aplikasi. Penilaian ini berasal dari tinjauan keamanan statis; tidak ada eksploitasi yang dijalankan.</p>
+                <p>Audit menemukan fallback CDN menggunakan URL paket tanpa versi tertentu, sementara kode halaman memilih URL dan memuatnya sebagai JavaScript. Konten yang berubah atau kompromi pada rilis paket dapat mengeksekusi skrip pada origin aplikasi. Fallback tanpa versi telah dihapus setelah audit; semua URL fallback yang tersisa dipatok ke versi 1.2.1. Penilaian ini berasal dari tinjauan keamanan statis; tidak ada eksploitasi yang dijalankan.</p>
                 <div class="section-title">Rekomendasi Perbaikan</div>
                 <ol class="step-list">
                     <li>Hapus fallback yang tidak dipatok, atau gunakan versi yang sama persis dengan URL utama.</li>
