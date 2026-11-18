@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Query\Builder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -9,12 +11,12 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $dataError     = false;
-        $themes        = collect();
-        $words         = collect();
-        $featured      = null;
+        $dataError = false;
+        $themes = collect();
+        $words = collect();
+        $featured = null;
         $totalKosakata = 0;
-        $totalTema     = 0;
+        $totalTema = 0;
 
         try {
             // 1) Enam tema teratas (tetap seperti versi Anda)
@@ -27,37 +29,36 @@ class HomeController extends Controller
                 ->limit(6)
                 ->get();
 
-            // 2) Grid kosakata: tepat 8 kartu → 4×2 penuh
-            $words = DB::table('kosakata as k')
-                ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
-                ->select(
-                    'k.id_kandidat',
-                    'k.lema_cirebon',
-                    'k.konsep_indonesia',
-                    'k.makna',
-                    't.nama_tema'
-                )
-                ->inRandomOrder()
-                ->limit(8)
-                ->get();
+            $highlights = Cache::remember('home.dictionary-highlights', now()->addMinutes(10), function (): array {
+                // Cache arrays rather than database result objects for restricted cache unserialization.
+                $dictionaryQuery = $this->dictionaryQuery();
 
-            // 3) Hero: kata di luar grid agar tidak dobel.
-            //    whereNotIn aman ketika $words kosong (di-skip via when()).
-            $featured = DB::table('kosakata as k')
-                ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
-                ->select(
-                    'k.id_kandidat',
-                    'k.lema_cirebon',
-                    'k.konsep_indonesia',
-                    'k.makna',
-                    't.nama_tema'
-                )
-                ->when(
-                    $words->isNotEmpty(),
-                    fn ($q) => $q->whereNotIn('k.id_kandidat', $words->pluck('id_kandidat'))
-                )
-                ->inRandomOrder()
-                ->first();
+                $words = (clone $dictionaryQuery)
+                    ->inRandomOrder()
+                    ->limit(8)
+                    ->get()
+                    ->map(static fn (object $word): array => (array) $word)
+                    ->all();
+
+                $featured = (clone $dictionaryQuery)
+                    ->when(
+                        $words !== [],
+                        fn ($q) => $q->whereNotIn('k.id_kandidat', array_column($words, 'id_kandidat'))
+                    )
+                    ->inRandomOrder()
+                    ->first();
+
+                return [
+                    'words' => $words,
+                    'featured' => $featured === null ? null : (array) $featured,
+                ];
+            });
+
+            $words = collect($highlights['words'])
+                ->map(static fn (array $word): object => (object) $word);
+            $featured = $highlights['featured'] === null
+                ? null
+                : (object) $highlights['featured'];
 
             // 4) Fallback: DB ≤ 8 kata → hero memakai kata pertama grid.
             //    Konsekuensi: 1 kata muncul dobel (hero + grid[0]).
@@ -66,13 +67,13 @@ class HomeController extends Controller
 
             // 5) Statistik
             $totalKosakata = DB::table('kosakata')->count();
-            $totalTema     = DB::table('tema')->count();
+            $totalTema = DB::table('tema')->count();
         } catch (Throwable $e) {
             report($e);
             $dataError = true;
-            $featured  = null;
-            $words     = collect();
-            $themes    = collect();
+            $featured = null;
+            $words = collect();
+            $themes = collect();
         }
 
         return view('home', compact(
@@ -83,5 +84,18 @@ class HomeController extends Controller
             'totalKosakata',
             'totalTema'
         ));
+    }
+
+    private function dictionaryQuery(): Builder
+    {
+        return DB::table('kosakata as k')
+            ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
+            ->select(
+                'k.id_kandidat',
+                'k.lema_cirebon',
+                'k.konsep_indonesia',
+                'k.makna',
+                't.nama_tema'
+            );
     }
 }

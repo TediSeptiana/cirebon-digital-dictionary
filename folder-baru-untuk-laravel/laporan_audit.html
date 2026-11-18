@@ -1,294 +1,950 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Audit Kode Program Aplikasi</title>
-    <style>
-        :root {
-            color-scheme: dark;
-            --bg: #0f172a;
-            --panel: #1e293b;
-            --panel-soft: #172338;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #818cf8;
-            --border: #334155;
-            --critical: #ef4444;
-            --warning: #f59e0b;
-            --info: #3b82f6;
-            --success: #10b981;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            padding: 2rem;
-            background: var(--bg);
-            color: var(--text);
-            font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        }
-
-        .container { max-width: 1180px; margin: 0 auto; }
-
-        header, .stat-card, .finding-card, .scope {
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            background: var(--panel);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
-        }
-
-        header {
-            padding: 2.25rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(135deg, #24205a, var(--bg) 72%);
-        }
-
-        h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; }
-        header h1 { color: #a5b4fc; }
-        header p, .muted { color: var(--muted); }
-        .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .75rem; margin-top: 1.4rem; color: var(--muted); }
-        .meta-grid strong { color: var(--text); }
-
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
-        .stat-card { padding: 1rem; text-align: center; }
-        .stat-card h2 { margin: 0 0 .25rem; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
-        .stat-card .value { font-size: 2rem; font-weight: 750; }
-        .total .value { color: var(--accent); }
-        .critical .value { color: var(--critical); }
-        .warning .value { color: var(--warning); }
-        .info .value { color: #60a5fa; }
-
-        .tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-bottom: 1px solid var(--border); margin: 2rem 0 1.25rem; padding-bottom: .75rem; }
-        .tab-btn {
-            border: 1px solid transparent;
-            border-radius: 7px;
-            padding: .55rem .9rem;
-            background: transparent;
-            color: var(--muted);
-            cursor: pointer;
-            font: inherit;
-        }
-        .tab-btn:hover, .tab-btn:focus-visible { color: var(--text); border-color: var(--border); }
-        .tab-btn.active { color: white; background: #4f46e5; }
-
-        .finding-card { margin-bottom: 1rem; overflow: hidden; }
-        .finding-header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            border: 0;
-            padding: 1.1rem 1.25rem;
-            background: var(--panel-soft);
-            color: var(--text);
-            cursor: pointer;
-            text-align: left;
-            font: inherit;
-        }
-        .finding-header:hover { background: #22314a; }
-        .finding-heading { display: flex; align-items: center; gap: .9rem; min-width: 0; }
-        .finding-title { font-weight: 650; }
-        .finding-path { margin-top: .15rem; color: var(--muted); font: .83rem/1.5 Consolas, monospace; overflow-wrap: anywhere; }
-        .badge { flex: 0 0 auto; border-radius: 999px; padding: .2rem .65rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; }
-        .badge.warning { color: #fde68a; background: rgba(245, 158, 11, .13); border: 1px solid rgba(245, 158, 11, .35); }
-        .badge.info { color: #bfdbfe; background: rgba(59, 130, 246, .13); border: 1px solid rgba(59, 130, 246, .35); }
-        .badge.fixed { color: #a7f3d0; background: rgba(16, 185, 129, .13); border: 1px solid rgba(16, 185, 129, .35); }
-        .finding-content { display: none; padding: 1.35rem; }
-        .finding-content.open { display: block; }
-        .section-title { margin: 1.1rem 0 .35rem; color: #a5b4fc; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-        .section-title:first-child { margin-top: 0; }
-        .finding-content p { margin: .25rem 0 .8rem; }
-        .step-list { margin: .35rem 0 1rem; padding-left: 1.3rem; }
-        .step-list li { margin: .25rem 0; }
-        .code-comparison { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); gap: .8rem; }
-        .code-box { overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #0b1120; }
-        .code-box-header { padding: .5rem .8rem; border-bottom: 1px solid var(--border); font-size: .8rem; font-weight: 650; }
-        .before .code-box-header { color: #fca5a5; }
-        .after .code-box-header { color: #6ee7b7; }
-        pre { margin: 0; padding: .9rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
-        code { color: #cbd5e1; font: .84rem/1.6 Consolas, "Courier New", monospace; }
-        .scope { margin-top: 1.5rem; padding: 1.25rem; }
-        .scope h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
-        .scope ul { margin: .4rem 0 0; padding-left: 1.25rem; }
-        .scope li { margin: .25rem 0; color: #d3deeb; }
-        .empty { color: var(--muted); padding: 1rem 0; }
-
-        @media (max-width: 600px) {
-            body { padding: 1rem; }
-            header { padding: 1.4rem; }
-            .finding-heading { align-items: flex-start; flex-wrap: wrap; }
-            .finding-header { padding: 1rem; }
-        }
-    </style>
-</head>
-<body>
-<main class="container">
-    <header>
-        <h1>Laporan Audit Kode Program</h1>
-        <p>Analisis keamanan, kualitas kode, database, serta konfigurasi infrastruktur berdasarkan berkas yang tersedia.</p>
-        <div class="meta-grid">
-            <div>Aplikasi: <strong>Kamus Cirebon (folder-baru-untuk-laravel)</strong></div>
-            <div>Tanggal audit: <strong>13 November 2026</strong></div>
-            <div>Auditor: <strong>AI assistant menggunakan Copilot SDK di VS Code</strong></div>
-            <div>Mode: <strong>Read-only; tidak menjalankan eksploitasi</strong></div>
-        </div>
-    </header>
-
-    <section class="stats" aria-label="Ringkasan temuan">
-        <div class="stat-card total"><h2>Total Temuan Saat Audit</h2><div class="value">4</div></div>
-        <div class="stat-card critical"><h2>Kritis</h2><div class="value">0</div></div>
-        <div class="stat-card warning"><h2>Peringatan</h2><div class="value">3</div></div>
-        <div class="stat-card info"><h2>Informasi</h2><div class="value">1</div></div>
-    </section>
-
-    <nav class="tabs" aria-label="Filter kategori temuan">
-        <button class="tab-btn active" type="button" aria-pressed="true" onclick="filterCategory('all', this)">Semua Temuan</button>
-        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('security', this)">Keamanan</button>
-        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('quality', this)">Struktur &amp; Kualitas</button>
-        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('database', this)">Database</button>
-        <button class="tab-btn" type="button" aria-pressed="false" onclick="filterCategory('infrastructure', this)">Infrastruktur</button>
-    </nav>
-
-    <section id="findings-list" aria-label="Daftar temuan audit">
-        <article class="finding-card" data-category="security">
-            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
-                <span class="finding-heading">
-                    <span class="badge warning">Warning · Medium</span><span class="badge fixed">Diperbaiki</span>
-                    <span><span class="finding-title">Fallback CDN memuat CarakanJS tanpa versi yang dipatok</span>
-                    <span class="finding-path">resources/views/kamus/show.blade.php:138</span></span>
-                </span>
-                <span class="toggle-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="finding-content">
-                <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Audit menemukan fallback CDN menggunakan URL paket tanpa versi tertentu, sementara kode halaman memilih URL dan memuatnya sebagai JavaScript. Konten yang berubah atau kompromi pada rilis paket dapat mengeksekusi skrip pada origin aplikasi. Fallback tanpa versi telah dihapus setelah audit; semua URL fallback yang tersisa dipatok ke versi 1.2.1. Penilaian ini berasal dari tinjauan keamanan statis; tidak ada eksploitasi yang dijalankan.</p>
-                <div class="section-title">Rekomendasi Perbaikan</div>
-                <ol class="step-list">
-                    <li>Hapus fallback yang tidak dipatok, atau gunakan versi yang sama persis dengan URL utama.</li>
-                    <li>Untuk mitigasi tambahan, simpan aset secara lokal atau verifikasi Subresource Integrity (SRI) dan konfigurasi CORS yang sesuai.</li>
-                </ol>
-                <div class="section-title">Perbandingan URL</div>
-                <div class="code-comparison">
-                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>https://cdn.jsdelivr.net/npm/carakanjs/dist/umd/index.min.js</code></pre></div>
-                    <div class="code-box after"><div class="code-box-header">Contoh versi dipatok</div><pre><code>https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js</code></pre></div>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Laporan Audit Kode Program Aplikasi</title>
+        <style>
+            :root {
+                --bg-primary: #0f172a;
+                --bg-secondary: #1e293b;
+                --text-primary: #f8fafc;
+                --text-secondary: #94a3b8;
+                --accent-indigo: #6366f1;
+                --severity-critical: #ef4444;
+                --severity-warning: #f59e0b;
+                --severity-info: #3b82f6;
+                --border-color: #334155;
+            }
+            * {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+                font-family:
+                    Inter,
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    Roboto,
+                    sans-serif;
+            }
+            body {
+                background: var(--bg-primary);
+                color: var(--text-primary);
+                padding: 2rem;
+                line-height: 1.6;
+            }
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            header {
+                background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+                padding: 2.5rem;
+                border-radius: 16px;
+                border: 1px solid var(--border-color);
+                margin-bottom: 2rem;
+                box-shadow: 0 10px 15px -3px #0005;
+            }
+            header h1 {
+                font-size: clamp(1.7rem, 4vw, 2.25rem);
+                font-weight: 800;
+                background: linear-gradient(to right, #818cf8, #a78bfa);
+                background-clip: text;
+                color: transparent;
+                margin-bottom: 0.5rem;
+            }
+            .meta-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+                margin-top: 1.5rem;
+                color: var(--text-secondary);
+                font-size: 0.9rem;
+            }
+            .meta-item strong {
+                color: var(--text-primary);
+            }
+            .stats-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+            .stat-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                padding: 1.25rem;
+                border-radius: 12px;
+                text-align: center;
+            }
+            .stat-card h2 {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: var(--text-secondary);
+            }
+            .value {
+                font-size: 2.4rem;
+                font-weight: 700;
+            }
+            .total .value {
+                color: var(--accent-indigo);
+            }
+            .critical .value {
+                color: var(--severity-critical);
+            }
+            .warning .value {
+                color: var(--severity-warning);
+            }
+            .info .value {
+                color: var(--severity-info);
+            }
+            .tabs {
+                display: flex;
+                gap: 0.5rem;
+                margin: 0 0 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                padding-bottom: 0.75rem;
+                overflow-x: auto;
+            }
+            .tab-btn {
+                background: none;
+                border: 0;
+                color: var(--text-secondary);
+                padding: 0.55rem 1rem;
+                font-size: 0.95rem;
+                font-weight: 600;
+                cursor: pointer;
+                border-radius: 6px;
+                white-space: nowrap;
+            }
+            .tab-btn:hover {
+                color: var(--text-primary);
+                background: #ffffff0d;
+            }
+            .tab-btn.active {
+                color: white;
+                background: var(--accent-indigo);
+            }
+            .finding-card {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                margin-bottom: 1.2rem;
+                overflow: hidden;
+                box-shadow: 0 4px 6px -1px #0002;
+            }
+            .finding-header {
+                width: 100%;
+                padding: 1.2rem;
+                background: #ffffff05;
+                border: 0;
+                border-bottom: 1px solid var(--border-color);
+                color: inherit;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                text-align: left;
+                cursor: pointer;
+                gap: 1rem;
+            }
+            .finding-header-left {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                min-width: 0;
+            }
+            .title-wrap {
+                min-width: 0;
+            }
+            .badge {
+                padding: 0.25rem 0.7rem;
+                border-radius: 9999px;
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                white-space: nowrap;
+            }
+            .badge.warning {
+                background: #f59e0b26;
+                color: #fde047;
+                border: 1px solid #f59e0b4d;
+            }
+            .badge.info {
+                background: #3b82f626;
+                color: #93c5fd;
+                border: 1px solid #3b82f64d;
+            }
+            .finding-title {
+                display: block;
+                font-size: 1.05rem;
+                font-weight: 700;
+            }
+            .finding-path {
+                display: block;
+                font-family: ui-monospace, Consolas, monospace;
+                font-size: 0.8rem;
+                color: var(--text-secondary);
+                margin-top: 0.25rem;
+                overflow-wrap: anywhere;
+            }
+            .toggle-icon {
+                color: var(--text-secondary);
+            }
+            .finding-content {
+                padding: 1.5rem;
+            }
+            .section-title {
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                color: #a5b4fc;
+                margin: 1.2rem 0 0.45rem;
+            }
+            .section-title:first-child {
+                margin-top: 0;
+            }
+            .impact {
+                margin-top: 0.6rem;
+                color: #dbeafe;
+            }
+            .step-list {
+                margin: 0 0 1rem 1.25rem;
+            }
+            .step-list li {
+                margin: 0.3rem 0;
+                padding-left: 0.2rem;
+            }
+            .code-comparison {
+                display: grid;
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(min(100%, 420px), 1fr)
+                );
+                gap: 1rem;
+                margin-top: 0.7rem;
+            }
+            .code-box {
+                background: #0b0f19;
+                border: 1px solid var(--border-color);
+                border-radius: 8px;
+                overflow: hidden;
+                min-width: 0;
+            }
+            .code-box-header {
+                padding: 0.55rem 1rem;
+                font-size: 0.8rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .before .code-box-header {
+                color: #f87171;
+            }
+            .after .code-box-header {
+                color: #34d399;
+            }
+            pre {
+                padding: 1rem;
+                overflow: auto;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+                font:
+                    0.82rem/1.55 ui-monospace,
+                    "Cascadia Code",
+                    Consolas,
+                    monospace;
+            }
+            code {
+                color: #cbd5e1;
+            }
+            .scope-note {
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 1.4rem;
+                margin: 2rem 0;
+                color: #dbeafe;
+            }
+            .scope-note h2 {
+                font-size: 1rem;
+                margin-bottom: 0.6rem;
+                color: #a5b4fc;
+            }
+            .scope-note ul {
+                margin-left: 1.2rem;
+            }
+            .scope-note li {
+                margin: 0.35rem 0;
+            }
+            footer {
+                color: var(--text-secondary);
+                font-size: 0.8rem;
+                padding: 1rem 0 2rem;
+            }
+            @media (max-width: 600px) {
+                body {
+                    padding: 1rem;
+                }
+                header {
+                    padding: 1.5rem;
+                }
+                .finding-header-left {
+                    align-items: flex-start;
+                    flex-direction: column;
+                    gap: 0.55rem;
+                }
+                .finding-content {
+                    padding: 1rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="container">
+            <header>
+                <h1>Laporan Audit Kode Program</h1>
+                <p>
+                    Hasil analisis keamanan, kualitas, database, serta
+                    konfigurasi aplikasi Kamus Cirebon.
+                </p>
+                <div class="meta-grid">
+                    <div class="meta-item">
+                        Repositori: <strong>TediSeptiana/skripsi-kamus</strong>
+                    </div>
+                    <div class="meta-item">
+                        Tanggal Audit: <strong>13 November 2026</strong>
+                    </div>
+                    <div class="meta-item">
+                        Auditor:
+                        <strong
+                            >AI assistant using Copilot SDK in VS Code</strong
+                        >
+                    </div>
+                    <div class="meta-item">
+                        Framework: <strong>Laravel 13 ? PHP 8.5</strong>
+                    </div>
                 </div>
-                <p class="muted">Versi contoh mengikuti versi yang disebutkan pada URL CDN lain di halaman tersebut. Pastikan versi dan hash integritas diverifikasi sebelum diterapkan.</p>
-            </div>
-        </article>
-
-        <article class="finding-card" data-category="database">
-            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
-                <span class="finding-heading">
-                    <span class="badge warning">Warning</span><span class="badge fixed">Diperbaiki</span>
-                    <span><span class="finding-title">Operator pencarian PostgreSQL tidak selaras dengan konfigurasi default SQLite</span>
-                    <span class="finding-path">config/database.php:20; app/Http/Controllers/PencarianController.php:53-59</span></span>
-                </span>
-                <span class="toggle-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="finding-content">
-                <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Konfigurasi default memilih SQLite, sementara pencarian di controller publik dan admin sebelumnya memakai operator SQL <code>ILIKE</code> yang khusus PostgreSQL. Jika aplikasi dijalankan dengan koneksi SQLite atau MySQL, permintaan pencarian terkait dapat gagal. Berkas <code>.env</code> lokal tidak dibaca.</p>
-                <div class="section-title">Rekomendasi Perbaikan</div>
-                <ol class="step-list">
-                    <li>Ganti operator khusus PostgreSQL dengan metode pencarian case-insensitive bawaan Laravel agar grammar driver menyusun query sesuai database yang digunakan.</li>
-                    <li>Uji perilaku pencarian case-insensitive pada tiap driver yang akan didukung.</li>
-                </ol>
-                <div class="section-title">Perbaikan yang diterapkan</div>
-                <div class="code-comparison">
-                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$sub-&gt;where('k.konsep_indonesia', 'ILIKE', $like);</code></pre></div>
-                    <div class="code-box after"><div class="code-box-header">Diterapkan di seluruh pencarian</div><pre><code>$sub-&gt;whereLike('k.konsep_indonesia', $like);</code></pre></div>
+            </header>
+            <section class="stats-container" aria-label="Ringkasan temuan">
+                <div class="stat-card total">
+                    <h2>Total Temuan</h2>
+                    <div class="value">5</div>
                 </div>
-                <p class="muted">Laravel menyusun pencarian berdasarkan grammar driver (SQLite LIKE, MySQL LIKE, PostgreSQL ILIKE). Feature test memverifikasi pencarian case-insensitive SQLite untuk karakter ASCII; perilaku Unicode pada SQLite bergantung pada dukungan ICU, sedangkan MySQL mengikuti collation. Lingkungan MySQL dan PostgreSQL belum dijalankan dalam sesi ini.</p>
-            </div>
-        </article>
-
-        <article class="finding-card" data-category="database">
-            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
-                <span class="finding-heading">
-                    <span class="badge warning">Warning</span><span class="badge fixed">Diperbaiki</span>
-                    <span><span class="finding-title">Promote impor memuat seluruh staging ke memori dan menjalankan query berulang per baris</span>
-                    <span class="finding-path">app/Http/Controllers/Admin/ImportController.php:97-150</span></span>
-                </span>
-                <span class="toggle-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="finding-content">
-                <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Audit menemukan <code>get()</code> memuat seluruh tabel staging ke memori. Loop berikutnya menjalankan upsert kosakata dan pemeriksaan contoh/validasi satu per satu, sehingga round-trip database bertambah seiring ukuran impor. Pemrosesan kini menggunakan chunk 500 baris, upsert massal, dan pemeriksaan/penyimpanan relasi per batch.</p>
-                <div class="section-title">Rekomendasi Perbaikan</div>
-                <ol class="step-list">
-                    <li>Proses staging per batch terbatas dan hindari memuat seluruh tabel ke memori.</li>
-                    <li>Kelompokkan lookup relasi dan gunakan upsert/insert massal yang selaras dengan unique key database.</li>
-                    <li>Uji pemrosesan lintas batch dan pastikan kegagalan membatalkan seluruh transaksi.</li>
-                </ol>
-                <div class="section-title">Perubahan yang diterapkan</div>
-                <div class="code-comparison">
-                    <div class="code-box before"><div class="code-box-header">Saat ini</div><pre><code>$stagingRows = DB::table('staging_csv')-&gt;get();</code></pre></div>
-                    <div class="code-box after"><div class="code-box-header">Pemrosesan bertahap</div><pre><code>DB::table('staging_csv')
-    -&gt;orderBy('id_kandidat')
-    -&gt;chunk(500, function (Collection $stagingRows) use (&amp;$processed): void {
-        $processed += $this-&gt;promoteStagingChunk($stagingRows);
-    });</code></pre></div>
+                <div class="stat-card critical">
+                    <h2>Kritis (Critical)</h2>
+                    <div class="value">0</div>
                 </div>
-                <p class="muted">Feature tests memverifikasi pemrosesan 501 baris lintas batch, jumlah query relasi yang tetap terbatas, preservasi relasi yang sudah ada, dan rollback ketika ID tidak valid.</p>
-            </div>
-        </article>
+                <div class="stat-card warning">
+                    <h2>Peringatan (Warning)</h2>
+                    <div class="value">4</div>
+                </div>
+                <div class="stat-card info">
+                    <h2>Informasi (Info)</h2>
+                    <div class="value">1</div>
+                </div>
+            </section>
+            <nav class="tabs" aria-label="Filter kategori">
+                <button
+                    class="tab-btn active"
+                    type="button"
+                    data-filter="all"
+                    aria-pressed="true"
+                >
+                    Semua Temuan</button
+                ><button
+                    class="tab-btn"
+                    type="button"
+                    data-filter="security"
+                    aria-pressed="false"
+                >
+                    Keamanan</button
+                ><button
+                    class="tab-btn"
+                    type="button"
+                    data-filter="quality"
+                    aria-pressed="false"
+                >
+                    Struktur &amp; Kualitas</button
+                ><button
+                    class="tab-btn"
+                    type="button"
+                    data-filter="database"
+                    aria-pressed="false"
+                >
+                    Database</button
+                ><button
+                    class="tab-btn"
+                    type="button"
+                    data-filter="infrastructure"
+                    aria-pressed="false"
+                >
+                    Infrastruktur
+                </button>
+            </nav>
+            <section id="findings-list" aria-label="Daftar temuan">
+                <article
+                    class="finding-card"
+                    data-category="security"
+                    data-severity="warning"
+                >
+                    <button
+                        class="finding-header"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <span class="finding-header-left"
+                            ><span class="badge warning">Warning / Major</span
+                            ><span class="title-wrap"
+                                ><span class="finding-title"
+                                    >1. Login admin tidak membatasi percobaan
+                                    autentikasi</span
+                                ><span class="finding-path"
+                                    >app/Http/Controllers/Admin/LoginController.php:19-33;
+                                    routes/web.php:27</span
+                                ></span
+                            ></span
+                        >
+                        <span class="toggle-icon" aria-hidden="true">?</span>
+                    </button>
+                    <div class="finding-content" hidden>
+                        <h3 class="section-title">Deskripsi &amp; Dampak</h3>
+                        <p>
+                            Aksi login memvalidasi kredensial lalu memanggil
+                            Auth::guard(&#x27;admin&#x27;)-&gt;attempt() tanpa
+                            limiter. Rute hanya berada di middleware
+                            guest:admin; tidak ditemukan throttle/rate limiter
+                            pada aksi atau rute login. Penyerang dapat mengirim
+                            percobaan kata sandi berulang terhadap akun admin.
+                        </p>
+                        <p class="impact">
+                            <strong>Dampak:</strong> Jika kata sandi lemah atau
+                            dipakai ulang, brute force / credential stuffing
+                            dapat mengambil alih panel pengelolaan dan mengubah
+                            atau mengekspor data kamus. Ini meningkatkan risiko;
+                            bukan bukti bahwa akun saat ini telah ditembus.
+                        </p>
+                        <h3 class="section-title">
+                            Rekomendasi Tata Cara Perbaikan
+                        </h3>
+                        <ol class="step-list">
+                            <li>
+                                Terapkan limiter per kombinasi username dan
+                                alamat IP pada aksi login, dengan ambang dan
+                                masa tunggu yang sesuai kebijakan aplikasi.
+                            </li>
+                            <li>
+                                Tambahkan proteksi jaringan/WAF bila tersedia,
+                                dan pantau kegagalan login; tetap gunakan pesan
+                                gagal generik.
+                            </li>
+                            <li>
+                                Uji bahwa percobaan setelah ambang ditolak dan
+                                limiter dihapus setelah autentikasi berhasil.
+                            </li>
+                        </ol>
+                        <h3 class="section-title">
+                            Rekomendasi Perubahan Struktur / Kode
+                        </h3>
+                        <div class="code-comparison">
+                            <section class="code-box before">
+                                <h4 class="code-box-header">
+                                    Kode / Konfigurasi Saat Ini
+                                </h4>
+                                <pre><code>if (Auth::guard(&#x27;admin&#x27;)-&gt;attempt($credentials)) {
+    $request-&gt;session()-&gt;regenerate();
+    return redirect()-&gt;intended(route(&#x27;admin.dashboard&#x27;));
+}
 
-        <article class="finding-card" data-category="database">
-            <button class="finding-header" type="button" aria-expanded="false" onclick="toggleDetails(this)">
-                <span class="finding-heading">
-                    <span class="badge info">Info</span>
-                    <span><span class="finding-title">Migrasi skema domain kamus tidak ditemukan di repositori</span>
-                    <span class="finding-path">database/migrations/0001_01_01_000000_create_users_table.php:14-30; app/Http/Controllers/Admin/ImportController.php:15</span></span>
-                </span>
-                <span class="toggle-icon" aria-hidden="true">▼</span>
-            </button>
-            <div class="finding-content">
-                <div class="section-title">Deskripsi &amp; Dampak</div>
-                <p>Migrasi yang tersedia membuat tabel framework seperti <code>users</code>, sesi, cache, dan antrean, tetapi tidak mendefinisikan tabel domain yang dipakai aplikasi, misalnya <code>staging_csv</code>, <code>kosakata</code>, <code>tema</code>, <code>contoh</code>, dan <code>validasi</code>. Jika skema itu dikelola di luar repositori, dependensi deployment dan indeksnya tidak dapat diverifikasi dari audit ini; jika tidak, instalasi ulang tidak dapat mereproduksi skema aplikasi secara mandiri.</p>
-                <div class="section-title">Rekomendasi</div>
-                <ol class="step-list">
-                    <li>Konfirmasi sumber otoritatif skema domain (migrasi terpisah, sistem eksternal, atau proses manual).</li>
-                    <li>Jika skema menjadi tanggung jawab aplikasi, tambahkan migrasi Laravel yang mencakup kolom, constraint foreign key, unique key, dan indeks berdasarkan pola query.</li>
-                    <li>Dokumentasikan prosedur instalasi bila skema memang dikelola di luar repositori.</li>
-                </ol>
-                <p class="muted">Struktur tabel tidak ditebak dalam contoh kode karena definisi skema aktual tidak tersedia.</p>
-            </div>
-        </article>
-    </section>
+return back()-&gt;withErrors([
+    &#x27;username&#x27; =&gt; &#x27;Username atau password salah.&#x27;,
+])-&gt;onlyInput(&#x27;username&#x27;);</code></pre>
+                            </section>
+                            <section class="code-box after">
+                                <h4 class="code-box-header">
+                                    Rekomendasi Perbaikan
+                                </h4>
+                                <pre><code>use Illuminate\Support\Facades\RateLimiter;
 
-    <section class="scope">
-        <h2>Cakupan dan batasan audit</h2>
-        <ul>
-            <li>Audit statis pada aplikasi Laravel; tidak menjalankan eksploitasi, migrasi, atau perubahan data.</li>
-            <li>Isi berkas <code>.env</code> tidak dibaca; keberadaan berkas lokal hanya dicatat.</li>
-            <li>Direktori dependensi, metadata, lockfile, dan aset statis dikecualikan. Tidak ditemukan konfigurasi Docker/Nginx pada lokasi aplikasi yang diperiksa.</li>
-            <li>Skema database aktif, indeks runtime, konfigurasi TLS/server produksi, dan pengaturan deployment tidak dapat dipastikan dari berkas yang diperiksa.</li>
-            <li>Worktree memiliki perubahan pengguna yang belum di-commit. Berkas sumber tidak diubah oleh audit ini.</li>
-        </ul>
-    </section>
-</main>
-<script>
-    function toggleDetails(button) {
-        const content = button.nextElementSibling;
-        const isOpen = content.classList.toggle('open');
-        button.setAttribute('aria-expanded', String(isOpen));
-        button.querySelector('.toggle-icon').textContent = isOpen ? '▲' : '▼';
-    }
+$throttleKey = strtolower($request-&gt;input(&#x27;username&#x27;)).&#x27;|&#x27;.$request-&gt;ip();
+if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+    return back()-&gt;withErrors([
+        &#x27;username&#x27; =&gt; &#x27;Terlalu banyak percobaan. Coba lagi dalam satu menit.&#x27;,
+    ])-&gt;onlyInput(&#x27;username&#x27;);
+}
 
-    function filterCategory(category, activeButton) {
-        document.querySelectorAll('.tab-btn').forEach((button) => {
-            const active = button === activeButton;
-            button.classList.toggle('active', active);
-            button.setAttribute('aria-pressed', String(active));
-        });
+if (Auth::guard(&#x27;admin&#x27;)-&gt;attempt($credentials)) {
+    RateLimiter::clear($throttleKey);
+    $request-&gt;session()-&gt;regenerate();
+    return redirect()-&gt;intended(route(&#x27;admin.dashboard&#x27;));
+}
 
-        document.querySelectorAll('.finding-card').forEach((card) => {
-            card.hidden = category !== 'all' && card.dataset.category !== category;
-        });
-    }
-</script>
-</body>
+RateLimiter::hit($throttleKey, 60);
+return back()-&gt;withErrors([
+    &#x27;username&#x27; =&gt; &#x27;Username atau password salah.&#x27;,
+])-&gt;onlyInput(&#x27;username&#x27;);</code></pre>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="finding-card"
+                    data-category="security"
+                    data-severity="warning"
+                >
+                    <button
+                        class="finding-header"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <span class="finding-header-left"
+                            ><span class="badge warning">Warning / Major</span
+                            ><span class="title-wrap"
+                                ><span class="finding-title"
+                                    >2. JavaScript transliterasi dieksekusi dari
+                                    CDN tanpa Subresource Integrity</span
+                                ><span class="finding-path"
+                                    >resources/views/kamus/show.blade.php:131-153</span
+                                ></span
+                            ></span
+                        >
+                        <span class="toggle-icon" aria-hidden="true">?</span>
+                    </button>
+                    <div class="finding-content" hidden>
+                        <h3 class="section-title">Deskripsi &amp; Dampak</h3>
+                        <p>
+                            Halaman detail membuat elemen script dan mengambil
+                            CarakanJS dari jsDelivr, lalu mencoba unpkg sebagai
+                            fallback. URL versi dipatok, tetapi tidak ada
+                            atribut integrity atau mekanisme verifikasi konten.
+                            Kode JavaScript pihak ketiga berjalan dengan hak
+                            halaman yang sama.
+                        </p>
+                        <p class="impact">
+                            <strong>Dampak:</strong> Perubahan berbahaya pada
+                            sumber/CDN atau kompromi rantai pasok dapat
+                            menjalankan skrip pada pengunjung halaman detail,
+                            membaca/menyalahgunakan sesi yang dapat diakses
+                            browser, atau mengubah tampilan. Risiko memerlukan
+                            kompromi upstream, jadi bukan temuan Critical
+                            langsung.
+                        </p>
+                        <h3 class="section-title">
+                            Rekomendasi Tata Cara Perbaikan
+                        </h3>
+                        <ol class="step-list">
+                            <li>
+                                Pilihan utama: host salinan versi CarakanJS yang
+                                telah diverifikasi di aset aplikasi dan rujuk
+                                melalui origin aplikasi.
+                            </li>
+                            <li>
+                                Jika CDN harus dipertahankan, gunakan hash SRI
+                                yang dihitung dari berkas versi persis dan
+                                crossorigin=anonymous untuk setiap sumber
+                                fallback.
+                            </li>
+                            <li>
+                                Tambahkan Content-Security-Policy pada lapisan
+                                deployment yang membatasi sumber script dan
+                                audit ulang integrasi eksternal.
+                            </li>
+                        </ol>
+                        <h3 class="section-title">
+                            Rekomendasi Perubahan Struktur / Kode
+                        </h3>
+                        <div class="code-comparison">
+                            <section class="code-box before">
+                                <h4 class="code-box-header">
+                                    Kode / Konfigurasi Saat Ini
+                                </h4>
+                                <pre><code>var cdns = [
+    &#x27;https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js&#x27;,
+    &#x27;https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js&#x27;
+];
+var s = document.createElement(&#x27;script&#x27;);
+s.src = cdns[i++];
+document.head.appendChild(s);</code></pre>
+                            </section>
+                            <section class="code-box after">
+                                <h4 class="code-box-header">
+                                    Rekomendasi Perbaikan
+                                </h4>
+                                <pre><code>var s = document.createElement(&#x27;script&#x27;);
+// Simpan salinan CarakanJS versi terverifikasi dalam aset aplikasi.
+s.src = &#x27;/js/vendor/carakanjs-1.2.1.min.js&#x27;;
+s.onload = function () { window.__carakanLoaded = true; };
+s.onerror = function () { window.__carakanFailed = true; };
+document.head.appendChild(s);</code></pre>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="finding-card"
+                    data-category="database"
+                    data-severity="warning"
+                >
+                    <button
+                        class="finding-header"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <span class="finding-header-left"
+                            ><span class="badge warning">Warning / Major</span
+                            ><span class="title-wrap"
+                                ><span class="finding-title"
+                                    >3. Pencarian substring berpotensi memindai
+                                    seluruh tabel</span
+                                ><span class="finding-path"
+                                    >app/Http/Controllers/PencarianController.php:51-65;
+                                    database/migrations/2026_11_13_035430_create_dictionary_domain_tables.php:78-85</span
+                                ></span
+                            ></span
+                        >
+                        <span class="toggle-icon" aria-hidden="true">?</span>
+                    </button>
+                    <div class="finding-content" hidden>
+                        <h3 class="section-title">Deskripsi &amp; Dampak</h3>
+                        <p>
+                            Pencarian memakai pola contains (%teks%) pada
+                            konsep, makna, lema, dan headword. Indeks trigram
+                            hanya dibuat oleh migrasi untuk PostgreSQL bila
+                            ekstensi pg_trgm sudah terpasang saat migrasi
+                            berjalan. Migrasi tidak memasang ekstensi;
+                            konfigurasi SQLite/MySQL juga tidak memperoleh
+                            indeks pencarian setara dari bagian ini.
+                        </p>
+                        <p class="impact">
+                            <strong>Dampak:</strong> Pada data besar, pencarian
+                            publik dan hitungan pagination dapat melakukan
+                            pemindaian tabel berulang sehingga latensi dan beban
+                            database naik. SQL tetap memakai parameter binding;
+                            temuan ini adalah kinerja, bukan SQL injection.
+                        </p>
+                        <h3 class="section-title">
+                            Rekomendasi Tata Cara Perbaikan
+                        </h3>
+                        <ol class="step-list">
+                            <li>
+                                Pada PostgreSQL, pastikan pg_trgm tersedia
+                                sebelum migrasi pertama; untuk database yang
+                                sudah dimigrasikan, buat migrasi lanjutan yang
+                                idempotent setelah persetujuan DBA.
+                            </li>
+                            <li>
+                                Untuk engine lain, pilih indeks pencarian yang
+                                didukung (misalnya full-text bila sesuai) atau
+                                ubah UX/query ke pencarian prefix; jangan
+                                mengasumsikan B-tree mempercepat pola berawalan
+                                wildcard.
+                            </li>
+                            <li>
+                                Ukur EXPLAIN/EXPLAIN ANALYZE dengan ukuran data
+                                dan pola pencarian produksi sebelum menentukan
+                                indeks.
+                            </li>
+                        </ol>
+                        <h3 class="section-title">
+                            Rekomendasi Perubahan Struktur / Kode
+                        </h3>
+                        <div class="code-comparison">
+                            <section class="code-box before">
+                                <h4 class="code-box-header">
+                                    Kode / Konfigurasi Saat Ini
+                                </h4>
+                                <pre><code>$like = &#x27;%&#x27; . $escapedQ . &#x27;%&#x27;;
+$query-&gt;where(function ($sub) use ($like) {
+    $sub-&gt;whereLike(&#x27;k.konsep_indonesia&#x27;, $like)
+        -&gt;orWhereLike(&#x27;k.makna&#x27;, $like);
+});</code></pre>
+                            </section>
+                            <section class="code-box after">
+                                <h4 class="code-box-header">
+                                    Rekomendasi Perbaikan
+                                </h4>
+                                <pre><code>-- Jalankan sebelum migrasi aplikasi pada PostgreSQL (DBA dapat memasang ekstensi).
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
+-- Untuk deployment yang sudah berjalan, gunakan migrasi lanjutan.
+CREATE INDEX IF NOT EXISTS idx_kosakata_konsep_trgm_audit
+    ON kosakata USING gin (konsep_indonesia gin_trgm_ops);
+CREATE INDEX IF NOT EXISTS idx_kosakata_makna_trgm_audit
+    ON kosakata USING gin (makna gin_trgm_ops);
+-- Tambahkan indeks serupa untuk kolom lain yang benar-benar dicari.</code></pre>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="finding-card"
+                    data-category="database"
+                    data-severity="warning"
+                >
+                    <button
+                        class="finding-header"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <span class="finding-header-left"
+                            ><span class="badge warning">Warning / Major</span
+                            ><span class="title-wrap"
+                                ><span class="finding-title"
+                                    >4. Beranda mengurutkan seluruh kosakata
+                                    secara acak pada setiap permintaan</span
+                                ><span class="finding-path"
+                                    >app/Http/Controllers/HomeController.php:30-60</span
+                                ></span
+                            ></span
+                        >
+                        <span class="toggle-icon" aria-hidden="true">?</span>
+                    </button>
+                    <div class="finding-content" hidden>
+                        <h3 class="section-title">Deskripsi &amp; Dampak</h3>
+                        <p>
+                            Controller menjalankan dua query inRandomOrder():
+                            satu memilih delapan kartu dan satu lagi memilih
+                            featured word. Pada banyak database, pengurutan acak
+                            menghitung nilai acak untuk kandidat lalu
+                            menyortirnya; biaya meningkat seiring jumlah baris
+                            dan terjadi lagi untuk setiap kunjungan beranda.
+                        </p>
+                        <p class="impact">
+                            <strong>Dampak:</strong> Ketika tabel kosakata
+                            membesar atau trafik meningkat, CPU/database dan
+                            waktu respons beranda dapat naik. Tidak ditemukan
+                            bukti ukuran produksi atau hasil query plan,
+                            sehingga dampak aktual perlu diukur.
+                        </p>
+                        <h3 class="section-title">
+                            Rekomendasi Tata Cara Perbaikan
+                        </h3>
+                        <ol class="step-list">
+                            <li>
+                                Cache hasil pemilihan kartu dan featured sebagai
+                                satu unit dengan TTL pendek agar pilihan tetap
+                                berotasi tanpa menjalankan dua sort acak untuk
+                                setiap request.
+                            </li>
+                            <li>
+                                Untuk dataset besar, evaluasi strategi pemilihan
+                                berbasis ID/slot unggulan yang sesuai engine dan
+                                indeks; pertahankan fallback saat jumlah kata
+                                kurang dari delapan.
+                            </li>
+                            <li>
+                                Bandingkan waktu query dan beban DB
+                                sebelum/sesudah pada ukuran data representatif.
+                            </li>
+                        </ol>
+                        <h3 class="section-title">
+                            Rekomendasi Perubahan Struktur / Kode
+                        </h3>
+                        <div class="code-comparison">
+                            <section class="code-box before">
+                                <h4 class="code-box-header">
+                                    Kode / Konfigurasi Saat Ini
+                                </h4>
+                                <pre><code>$words = DB::table(&#x27;kosakata as k&#x27;)
+    -&gt;leftJoin(&#x27;tema as t&#x27;, &#x27;t.id_tema&#x27;, &#x27;=&#x27;, &#x27;k.id_tema&#x27;)
+    -&gt;select(&#x27;k.id_kandidat&#x27;, &#x27;k.lema_cirebon&#x27;, &#x27;k.konsep_indonesia&#x27;, &#x27;k.makna&#x27;, &#x27;t.nama_tema&#x27;)
+    -&gt;inRandomOrder()
+    -&gt;limit(8)
+    -&gt;get();
+
+$featured = DB::table(&#x27;kosakata as k&#x27;)
+    -&gt;leftJoin(&#x27;tema as t&#x27;, &#x27;t.id_tema&#x27;, &#x27;=&#x27;, &#x27;k.id_tema&#x27;)
+    -&gt;select(&#x27;k.id_kandidat&#x27;, &#x27;k.lema_cirebon&#x27;, &#x27;k.konsep_indonesia&#x27;, &#x27;k.makna&#x27;, &#x27;t.nama_tema&#x27;)
+    -&gt;when(
+        $words-&gt;isNotEmpty(),
+        fn ($q) =&gt; $q-&gt;whereNotIn(&#x27;k.id_kandidat&#x27;, $words-&gt;pluck(&#x27;id_kandidat&#x27;))
+    )
+    -&gt;inRandomOrder()
+    -&gt;first();</code></pre>
+                            </section>
+                            <section class="code-box after">
+                                <h4 class="code-box-header">
+                                    Rekomendasi Perbaikan
+                                </h4>
+                                <pre><code>use Illuminate\Support\Facades\Cache;
+
+$highlights = Cache::remember(&#x27;home.dictionary-highlights&#x27;, now()-&gt;addMinutes(10), function () {
+    $words = DB::table(&#x27;kosakata as k&#x27;)
+        -&gt;leftJoin(&#x27;tema as t&#x27;, &#x27;t.id_tema&#x27;, &#x27;=&#x27;, &#x27;k.id_tema&#x27;)
+        -&gt;select(&#x27;k.id_kandidat&#x27;, &#x27;k.lema_cirebon&#x27;, &#x27;k.konsep_indonesia&#x27;, &#x27;k.makna&#x27;, &#x27;t.nama_tema&#x27;)
+        -&gt;inRandomOrder()-&gt;limit(8)-&gt;get();
+
+    $featured = DB::table(&#x27;kosakata as k&#x27;)
+        -&gt;leftJoin(&#x27;tema as t&#x27;, &#x27;t.id_tema&#x27;, &#x27;=&#x27;, &#x27;k.id_tema&#x27;)
+        -&gt;select(&#x27;k.id_kandidat&#x27;, &#x27;k.lema_cirebon&#x27;, &#x27;k.konsep_indonesia&#x27;, &#x27;k.makna&#x27;, &#x27;t.nama_tema&#x27;)
+        -&gt;when($words-&gt;isNotEmpty(), fn ($q) =&gt; $q-&gt;whereNotIn(&#x27;k.id_kandidat&#x27;, $words-&gt;pluck(&#x27;id_kandidat&#x27;)))
+        -&gt;inRandomOrder()-&gt;first() ?? $words-&gt;first();
+
+    return compact(&#x27;words&#x27;, &#x27;featured&#x27;);
+});
+
+$words = $highlights[&#x27;words&#x27;];
+$featured = $highlights[&#x27;featured&#x27;];</code></pre>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+                <article
+                    class="finding-card"
+                    data-category="security"
+                    data-severity="info"
+                >
+                    <button
+                        class="finding-header"
+                        type="button"
+                        aria-expanded="false"
+                    >
+                        <span class="finding-header-left"
+                            ><span class="badge info">Info / Minor</span
+                            ><span class="title-wrap"
+                                ><span class="finding-title"
+                                    >5. Pesan gagal promosi staging menampilkan
+                                    teks exception</span
+                                ><span class="finding-path"
+                                    >app/Http/Controllers/Admin/ImportController.php:117-121</span
+                                ></span
+                            ></span
+                        >
+                        <span class="toggle-icon" aria-hidden="true">?</span>
+                    </button>
+                    <div class="finding-content" hidden>
+                        <h3 class="section-title">Deskripsi &amp; Dampak</h3>
+                        <p>
+                            Exception sudah dilaporkan ke log, tetapi
+                            getMessage() juga dimasukkan ke flash message. Rute
+                            berada di belakang auth:admin, jadi dampaknya
+                            terbatas pada admin yang sudah terautentikasi; pesan
+                            dari driver database atau constraint dapat tetap
+                            mengungkap detail internal yang tidak diperlukan di
+                            antarmuka.
+                        </p>
+                        <p class="impact">
+                            <strong>Dampak:</strong> Meningkatkan paparan
+                            informasi operasional kepada pengguna panel admin
+                            dan membuat format pesan bergantung pada driver
+                            database. Tidak ada bukti bahwa informasi ini dapat
+                            dilihat oleh pengunjung publik.
+                        </p>
+                        <h3 class="section-title">
+                            Rekomendasi Tata Cara Perbaikan
+                        </h3>
+                        <ol class="step-list">
+                            <li>
+                                Pertahankan report($ex) untuk pencatatan
+                                internal.
+                            </li>
+                            <li>
+                                Kirim pesan generik ke UI; bila perlu, sertakan
+                                ID korelasi yang aman dan tidak berisi exception
+                                detail.
+                            </li>
+                        </ol>
+                        <h3 class="section-title">
+                            Rekomendasi Perubahan Struktur / Kode
+                        </h3>
+                        <div class="code-comparison">
+                            <section class="code-box before">
+                                <h4 class="code-box-header">
+                                    Kode / Konfigurasi Saat Ini
+                                </h4>
+                                <pre><code>} catch (Throwable $ex) {
+    DB::rollBack();
+    report($ex);
+
+    return back()-&gt;with(&#x27;flash_error&#x27;,
+        &#x27;Gagal memproses data: &#x27;.$ex-&gt;getMessage());
+}</code></pre>
+                            </section>
+                            <section class="code-box after">
+                                <h4 class="code-box-header">
+                                    Rekomendasi Perbaikan
+                                </h4>
+                                <pre><code>} catch (Throwable $ex) {
+    DB::rollBack();
+    report($ex);
+
+    return back()-&gt;with(&#x27;flash_error&#x27;,
+        &#x27;Gagal memproses data. Periksa log aplikasi atau hubungi administrator.&#x27;);
+}</code></pre>
+                            </section>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="scope-note">
+                <h2>Ruang Lingkup, Pemeriksaan, dan Batasan</h2>
+                <ul>
+                    <li>
+                        Pemetaan membaca rute, controller, model, migrasi,
+                        konfigurasi, dan view aplikasi. Dependensi, build
+                        output, aset hasil bundling, media, serta folder
+                        metadata dikecualikan.
+                    </li>
+                    <li>
+                        Berkas .env terdeteksi di direktori aplikasi, tetapi
+                        isinya tidak dibaca; berkas tidak terdaftar sebagai file
+                        Git. Pemindaian pola kredensial pada kode aplikasi yang
+                        diizinkan tidak menemukan kandidat literal.
+                    </li>
+                    <li>
+                        php artisan route:list berhasil dan menampilkan 27 rute.
+                        Tidak ditemukan konfigurasi Docker, Nginx, atau Apache
+                        dalam direktori proyek yang diperiksa; header
+                        TLS/CSP/HSTS di lingkungan produksi tidak dapat
+                        dipastikan dari repositori.
+                    </li>
+                    <li>
+                        Audit ini bersifat statis dan berbasis kode yang
+                        ditinjau. Tidak dilakukan pengujian penetrasi, beban,
+                        atau verifikasi konfigurasi deployment/secret manager.
+                        Tidak ada isu Critical yang terkonfirmasi pada cakupan
+                        ini; hasil bukan jaminan bebas kerentanan.
+                    </li>
+                </ul>
+            </section>
+            <footer>
+                Laporan mandiri untuk dibuka offline. CSS dan JavaScript
+                tertanam; cuplikan kode telah di-escape untuk mencegah
+                interpretasi sebagai HTML.
+            </footer>
+        </main>
+        <script>
+            document
+                .querySelectorAll(".finding-header")
+                .forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        var content = button.nextElementSibling;
+                        var isOpen =
+                            button.getAttribute("aria-expanded") === "true";
+                        button.setAttribute("aria-expanded", String(!isOpen));
+                        content.hidden = isOpen;
+                        button.querySelector(".toggle-icon").textContent =
+                            isOpen ? "?" : "?";
+                    });
+                });
+            document.querySelectorAll(".tab-btn").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    var category = button.getAttribute("data-filter");
+                    document
+                        .querySelectorAll(".tab-btn")
+                        .forEach(function (tab) {
+                            var active = tab === button;
+                            tab.classList.toggle("active", active);
+                            tab.setAttribute("aria-pressed", String(active));
+                        });
+                    document
+                        .querySelectorAll(".finding-card")
+                        .forEach(function (card) {
+                            card.hidden =
+                                category !== "all" &&
+                                card.getAttribute("data-category") !== category;
+                        });
+                });
+            });
+        </script>
+    </body>
 </html>

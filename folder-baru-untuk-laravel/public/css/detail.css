@@ -278,7 +278,7 @@
 .aksara-wrap .aksara-label {
     display: block;
     font-size: 0.7rem;
-    letter-spacing: 0.7px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     font-weight: 900;
     color: var(--green);
@@ -319,6 +319,7 @@
     }
     .word-top h1 {
         font-size: 2.4rem;
+
     }
     .aksara-hero {
         width: 100%;

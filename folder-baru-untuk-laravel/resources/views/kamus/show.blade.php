@@ -130,26 +130,18 @@
 
     @push('scripts')
         <script>
-            // Loader CarakanJS dengan fallback CDN
+            // The pinned artifact is protected by Subresource Integrity.
             (function () {
-                var cdns = [
-                    'https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js',
-                    'https://unpkg.com/carakanjs@1.2.1/dist/umd/index.min.js'
-                ];
-                var i = 0;
-                function next() {
-                    if (i >= cdns.length) {
-                        window.__carakanFailed = true;
-                        console.warn('CarakanJS gagal dimuat dari semua CDN.');
-                        return;
-                    }
-                    var s = document.createElement('script');
-                    s.src = cdns[i++];
-                    s.onload = function () { window.__carakanLoaded = true; };
-                    s.onerror = function () { s.remove(); next(); };
-                    document.head.appendChild(s);
-                }
-                next();
+                let script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/carakanjs@1.2.1/dist/umd/index.min.js';
+                script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';
+                script.crossOrigin = 'anonymous';
+                script.onload = function () { window.__carakanLoaded = true; };
+                script.onerror = function () {
+                    script.remove();
+                    window.__carakanFailed = true;
+                };
+                document.head.appendChild(script);
             })();
         </script>
         <script>
@@ -169,23 +161,23 @@
 
                 function tampilkanAsli(el) {
                     el.textContent = el.dataset.latin || '';
-                    var wrap = el.closest('.aksara-wrap');
+                    let wrap = el.closest('.aksara-wrap');
                     if (wrap) wrap.classList.add('is-error');
                 }
 
                 function konversiSemua() {
-                    var converter = getConverter();
+                    let converter = getConverter();
                     if (!converter) return false;
 
                     document.querySelectorAll('[data-carakan]').forEach(function (el) {
-                        var latin = el.dataset.carakan || '';
+                        let latin = el.dataset.carakan || '';
                         if (!latin.trim()) {
-                            var wrapKosong = el.closest('.aksara-wrap');
+                            let wrapKosong = el.closest('.aksara-wrap');
                             if (wrapKosong) wrapKosong.classList.add('is-empty');
                             return;
                         }
                         try {
-                            var hasil = converter(latin);
+                            let hasil = converter(latin);
                             if (typeof hasil === 'string' && hasil.trim() !== '') {
                                 el.textContent = hasil;
                             } else {
@@ -201,8 +193,8 @@
 
                 if (konversiSemua()) return;
 
-                var attempts = 0;
-                var timer = setInterval(function () {
+                let attempts = 0;
+                let timer = setInterval(function () {
                     attempts++;
                     if (konversiSemua() || attempts > 30) {
                         clearInterval(timer);
