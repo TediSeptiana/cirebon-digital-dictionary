@@ -8,9 +8,9 @@ Dokumentasi teknis dan arsitektur untuk repositori **`kamus-web-coba`**, platfor
 
 Proyek ini dikembangkan untuk menyediakan media pencarian, penjelajahan, dan pengelolaan kosakata Bahasa Cirebon ke Bahasa Indonesia secara digital. Repositori ini menyimpan tiga komponen utama:
 
-1. **Dataset Leksikal & Quality Control (`./` & `raw_data/`)**: Kumpulan file CSV hasil ekstraksi, pembersihan, kategorisasi tematik, dan validasi bahasa.
+1. **Dataset Leksikal & Quality Control (`./` & `raw-data/`)**: Kumpulan file CSV hasil ekstraksi, pembersihan, kategorisasi tematik, dan validasi bahasa.
 2. **Implementasi Utama Laravel (`folder-baru-untuk-laravel/`)**: Aplikasi web modern berbasis Laravel 13, PHP 8.3+, Tailwind CSS v4, dan PostgreSQL (dengan dukungan pencarian trigram `pg_trgm`).
-3. **Implementasi PHP Native (`kamus-web/` & `kamus-web-php8-test/`)**: Versi PHP Native berbasis PostgreSQL beserta lingkungan uji coba Docker.
+3. **Implementasi PHP Native (`kamus-web/` & `php-migration-test/`)**: Versi PHP Native berbasis PostgreSQL beserta lingkungan uji coba Docker.
 
 ---
 
@@ -34,11 +34,11 @@ kamus-web-coba/
 │   ├── features/                   # Modul admin & pencarian
 │   ├── scripts/create-admin.php    # Skrip CLI pembuatan akun admin
 │   └── ERD.md                      # Diagram relasi entitas (Mermaid)
-├── kamus-web-php8-test/            # Lingkungan uji coba PHP 8 + Docker
+├── php-migration-test/             # Lingkungan uji coba PHP 8 + Docker
 │   └── docker-compose.yml          # Konfigurasi kontainer pengujian
-├── raw_data/                       # Data mentah awal (kamus.csv)
+├── raw-data/                       # Data mentah awal (kamus.csv)
 ├── carakan.js                      # Skrip pendukung aksara/carakan Cirebon
-├── struktur.md                     # Dokumen perancangan awal sistem
+├── website-design-proposal.md      # Dokumen usulan desain website
 └── *.csv                           # Dataset bertahap (bersih, QC, publish)
 ```
 
@@ -105,7 +105,7 @@ Migrasi `2026_11_13_041727_add_dictionary_trigram_search_indexes.php` mengaktifk
 
 File CSV pada direktori utama mencerminkan tahapan pengolahan data leksikal:
 
-1. **Data Mentah (`raw_data/kamus.csv`)** → Ekstraksi awal sumber kamus.
+1. **Data Mentah (`raw-data/kamus.csv`)** → Ekstraksi awal sumber kamus.
 2. **Kategorisasi Tematik** → Pemisahan berdasarkan domain seperti `alam_hewan_dan_tumbuhan_fix.csv`, `bilangan_waktu_dan_arah.csv`, `kekerabatan.csv`, `makanan_minuman_dan_memasak.csv`, `rumah_dan_benda_sehari_hari.csv`, `tubuh_dan_kesehatan_seharihari.csv`, dll.
 3. **Normalisasi Lema & Sense** → `kamus_bersih.csv`, `kamus_lema_final.csv`, `kamus_sense_final_v3.csv`, `kamus_contoh_final_v2.csv`.
 4. **Quality Control (QC)** → `kamus_qc_score.csv`, `qc_validasi_makna.csv`, `qc_review_bahasa.csv`, `kamus_final_qc_v2.csv`.
