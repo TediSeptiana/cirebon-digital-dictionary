@@ -2,6 +2,8 @@
 
 Repositori ini menggabungkan aplikasi kamus digital, implementasi PHP native, bahan uji migrasi PHP, dan dataset kosakata Bahasa Cirebon–Indonesia. Aplikasi Laravel menjadi implementasi utama; folder PHP native dan berkas CSV mendukung prototipe serta proses kurasi data.
 
+Dokumen [system-diagrams.md](./system-diagrams.md) berisi ERD, flowchart, DFD Level 0 dan Level 1, use case, serta activity diagram berdasarkan implementasi Laravel.
+
 ## Teknologi dan versi
 
 Versi berikut diambil dari `composer.json`, `composer.lock`, `package.json`, dan konfigurasi Docker:
