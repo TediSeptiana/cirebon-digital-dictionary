@@ -34,6 +34,10 @@ button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:13px;backg
     <label for="password">Password</label>
     <input id="password" type="password" name="password" autocomplete="current-password" required>
     
+    <div style="text-align:right;margin-top:8px;">
+        <a href="{{ route('admin.password.request') }}" style="color:var(--green);font-weight:700;font-size:.88rem;text-decoration:none;">Lupa Sandi?</a>
+    </div>
+    
     <button type="submit">Masuk ke Dashboard →</button>
 </form>
 
