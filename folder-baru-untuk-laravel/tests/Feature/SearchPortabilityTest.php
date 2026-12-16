@@ -86,26 +86,6 @@ class SearchPortabilityTest extends TestCase
             ->assertSee('K003');
     }
 
-    public function test_admin_validation_search_is_case_insensitive_on_sqlite(): void
-    {
-        DB::table('kosakata')->insert([
-            'id_kandidat' => 'K004',
-            'konsep_indonesia' => 'HEWAN',
-            'lema_cirebon' => 'MANUK BURUNG',
-            'makna' => 'UNGKAS',
-        ]);
-        DB::table('validasi')->insert([
-            'id_kandidat' => 'K004',
-            'status_validasi_bahasa' => 'valid',
-        ]);
-
-        $response = $this->actingAs(new AdminUser, 'admin')
-            ->get('/admin/validasi?q=burung');
-
-        $response->assertOk()
-            ->assertSee('K004');
-    }
-
     private function createSearchSchema(): void
     {
         Schema::create('tema', function (Blueprint $table): void {
@@ -123,11 +103,6 @@ class SearchPortabilityTest extends TestCase
             $table->text('catatan')->nullable();
             $table->decimal('qc_score', 5, 2)->nullable();
             $table->text('qc_status_detail')->nullable();
-        });
-
-        Schema::create('validasi', function (Blueprint $table): void {
-            $table->string('id_kandidat')->primary();
-            $table->string('status_validasi_bahasa')->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

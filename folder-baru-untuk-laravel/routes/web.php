@@ -11,7 +11,6 @@ use App\Http\Controllers\Admin\KosakataController;
 use App\Http\Controllers\Admin\ImportController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\TemaController;
-use App\Http\Controllers\Admin\ValidasiController;
 use App\Http\Controllers\Admin\ContohController;
 
 
@@ -47,8 +46,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Kelola Kosakata
         Route::get('/kosakata', [KosakataController::class, 'index'])->name('kosakata');
         Route::get('/kosakata/export', [KosakataController::class, 'export'])->name('kosakata.export');
+        Route::get('/kosakata/{id}', [KosakataController::class, 'detail'])->name('kosakata.detail');
         Route::post('/kosakata/create', [KosakataController::class, 'store'])->name('kosakata.store');
         Route::post('/kosakata/update', [KosakataController::class, 'update'])->name('kosakata.update');
+        Route::post('/kosakata/detail/update', [KosakataController::class, 'updateDetail'])->name('kosakata.detail.update');
         Route::post('/kosakata/delete', [KosakataController::class, 'destroy'])->name('kosakata.destroy');
 
         // Rute Import CSV
@@ -61,9 +62,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/tema/create', [TemaController::class, 'store'])->name('tema.store');
         Route::post('/tema/update', [TemaController::class, 'update'])->name('tema.update');
         Route::post('/tema/delete', [TemaController::class, 'destroy'])->name('tema.destroy');
-
-        Route::get('/validasi', [ValidasiController::class, 'index'])->name('validasi');
-        Route::post('/validasi/update', [ValidasiController::class, 'update'])->name('validasi.update');
 
         Route::get('/contoh/{id}', [ContohController::class, 'index'])->name('contoh');
         Route::post('/contoh/create', [ContohController::class, 'store'])->name('contoh.store');

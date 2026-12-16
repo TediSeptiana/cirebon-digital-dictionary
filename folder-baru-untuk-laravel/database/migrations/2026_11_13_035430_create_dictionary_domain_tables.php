@@ -49,14 +49,6 @@ return new class extends Migration
             $table->index('id_kandidat', 'idx_contoh_kandidat');
         });
 
-        Schema::create('validasi', function (Blueprint $table): void {
-            $table->increments('id_validasi');
-            $table->string('id_kandidat', 20)->nullable()->unique();
-            $table->string('status_seleksi', 50)->nullable();
-            $table->string('status_validasi_bahasa', 50)->nullable();
-            $table->foreign('id_kandidat')->references('id_kandidat')->on('kosakata');
-        });
-
         Schema::create('staging_csv', function (Blueprint $table): void {
             $table->text('id_kandidat')->nullable();
             $table->text('tema')->nullable();
@@ -67,8 +59,6 @@ return new class extends Migration
             $table->text('terjemahan_contoh')->nullable();
             $table->text('headword_asal')->nullable();
             $table->text('relation')->nullable();
-            $table->text('status_seleksi')->nullable();
-            $table->text('status_validasi_bahasa')->nullable();
             $table->text('status_contoh')->nullable();
             $table->text('catatan')->nullable();
             $table->decimal('qc_score', 5, 2)->nullable();
@@ -92,7 +82,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('staging_csv');
-        Schema::dropIfExists('validasi');
         Schema::dropIfExists('contoh');
         Schema::dropIfExists('kosakata');
         Schema::dropIfExists('tema');

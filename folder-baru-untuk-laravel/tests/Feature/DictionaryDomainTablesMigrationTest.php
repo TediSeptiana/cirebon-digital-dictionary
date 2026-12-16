@@ -12,9 +12,10 @@ class DictionaryDomainTablesMigrationTest extends TestCase
         $migration = require database_path('migrations/2026_11_13_035430_create_dictionary_domain_tables.php');
         $migration->up();
 
-        foreach (['admin_users', 'tema', 'kosakata', 'contoh', 'validasi', 'staging_csv'] as $table) {
+        foreach (['admin_users', 'tema', 'kosakata', 'contoh', 'staging_csv'] as $table) {
             $this->assertTrue(Schema::hasTable($table), "Expected {$table} table to be created.");
         }
+        $this->assertFalse(Schema::hasTable('validasi'));
 
         $this->assertSame(
             [
@@ -34,7 +35,7 @@ class DictionaryDomainTablesMigrationTest extends TestCase
 
         $migration->down();
 
-        foreach (['admin_users', 'tema', 'kosakata', 'contoh', 'validasi', 'staging_csv'] as $table) {
+        foreach (['admin_users', 'tema', 'kosakata', 'contoh', 'staging_csv'] as $table) {
             $this->assertFalse(Schema::hasTable($table), "Expected {$table} table to be dropped.");
         }
     }
