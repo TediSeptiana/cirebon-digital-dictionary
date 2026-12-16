@@ -109,7 +109,10 @@
         <div class="wrap">
             <div class="section-head">
                 <div><div class="kicker">💛 Kosakata pilihan</div><h2>Yuk, Kenalan dengan Beberapa Kata!</h2></div>
-                <a class="section-link" href="{{ route('pencarian') }}">Jelajahi kosakata →</a>
+                <div class="section-links">
+                    <a class="section-link" href="{{ route('kamus.index') }}">Daftar kosakata A–Z →</a>
+                    <a class="section-link" href="{{ route('pencarian') }}">Jelajahi kosakata →</a>
+                </div>
             </div>
             <div class="word-grid">
                 @if ($dataError)

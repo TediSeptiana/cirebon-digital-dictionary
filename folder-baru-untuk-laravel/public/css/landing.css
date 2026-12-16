@@ -445,6 +445,12 @@ h2 {
     background: var(--mint);
 }
 
+.section-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 /* ---------- Kategori ---------- */
 .category-grid {
     display: grid;

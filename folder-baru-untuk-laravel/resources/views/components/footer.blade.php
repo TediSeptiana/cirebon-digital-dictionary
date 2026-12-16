@@ -6,6 +6,7 @@
     </a>
     <nav class="footer-links">
       <a href="{{ route('home') }}">Beranda</a>
+      <a href="{{ route('kamus.index') }}">Daftar A–Z</a>
       <a href="{{ route('kategori') }}">Kategori</a>
       <a href="{{ route('home') }}#tentang">Tentang</a>
     </nav>

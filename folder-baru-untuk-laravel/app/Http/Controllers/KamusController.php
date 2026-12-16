@@ -2,10 +2,49 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class KamusController extends Controller
 {
+    private const PER_PAGE = 24;
+
+    public function index(Request $request)
+    {
+        $letter = strtoupper(trim((string) $request->query('huruf', '')));
+        if (! preg_match('/^[A-Z]$/', $letter)) {
+            $letter = '';
+        }
+
+        $query = DB::table('kosakata as k')
+            ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
+            ->whereNotNull('k.lema_cirebon')
+            ->where('k.lema_cirebon', '<>', '');
+
+        if ($letter !== '') {
+            $query->whereLike('k.lema_cirebon', $letter . '%');
+        }
+
+        $words = $query
+            ->select(
+                'k.id_kandidat',
+                'k.lema_cirebon',
+                'k.konsep_indonesia',
+                'k.makna',
+                DB::raw("COALESCE(t.nama_tema, 'Tanpa tema') AS nama_tema")
+            )
+            ->orderByRaw('LOWER(k.lema_cirebon)')
+            ->orderBy('k.id_kandidat')
+            ->paginate(self::PER_PAGE)
+            ->withQueryString();
+
+        return view('kamus.index', [
+            'letters' => range('A', 'Z'),
+            'letter' => $letter,
+            'words' => $words,
+        ]);
+    }
+
     public function show(string $id)
     {
         $word = DB::table('kosakata as k')

@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\ContohController;
 Route::get('/',           [HomeController::class,     'index'])->name('home');
 Route::get('/kategori',   [KategoriController::class, 'index'])->name('kategori');
 Route::get('/pencarian',  [PencarianController::class, 'index'])->name('pencarian');
+Route::get('/kamus',      [KamusController::class,    'index'])->name('kamus.index');
 Route::get('/kamus/{id}', [KamusController::class,    'show'])->name('kamus.show');
 
 // --- RUTE ADMIN ---
