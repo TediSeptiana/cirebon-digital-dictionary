@@ -9,7 +9,6 @@
         <a class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}"><span>▦</span>Dashboard</a>
         <a class="{{ request()->routeIs('admin.kosakata*') ? 'active' : '' }}" href="{{ route('admin.kosakata') }}"><span>📖</span>Kelola Kosakata</a>
         <a class="{{ request()->routeIs('admin.tema*') ? 'active' : '' }}" href="{{ route('admin.tema') }}"><span>🗂️</span>Kelola Tema</a>
-        <a class="{{ request()->routeIs('admin.validasi*') ? 'active' : '' }}" href="{{ route('admin.validasi') }}"><span>✓</span>Validasi Bahasa</a>
         <a class="{{ request()->routeIs('admin.import*') ? 'active' : '' }}" href="{{ route('admin.import') }}"><span>⇧</span>Import CSV</a>
     </nav>
 

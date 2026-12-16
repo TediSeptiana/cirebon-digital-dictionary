@@ -48,7 +48,7 @@
     <!-- PANEL 2: PROMOSI KE TABEL UTAMA -->
     <section class="panel" style="border-color: {{ $count > 0 ? '#9ccab0' : 'var(--line)' }}; {{ $count > 0 ? 'background:#f7fff8;' : '' }}">
         <h2>2. Proses ke Tabel Utama</h2>
-        <p class="muted">Pindahkan data dari <code>staging_csv</code> ke tabel <code>kosakata</code>, <code>tema</code>, <code>contoh</code>, dan <code>validasi</code>. Tabel staging akan dikosongkan setelah berhasil.</p>
+        <p class="muted">Pindahkan data dari <code>staging_csv</code> ke tabel <code>kosakata</code>, <code>tema</code>, dan <code>contoh</code>. Tabel staging akan dikosongkan setelah berhasil.</p>
 
         <form method="POST" action="{{ route('admin.import.promote') }}" onsubmit="return confirm('Yakin ingin memproses data ini ke tabel utama? Pastikan CSV sudah benar.');">
             @csrf

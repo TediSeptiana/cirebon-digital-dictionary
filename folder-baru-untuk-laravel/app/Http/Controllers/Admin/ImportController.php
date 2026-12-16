@@ -211,12 +211,7 @@ class ImportController extends Controller
             DB::table('contoh')->whereIn('id_kandidat', $ids)->pluck('id_kandidat')->all(),
             true
         );
-        $existingValidationIds = array_fill_keys(
-            DB::table('validasi')->whereIn('id_kandidat', $ids)->pluck('id_kandidat')->all(),
-            true
-        );
         $exampleRows = [];
-        $validationRows = [];
 
         foreach ($firstRowsById as $id => $row) {
             if (! isset($existingExampleIds[$id])) {
@@ -227,22 +222,10 @@ class ImportController extends Controller
                     'status_contoh' => trim((string) ($row->status_contoh ?? '')),
                 ];
             }
-
-            if (! isset($existingValidationIds[$id])) {
-                $validationRows[] = [
-                    'id_kandidat' => $id,
-                    'status_seleksi' => trim((string) ($row->status_seleksi ?? '')),
-                    'status_validasi_bahasa' => trim((string) ($row->status_validasi_bahasa ?? 'belum_divalidasi')),
-                ];
-            }
         }
 
         if ($exampleRows !== []) {
             DB::table('contoh')->insert($exampleRows);
-        }
-
-        if ($validationRows !== []) {
-            DB::table('validasi')->insert($validationRows);
         }
 
         return $processed;

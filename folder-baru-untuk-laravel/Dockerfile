@@ -26,3 +26,4 @@ RUN composer install --no-dev --optimize-autoloader \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 
 CMD php artisan config:cache && php artisan route:cache && apache2-foreground
+CMD php artisan config:cache && php artisan route:cache && apache2-foreground

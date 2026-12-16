@@ -34,24 +34,18 @@ class ImportControllerTest extends TestCase
             'id_kandidat' => 'K0001',
             'contoh_cirebon' => 'Contoh lama',
         ]);
-        DB::table('validasi')->insert([
-            'id_kandidat' => 'K0001',
-            'status_validasi_bahasa' => 'valid',
-        ]);
         DB::table('staging_csv')->insert([
             $this->stagingRow('K0001', [
                 'tema' => 'Tema lama',
                 'konsep_indonesia' => 'Konsep diperbarui',
                 'lema_cirebon' => 'Lema diperbarui',
                 'contoh_cirebon' => 'Contoh baru yang tidak boleh ditambahkan',
-                'status_validasi_bahasa' => 'belum_divalidasi',
             ]),
             $this->stagingRow('K0002', [
                 'tema' => 'Tema baru',
                 'konsep_indonesia' => 'Konsep baru',
                 'lema_cirebon' => 'Lema baru',
                 'contoh_cirebon' => 'Contoh baru',
-                'status_validasi_bahasa' => 'belum_divalidasi',
             ]),
         ]);
 
@@ -66,10 +60,6 @@ class ImportControllerTest extends TestCase
         $this->assertDatabaseHas('contoh', [
             'id_kandidat' => 'K0001',
             'contoh_cirebon' => 'Contoh lama',
-        ]);
-        $this->assertDatabaseHas('validasi', [
-            'id_kandidat' => 'K0001',
-            'status_validasi_bahasa' => 'valid',
         ]);
         $this->assertDatabaseHas('kosakata', [
             'id_kandidat' => 'K0002',
@@ -92,7 +82,7 @@ class ImportControllerTest extends TestCase
         DB::listen(function (QueryExecuted $query) use (&$relatedTableQueries): void {
             $sql = strtolower($query->sql);
 
-            if (str_contains($sql, 'contoh') || str_contains($sql, 'validasi')) {
+            if (str_contains($sql, 'contoh')) {
                 $relatedTableQueries[] = $sql;
             }
         });
@@ -104,7 +94,6 @@ class ImportControllerTest extends TestCase
         $response->assertSessionHas('flash_success', 'Berhasil memproses 501 baris ke tabel utama. Staging kini kosong.');
         $this->assertDatabaseCount('kosakata', 501);
         $this->assertDatabaseCount('contoh', 501);
-        $this->assertDatabaseCount('validasi', 501);
         $this->assertDatabaseCount('staging_csv', 0);
         $this->assertLessThanOrEqual(8, $promotionRelatedQueryCount);
     }
@@ -126,7 +115,6 @@ class ImportControllerTest extends TestCase
         $response->assertSessionHas('flash_error', "Gagal memproses data: Gagal: ID Kandidat '".str_repeat('K', 21)."' terlalu panjang. Maksimal 20 karakter.");
         $this->assertDatabaseCount('kosakata', 0);
         $this->assertDatabaseCount('contoh', 0);
-        $this->assertDatabaseCount('validasi', 0);
         $this->assertDatabaseCount('staging_csv', 501);
     }
 
@@ -142,8 +130,6 @@ class ImportControllerTest extends TestCase
             'terjemahan_contoh' => 'Translation',
             'headword_asal' => null,
             'relation' => null,
-            'status_seleksi' => null,
-            'status_validasi_bahasa' => null,
             'status_contoh' => null,
             'catatan' => null,
             'qc_score' => null,
@@ -179,13 +165,6 @@ class ImportControllerTest extends TestCase
             $table->string('status_contoh', 50)->nullable();
         });
 
-        Schema::create('validasi', function (Blueprint $table): void {
-            $table->increments('id_validasi');
-            $table->string('id_kandidat', 20)->nullable()->unique();
-            $table->string('status_seleksi', 50)->nullable();
-            $table->string('status_validasi_bahasa', 50)->nullable();
-        });
-
         Schema::create('staging_csv', function (Blueprint $table): void {
             $table->text('id_kandidat')->nullable();
             $table->text('tema')->nullable();
@@ -196,8 +175,6 @@ class ImportControllerTest extends TestCase
             $table->text('terjemahan_contoh')->nullable();
             $table->text('headword_asal')->nullable();
             $table->text('relation')->nullable();
-            $table->text('status_seleksi')->nullable();
-            $table->text('status_validasi_bahasa')->nullable();
             $table->text('status_contoh')->nullable();
             $table->text('catatan')->nullable();
             $table->decimal('qc_score', 5, 2)->nullable();
