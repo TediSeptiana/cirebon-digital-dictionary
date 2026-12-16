@@ -75,15 +75,77 @@ class KosakataController extends Controller
         return redirect()->route('admin.kosakata')->with('flash', $msg);
     }
 
+    public function detail(string $id)
+    {
+        $word = DB::table('kosakata as k')
+            ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
+            ->where('k.id_kandidat', $id)
+            ->select(
+                'k.*',
+                't.nama_tema'
+            )
+            ->first();
+
+        if (! $word) {
+            return redirect()->route('admin.kosakata')
+                ->with('flash_error', 'Kosakata tidak ditemukan.');
+        }
+
+        $themes = DB::table('tema')->orderBy('nama_tema')->get();
+        $examples = DB::table('contoh')
+            ->where('id_kandidat', $id)
+            ->orderBy('id_contoh')
+            ->get();
+
+        return view('admin.kosakata.detail', compact('word', 'themes', 'examples'));
+    }
+
+    public function updateDetail(Request $request)
+    {
+        $validated = $request->validate([
+            'id_kandidat' => 'required|string',
+            'id_tema' => 'required|integer',
+            'konsep_indonesia' => 'required|string',
+            'lema_cirebon' => 'required|string',
+            'makna' => 'nullable|string',
+            'headword_asal' => 'nullable|string',
+            'relation' => 'nullable|string',
+            'catatan' => 'nullable|string',
+            'qc_score' => 'nullable|numeric|min:0|max:100',
+            'qc_status_detail' => 'nullable|string',
+        ]);
+
+        $updated = DB::table('kosakata')
+            ->where('id_kandidat', $validated['id_kandidat'])
+            ->update([
+                'id_tema' => $validated['id_tema'],
+                'konsep_indonesia' => $validated['konsep_indonesia'],
+                'lema_cirebon' => $validated['lema_cirebon'],
+                'makna' => $validated['makna'],
+                'headword_asal' => $validated['headword_asal'],
+                'relation' => $validated['relation'],
+                'catatan' => $validated['catatan'],
+                'qc_score' => $validated['qc_score'],
+                'qc_status_detail' => $validated['qc_status_detail'],
+            ]);
+
+        $message = $updated > 0
+            ? 'Detail kosakata berhasil diperbarui.'
+            : 'Tidak ada perubahan pada detail kosakata.';
+
+        return redirect()
+            ->route('admin.kosakata.detail', $validated['id_kandidat'])
+            ->with('flash', $message);
+    }
+
     public function destroy(Request $request)
     {
         $id = $request->id_kandidat;
 
         if ($id) {
-            // Gunakan Transaction karena kita menghapus di 3 tabel sekaligus
+            // Gunakan Transaction karena kita menghapus data kosakata dan data terkait
             DB::transaction(function () use ($id) {
                 DB::table('contoh')->where('id_kandidat', $id)->delete();
-                DB::table('validasi')->where('id_kandidat', $id)->delete();
                 DB::table('kosakata')->where('id_kandidat', $id)->delete();
             });
             return redirect()->route('admin.kosakata')->with('flash', 'Kosakata beserta data terkait berhasil dihapus.');

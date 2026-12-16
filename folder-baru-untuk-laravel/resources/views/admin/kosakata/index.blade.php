@@ -100,7 +100,8 @@
 
                                     <div class="action-btns" style="flex-wrap: wrap;">
                                         <button class="btn" type="submit" formaction="{{ route('admin.kosakata.update') }}">Simpan</button>
-                                        <button class="btn btn-danger" type="submit" formaction="{{ route('admin.kosakata.destroy') }}" onclick="return confirm('Yakin ingin menghapus kosakata ini? Data contoh dan validasi terkait juga akan terhapus.');">Hapus</button>
+                                        <button class="btn btn-danger" type="submit" formaction="{{ route('admin.kosakata.destroy') }}" onclick="return confirm('Yakin ingin menghapus kosakata ini? Data contoh terkait juga akan terhapus.');">Hapus</button>
+                                        <a href="{{ route('admin.kosakata.detail', $word->id_kandidat) }}" class="btn" style="background:#176b55; text-decoration:none; text-align:center; padding:11px 15px;">🔎 Detail</a>
                                         <a href="{{ route('admin.contoh', $word->id_kandidat) }}" class="btn" style="background:#6a83c9; text-decoration:none; text-align:center; padding:11px 15px;">💬 Contoh</a>
                                     </div>
                                 </form>
