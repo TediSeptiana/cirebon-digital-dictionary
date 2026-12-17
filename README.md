@@ -164,8 +164,3 @@ Constraint `composer.json` aplikasi Laravel adalah PHP `^8.3`, sedangkan deploym
 ## Lisensi
 
 Belum ada lisensi yang ditetapkan untuk keseluruhan repository. `composer.json` aplikasi Laravel mencantumkan MIT untuk aplikasi tersebut, tetapi itu tidak menetapkan lisensi bagi seluruh kode, dokumentasi, dan dataset di repository ini. Jangan menganggap materi repository ini berlisensi tertentu sebelum pemilik proyek menetapkannya.
-
-```
-
-Tinggal salin seluruh teks di dalam blok kode di atas, tempel ke editor `README.md` di GitHub, lalu klik tab **Preview** untuk mengecek tampilannya sebelum di-commit.
-```
