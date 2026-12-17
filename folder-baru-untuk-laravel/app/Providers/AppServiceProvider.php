@@ -21,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if (
+            app()->environment('production') ||
+            str_contains(request()->getHost(), 'railway.app') ||
             str_contains(request()->getHost(), 'trycloudflare.com') ||
             str_contains(request()->getHost(), 'kamuscirebon.me')
         ) {
