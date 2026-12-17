@@ -36,6 +36,7 @@ class KamusControllerTest extends TestCase
 
         $this->get(route('kamus.show', 'K001'))
             ->assertOk()
+            ->assertDontSee('Skor QC')
             ->assertSee(
                 "script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';",
                 false
@@ -60,8 +61,7 @@ class KamusControllerTest extends TestCase
             $table->string('headword_asal', 255)->nullable();
             $table->string('relation', 100)->nullable();
             $table->text('catatan')->nullable();
-            $table->decimal('qc_score', 5, 2)->nullable();
-            $table->string('qc_status_detail', 50)->nullable();
+            $table->string('audio_path')->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

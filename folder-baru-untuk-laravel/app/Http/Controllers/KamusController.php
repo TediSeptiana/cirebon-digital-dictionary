@@ -22,7 +22,7 @@ class KamusController extends Controller
             ->where('k.lema_cirebon', '<>', '');
 
         if ($letter !== '') {
-            $query->whereLike('k.lema_cirebon', $letter . '%');
+            $query->whereLike('k.lema_cirebon', $letter.'%');
         }
 
         $words = $query
@@ -53,16 +53,16 @@ class KamusController extends Controller
             ->select(
                 'k.id_kandidat', 'k.konsep_indonesia', 'k.lema_cirebon',
                 'k.makna', 'k.headword_asal', 'k.relation', 'k.catatan',
-                't.nama_tema', 'k.qc_score', 'k.qc_status_detail'
+                't.nama_tema'
             )
             ->first();
 
         if (! $word) {
             return response()->view('kamus.show', [
-                'notFound'      => true,
-                'word'          => null,
-                'examples'      => collect(),
-                'related'       => collect(),
+                'notFound' => true,
+                'word' => null,
+                'examples' => collect(),
+                'related' => collect(),
                 'kataPengganti' => '',
             ], 404);
         }
@@ -73,7 +73,7 @@ class KamusController extends Controller
             ->get(['contoh_cirebon', 'terjemahan_contoh', 'status_contoh']);
 
         $headword = (string) ($word->headword_asal ?? '');
-        $concept  = (string) ($word->konsep_indonesia ?? '');
+        $concept = (string) ($word->konsep_indonesia ?? '');
 
         $related = collect();
         if ($headword !== '' || $concept !== '') {

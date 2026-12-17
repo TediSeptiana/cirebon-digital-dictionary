@@ -86,6 +86,60 @@ class SearchPortabilityTest extends TestCase
             ->assertSee('K003');
     }
 
+    public function test_admin_dictionary_detail_does_not_render_qc_fields(): void
+    {
+        DB::table('tema')->insert([
+            'id_tema' => 1,
+            'nama_tema' => 'Alam',
+        ]);
+        DB::table('kosakata')->insert([
+            'id_kandidat' => 'K004',
+            'id_tema' => 1,
+            'konsep_indonesia' => 'HEWAN',
+            'lema_cirebon' => 'MANUK',
+        ]);
+
+        $this->actingAs(new AdminUser, 'admin')
+            ->get(route('admin.kosakata.detail', 'K004'))
+            ->assertOk()
+            ->assertDontSee('Status QC')
+            ->assertDontSee('Skor QC');
+    }
+
+    public function test_admin_detail_update_ignores_removed_qc_inputs(): void
+    {
+        DB::table('tema')->insert([
+            'id_tema' => 1,
+            'nama_tema' => 'Alam',
+        ]);
+        DB::table('kosakata')->insert([
+            'id_kandidat' => 'K006',
+            'id_tema' => 1,
+            'konsep_indonesia' => 'HEWAN',
+            'lema_cirebon' => 'MANUK',
+        ]);
+
+        $this->actingAs(new AdminUser, 'admin')
+            ->post(route('admin.kosakata.detail.update'), [
+                'id_kandidat' => 'K006',
+                'id_tema' => 1,
+                'konsep_indonesia' => 'BURUNG',
+                'lema_cirebon' => 'MANUK',
+                'makna' => null,
+                'headword_asal' => null,
+                'relation' => null,
+                'catatan' => null,
+                'qc_score' => 99,
+                'qc_status_detail' => 'valid',
+            ])
+            ->assertRedirect(route('admin.kosakata.detail', 'K006'));
+
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K006',
+            'konsep_indonesia' => 'BURUNG',
+        ]);
+    }
+
     private function createSearchSchema(): void
     {
         Schema::create('tema', function (Blueprint $table): void {
@@ -100,9 +154,9 @@ class SearchPortabilityTest extends TestCase
             $table->string('lema_cirebon')->nullable();
             $table->text('makna')->nullable();
             $table->string('headword_asal')->nullable();
+            $table->string('relation')->nullable();
             $table->text('catatan')->nullable();
-            $table->decimal('qc_score', 5, 2)->nullable();
-            $table->text('qc_status_detail')->nullable();
+            $table->string('audio_path')->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

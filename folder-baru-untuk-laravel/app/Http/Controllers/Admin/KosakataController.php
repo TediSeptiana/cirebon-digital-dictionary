@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Database\QueryException;
 
 class KosakataController extends Controller
 {
@@ -45,10 +45,11 @@ class KosakataController extends Controller
 
         try {
             DB::table('kosakata')->insert($validated);
+
             return redirect()->route('admin.kosakata')->with('flash', 'Kosakata baru berhasil ditambahkan.');
         } catch (QueryException $e) {
             if ($e->getCode() === '23505') { // Kode error PostgreSQL untuk Unique Violation
-                return back()->with('flash_error', 'Gagal: ID Kandidat "' . $request->id_kandidat . '" sudah digunakan.');
+                return back()->with('flash_error', 'Gagal: ID Kandidat "'.$request->id_kandidat.'" sudah digunakan.');
             }
             throw $e;
         }
@@ -72,6 +73,7 @@ class KosakataController extends Controller
             ]);
 
         $msg = $updated > 0 ? 'Kosakata berhasil diperbarui.' : 'Tidak ada perubahan pada kosakata.';
+
         return redirect()->route('admin.kosakata')->with('flash', $msg);
     }
 
@@ -111,8 +113,6 @@ class KosakataController extends Controller
             'headword_asal' => 'nullable|string',
             'relation' => 'nullable|string',
             'catatan' => 'nullable|string',
-            'qc_score' => 'nullable|numeric|min:0|max:100',
-            'qc_status_detail' => 'nullable|string',
         ]);
 
         $updated = DB::table('kosakata')
@@ -125,8 +125,6 @@ class KosakataController extends Controller
                 'headword_asal' => $validated['headword_asal'],
                 'relation' => $validated['relation'],
                 'catatan' => $validated['catatan'],
-                'qc_score' => $validated['qc_score'],
-                'qc_status_detail' => $validated['qc_status_detail'],
             ]);
 
         $message = $updated > 0
@@ -148,6 +146,7 @@ class KosakataController extends Controller
                 DB::table('contoh')->where('id_kandidat', $id)->delete();
                 DB::table('kosakata')->where('id_kandidat', $id)->delete();
             });
+
             return redirect()->route('admin.kosakata')->with('flash', 'Kosakata beserta data terkait berhasil dihapus.');
         }
 
