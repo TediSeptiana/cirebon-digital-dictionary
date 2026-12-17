@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class KamusController extends Controller
 {
@@ -52,7 +53,7 @@ class KamusController extends Controller
             ->where('k.id_kandidat', $id)
             ->select(
                 'k.id_kandidat', 'k.konsep_indonesia', 'k.lema_cirebon',
-                'k.makna', 'k.headword_asal', 'k.relation', 'k.catatan',
+                'k.makna', 'k.headword_asal', 'k.relation', 'k.catatan', 'k.audio_path',
                 't.nama_tema'
             )
             ->first();
@@ -66,6 +67,10 @@ class KamusController extends Controller
                 'kataPengganti' => '',
             ], 404);
         }
+
+        $word->audio_url = $word->audio_path
+            ? Storage::disk('public')->url($word->audio_path)
+            : null;
 
         $examples = DB::table('contoh')
             ->where('id_kandidat', $id)

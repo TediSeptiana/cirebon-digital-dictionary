@@ -1,23 +1,22 @@
 <?php
 
+use App\Http\Controllers\Admin\ContohController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ForgotPasswordController;
+use App\Http\Controllers\Admin\KosakataController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\TemaController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KamusController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PencarianController;
-use App\Http\Controllers\Admin\LoginController;
-use App\Http\Controllers\Admin\ForgotPasswordController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\KosakataController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\TemaController;
-use App\Http\Controllers\Admin\ContohController;
-
 
 // --- RUTE PUBLIK ---
-Route::get('/',           [HomeController::class,     'index'])->name('home');
-Route::get('/kategori',   [KategoriController::class, 'index'])->name('kategori');
-Route::get('/pencarian',  [PencarianController::class, 'index'])->name('pencarian');
-Route::get('/kamus',      [KamusController::class,    'index'])->name('kamus.index');
+Route::get('/', [HomeController::class,     'index'])->name('home');
+Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
+Route::get('/pencarian', [PencarianController::class, 'index'])->name('pencarian');
+Route::get('/kamus', [KamusController::class,    'index'])->name('kamus.index');
 Route::get('/kamus/{id}', [KamusController::class,    'show'])->name('kamus.show');
 
 // --- RUTE ADMIN ---
@@ -49,6 +48,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/kosakata/create', [KosakataController::class, 'store'])->name('kosakata.store');
         Route::post('/kosakata/update', [KosakataController::class, 'update'])->name('kosakata.update');
         Route::post('/kosakata/detail/update', [KosakataController::class, 'updateDetail'])->name('kosakata.detail.update');
+        Route::post('/kosakata/{id}/audio', [KosakataController::class, 'storeAudio'])->name('kosakata.audio.store');
         Route::post('/kosakata/delete', [KosakataController::class, 'destroy'])->name('kosakata.destroy');
 
         Route::get('/tema', [TemaController::class, 'index'])->name('tema');

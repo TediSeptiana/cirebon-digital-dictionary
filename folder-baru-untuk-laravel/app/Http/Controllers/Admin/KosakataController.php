@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class KosakataController extends Controller
 {
@@ -93,6 +94,10 @@ class KosakataController extends Controller
                 ->with('flash_error', 'Kosakata tidak ditemukan.');
         }
 
+        $word->audio_url = $word->audio_path
+            ? Storage::disk('public')->url($word->audio_path)
+            : null;
+
         $themes = DB::table('tema')->orderBy('nama_tema')->get();
         $examples = DB::table('contoh')
             ->where('id_kandidat', $id)
@@ -134,6 +139,54 @@ class KosakataController extends Controller
         return redirect()
             ->route('admin.kosakata.detail', $validated['id_kandidat'])
             ->with('flash', $message);
+    }
+
+    public function storeAudio(Request $request, string $id)
+    {
+        $word = DB::table('kosakata')
+            ->where('id_kandidat', $id)
+            ->first(['audio_path']);
+
+        if (! $word) {
+            return redirect()->route('admin.kosakata')
+                ->with('flash_error', 'Kosakata tidak ditemukan.');
+        }
+
+        $validated = $request->validate([
+            'audio' => [
+                'required',
+                'file',
+                'mimes:mp3,wav,ogg,m4a,webm',
+                'extensions:mp3,wav,ogg,m4a,webm',
+                'max:10240',
+            ],
+        ], [
+            'audio.required' => 'Pilih file audio terlebih dahulu.',
+            'audio.file' => 'File yang diunggah bukan file yang valid.',
+            'audio.mimes' => 'Format audio harus MP3, WAV, OGG, M4A, atau WEBM.',
+            'audio.extensions' => 'Format audio harus MP3, WAV, OGG, M4A, atau WEBM.',
+            'audio.max' => 'Ukuran audio maksimal 10 MB.',
+        ]);
+
+        $audioPath = $validated['audio']->store('audio', 'public');
+
+        if ($audioPath === false) {
+            return back()
+                ->withErrors(['audio' => 'Audio gagal disimpan. Silakan coba kembali.'])
+                ->withInput();
+        }
+
+        DB::table('kosakata')
+            ->where('id_kandidat', $id)
+            ->update(['audio_path' => $audioPath]);
+
+        if ($word->audio_path) {
+            Storage::disk('public')->delete($word->audio_path);
+        }
+
+        return redirect()
+            ->route('admin.kosakata.detail', $id)
+            ->with('flash', 'Audio pengucapan berhasil disimpan.');
     }
 
     public function destroy(Request $request)
