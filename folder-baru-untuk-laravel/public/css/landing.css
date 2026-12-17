@@ -78,12 +78,9 @@ select {
 .brand-mark {
     width: 45px;
     height: 45px;
-    border-radius: 15px;
-    background: var(--yellow);
-    display: grid;
-    place-items: center;
-    font-size: 1.6rem;
-    transform: rotate(-5deg);
+    display: block;
+    flex: 0 0 auto;
+    object-fit: contain;
 }
 
 .brand small {

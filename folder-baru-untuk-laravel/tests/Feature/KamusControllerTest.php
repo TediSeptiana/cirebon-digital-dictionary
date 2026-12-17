@@ -15,6 +15,8 @@ class KamusControllerTest extends TestCase
 
         $this->get(route('kamus.index'))
             ->assertOk()
+            ->assertSee('kamus_logo.png')
+            ->assertSee('rel="icon" type="image/png"', false)
             ->assertSee('Alih aksara Cirebon ke Carakan')
             ->assertSee('for="carakan-latin-input"', false)
             ->assertSee('id="carakan-output"', false)
