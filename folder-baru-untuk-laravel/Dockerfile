@@ -1,16 +1,12 @@
 FROM php:8.4-apache
 
-RUN apt-get update && apt-get install -y \
-    git unzip libpq-dev libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev \
-    && docker-php-ext-install pdo pdo_pgsql mbstring zip exif pcntl bcmath gd intl \
-    && a2enmod rewrite
 # Hindari peringatan Composer saat dijalankan sebagai root di dalam Docker
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
 # 1. Aktifkan mod_rewrite Apache untuk Laravel
 RUN a2enmod rewrite
 
-# 2. Instal paket sistem minimal & gunakan installer ekstensi yang cepat/hemat RAM
+# 2. Instal paket sistem minimal & ekstensi PHP yang hemat RAM
 COPY --from=mlocati/php-extension-installer:latest /usr/bin/install-php-extensions /usr/local/bin/
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip \
@@ -18,6 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && install-php-extensions \
     pdo_pgsql \
     pgsql \
+    mbstring \
     zip \
     exif \
     pcntl \
@@ -31,7 +28,7 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
 
-# 4. Konfigurasi mpm_prefork hemat RAM (dipertahankan dari config awalmu)
+# 4. Konfigurasi mpm_prefork hemat RAM
 RUN printf '<IfModule mpm_prefork_module>\n\
     StartServers 2\n\
     MinSpareServers 2\n\
@@ -57,5 +54,5 @@ RUN composer dump-autoload --optimize --no-dev \
     && chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
-# 9. Jalankan cache config/route saat startup lalu nyalakan Apache
-CMD ["sh", "-c", "php artisan config:cache && php artisan route:cache && apache2-foreground"]
+# 9. Sesuaikan port Apache dengan $PORT Railway, jalankan cache, lalu nyalakan Apache
+CMD ["sh", "-c", "sed -i \"s/80/\\${PORT:-80}/g\" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:cache && php artisan route:cache && apache2-foreground"]
