@@ -68,7 +68,7 @@ Dilindungi oleh *middleware* `auth:admin` (kecuali halaman login `guest:admin`):
   * `POST /admin/login` (`admin.login.submit`) — Proses autentikasi admin.
   * `POST /admin/logout` (`admin.logout`) — Keluar dari sesi admin.
 * **Dashboard**:
-  * `GET /admin` (`admin.dashboard`) — Ringkasan statistik kosakata, tema, dan status validasi.
+  * `GET /admin` (`admin.dashboard`) — Ringkasan statistik kosakata, tema, dan contoh.
 * **Manajemen Kosakata**:
   * `GET /admin/kosakata` (`admin.kosakata`) — Daftar & pencarian data kosakata.
   * `GET /admin/kosakata/export` (`admin.kosakata.export`) — Ekspor data kosakata.
@@ -77,24 +77,22 @@ Dilindungi oleh *middleware* `auth:admin` (kecuali halaman login `guest:admin`):
   * `GET /admin/import` (`admin.import`) — Antarmuka unggah dataset CSV.
   * `POST /admin/import/upload` (`admin.import.upload`) — Memuat data CSV ke tabel `staging_csv`.
   * `POST /admin/import/clear` (`admin.import.clear`) — Membersihkan tabel staging.
-  * `POST /admin/import/promote` (`admin.import.promote`) — Memindahkan data tervalidasi dari staging ke tabel produksi (`kosakata`, `tema`, `contoh`, `validasi`).
-* **Manajemen Tema, Validasi, & Contoh**:
+  * `POST /admin/import/promote` (`admin.import.promote`) — Memindahkan data dari staging ke tabel produksi (`kosakata`, `tema`, `contoh`).
+* **Manajemen Tema & Contoh**:
   * `/admin/tema` (`admin.tema`) — CRUD kategori tematik kosakata.
-  * `/admin/validasi` (`admin.validasi`) — Pembaruan status seleksi dan validasi bahasa.
   * `/admin/contoh/{id}` (`admin.contoh`) — CRUD contoh kalimat bahasa Cirebon dan terjemahannya.
 
 ---
 
 ## 4. Skema Database & Relasi Entitas
 
-Struktur basis data dirancang menggunakan 6 tabel utama pada PostgreSQL:
+Struktur basis data dirancang menggunakan 5 tabel utama pada PostgreSQL:
 
 1. **`admin_users`**: Menyimpan kredensial administrator (`id`, `username`, `password_hash`, `created_at`).
 2. **`tema`**: Daftar kategori tematik kosakata (`id_tema`, `nama_tema`).
 3. **`kosakata`**: Tabel inti entri kamus (`id_kandidat` sebagai Primary Key `VARCHAR(20)`, `id_tema` FK, `konsep_indonesia`, `lema_cirebon`, `makna`, `headword_asal`, `relation`, `catatan`, `qc_score`, `qc_status_detail`).
 4. **`contoh`**: Contoh kalimat penggunaan per lema (`id_contoh`, `id_kandidat` FK, `contoh_cirebon`, `terjemahan_contoh`, `status_contoh`).
-5. **`validasi`**: Status kurasi dan validasi linguistik (`id_validasi`, `id_kandidat` FK unik, `status_seleksi`, `status_validasi_bahasa`).
-6. **`staging_csv`**: Tabel penampungan sementara sebelum data CSV dipromosikan ke tabel utama.
+5. **`staging_csv`**: Tabel penampungan sementara sebelum data CSV dipromosikan ke tabel utama.
 
 ### Optimasi Pencarian (PostgreSQL GIN Trigram)
 Migrasi `2026_11_13_041727_add_dictionary_trigram_search_indexes.php` mengaktifkan ekstensi `pg_trgm` dan membuat indeks GIN pada kolom `headword_asal`, `konsep_indonesia`, `lema_cirebon`, dan `makna` agar pencarian substring maupun kemiripan kata berjalan cepat.

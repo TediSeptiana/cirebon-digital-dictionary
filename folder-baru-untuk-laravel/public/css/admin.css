@@ -17,7 +17,7 @@ a { text-decoration: none; color: inherit; }
 .layout { min-height: 100vh; display: grid; grid-template-columns: 245px 1fr; }
 .sidebar { background: var(--dark); color: #fff; padding: 25px 17px; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; font-weight: 900; margin: 0 7px 34px; }
-.mark { width: 43px; height: 43px; background: var(--yellow); border-radius: 14px; display: grid; place-items: center; font-size: 1.45rem; }
+.mark { width: 43px; height: 43px; display: block; flex: 0 0 auto; object-fit: contain; }
 .brand small { display: block; color: #cce2d7; font-size: .68rem; font-weight: 500; }
 .navlabel { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: #b6d3c6; margin: 22px 10px 8px; }
 .nav a { display: block; padding: 12px 13px; border-radius: 12px; color: #e8f5ee; font-weight: 800; margin: 4px 0; }

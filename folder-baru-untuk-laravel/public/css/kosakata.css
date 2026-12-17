@@ -17,7 +17,7 @@ th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #edf1ed;font-siz
 th{background:#fbfcfa;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px}
 td strong{display:block}td small{color:var(--muted)}
 .edit-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;min-width:280px}
-.edit-form input{width:100%;min-width:0;border:1px solid #d8e4da;border-radius:8px;padding:8px;font:inherit;font-size:.82rem}
+.edit-form input,.edit-form select{width:100%;min-width:0;border:1px solid #d8e4da;border-radius:8px;padding:8px;font:inherit;font-size:.82rem}
 .edit-form input[name=makna]{grid-column:1/-1}
 .edit-form .action-btns{grid-column:1/-1;display:flex;gap:8px;}
 .flash{margin-bottom:15px;padding:12px 15px;border-radius:12px;background:var(--mint);color:var(--green);font-weight:800}

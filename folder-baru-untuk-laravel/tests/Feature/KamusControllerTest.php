@@ -9,6 +9,24 @@ use Tests\TestCase;
 
 class KamusControllerTest extends TestCase
 {
+    public function test_index_page_renders_live_carakan_transliteration_tool(): void
+    {
+        $this->createDictionarySchema();
+
+        $this->get(route('kamus.index'))
+            ->assertOk()
+            ->assertSee('kamus_logo.png')
+            ->assertSee('rel="icon" type="image/png"', false)
+            ->assertSee('Alih aksara Cirebon ke Carakan')
+            ->assertSee('for="carakan-latin-input"', false)
+            ->assertSee('id="carakan-output"', false)
+            ->assertSee('aria-live="polite"', false)
+            ->assertSee(
+                "script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';",
+                false
+            );
+    }
+
     public function test_detail_page_loads_the_pinned_transliteration_script_with_integrity(): void
     {
         $this->createDictionarySchema();
@@ -16,10 +34,16 @@ class KamusControllerTest extends TestCase
             'id_kandidat' => 'K001',
             'konsep_indonesia' => 'Makan',
             'lema_cirebon' => 'Mangan',
+            'kelas_kata' => 'Verba',
+            'tingkat_tutur' => 'Bagongan',
         ]);
 
         $this->get(route('kamus.show', 'K001'))
             ->assertOk()
+            ->assertDontSee('Skor QC')
+            ->assertSee('Kelas kata')
+            ->assertSee('Verba')
+            ->assertSee('Bagongan')
             ->assertSee(
                 "script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';",
                 false
@@ -44,8 +68,9 @@ class KamusControllerTest extends TestCase
             $table->string('headword_asal', 255)->nullable();
             $table->string('relation', 100)->nullable();
             $table->text('catatan')->nullable();
-            $table->decimal('qc_score', 5, 2)->nullable();
-            $table->string('qc_status_detail', 50)->nullable();
+            $table->string('audio_path')->nullable();
+            $table->string('kelas_kata', 50)->nullable();
+            $table->string('tingkat_tutur', 30)->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

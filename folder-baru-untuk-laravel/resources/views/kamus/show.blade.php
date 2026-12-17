@@ -54,6 +54,15 @@
                         <p>{{ $word->makna ?: ($word->konsep_indonesia ?: 'Makna belum tersedia') }}</p>
                     </div>
 
+                    @if ($word->audio_url)
+                        <div class="word-audio">
+                            <span class="label">Audio pelafalan</span>
+                            <audio controls preload="none" src="{{ $word->audio_url }}">
+                                Browser Anda tidak mendukung pemutar audio.
+                            </audio>
+                        </div>
+                    @endif
+
                     <div class="actions">
                         <!-- Perbaikan Bug URL Tautan Cari -->
                         @if (! empty($word->konsep_indonesia))
@@ -118,7 +127,8 @@
                 <div class="meta-grid">
                     <div class="meta"><small>ID kosakata</small><strong>{{ $word->id_kandidat }}</strong></div>
                     <div class="meta"><small>Headword asal</small><strong>{{ $word->headword_asal ?: '—' }}</strong></div>
-                    <div class="meta"><small>Skor QC</small><strong>{{ $word->qc_score !== null ? $word->qc_score : 'Belum tersedia' }}</strong></div>
+                    <div class="meta"><small>Kelas kata</small><strong>{{ $word->kelas_kata ?: '—' }}</strong></div>
+                    <div class="meta"><small>Tingkat tutur</small><strong>{{ $word->tingkat_tutur ?: '—' }}</strong></div>
                 </div>
                 @if (! empty($word->catatan))
                     <p class="meta-note"><strong>Catatan data:</strong> {{ $word->catatan }}</p>

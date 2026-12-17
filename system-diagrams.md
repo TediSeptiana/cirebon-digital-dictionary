@@ -36,13 +36,6 @@ erDiagram
         varchar status_contoh
     }
 
-    VALIDASI {
-        integer id_validasi PK
-        varchar id_kandidat FK "unique, nullable"
-        varchar status_seleksi
-        varchar status_validasi_bahasa
-    }
-
     ADMIN_USERS {
         bigint id PK
         varchar username UK
@@ -67,8 +60,6 @@ erDiagram
         text terjemahan_contoh
         text headword_asal
         text relation
-        text status_seleksi
-        text status_validasi_bahasa
         text status_contoh
         text catatan
         decimal qc_score
@@ -88,14 +79,12 @@ erDiagram
 
     TEMA o|--o{ KOSAKATA : "mengelompokkan"
     KOSAKATA o|--o{ CONTOH : "memiliki contoh"
-    KOSAKATA o|--o| VALIDASI : "memiliki status validasi"
 ```
 
 Keterangan:
 
 - `KOSAKATA.id_kandidat` adalah primary key dengan panjang maksimum 20 karakter.
 - Relasi pada `id_tema` dan `CONTOH.id_kandidat` opsional karena kolom foreign key dapat bernilai `NULL`.
-- `VALIDASI.id_kandidat` nullable dan unique: satu kosakata memiliki paling banyak satu baris validasi.
 - `PASSWORD_RESET_TOKENS.email` tidak memiliki foreign key ke `ADMIN_USERS`. Pada alur reset admin yang ada, kolom bernama `email` tersebut menyimpan username administrator.
 - `USERS` adalah tabel bawaan Laravel. Autentikasi admin aplikasi menggunakan `ADMIN_USERS`; tidak ada route akun publik yang memakai tabel `USERS`.
 - Tabel operasional Laravel seperti cache, session, dan jobs tidak ditampilkan.
@@ -128,7 +117,7 @@ flowchart TD
     AUTH -->|Ya| DASHBOARD[Tampilkan dashboard]
     DASHBOARD --> ADMIN_ACTION{Pilih modul}
     ADMIN_ACTION -->|Kosakata atau tema| MASTER[Tambah, ubah, atau hapus data]
-    ADMIN_ACTION -->|Contoh atau validasi| REVIEW[Kelola contoh dan status validasi]
+    ADMIN_ACTION -->|Contoh| REVIEW[Kelola contoh kalimat]
     ADMIN_ACTION -->|CSV| CSV[Unggah, bersihkan, atau promosikan CSV]
     ADMIN_ACTION -->|Ekspor| EXPORT[Ekspor kosakata ke CSV]
     MASTER --> SAVE[Simpan perubahan ke database]
@@ -163,7 +152,7 @@ flowchart LR
 
 ## 4. DFD Level 1
 
-Proses utama diuraikan menjadi layanan publik, autentikasi, pengelolaan data, impor CSV, validasi, serta dashboard dan ekspor.
+Proses utama diuraikan menjadi layanan publik, autentikasi, pengelolaan data, impor CSV, serta dashboard dan ekspor.
 
 ```mermaid
 flowchart LR
@@ -174,14 +163,13 @@ flowchart LR
     P2((2.0 Autentikasi dan reset admin))
     P3((3.0 Kelola kosakata dan tema))
     P4((4.0 Impor dan promosi CSV))
-    P5((5.0 Kelola contoh dan validasi))
+    P5((5.0 Kelola contoh))
     P6((6.0 Dashboard dan ekspor))
 
     D1[(D1 admin_users)]
     D2[(D2 tema)]
     D3[(D3 kosakata)]
     D4[(D4 contoh)]
-    D5[(D5 validasi)]
     D6[(D6 staging_csv)]
     D7[(D7 password_reset_tokens)]
 
@@ -206,28 +194,24 @@ flowchart LR
     P3 -->|Status operasi| ADMIN
 
     ADMIN -->|File CSV, permintaan clear/promote| P4
-    P4 -->|Baris tervalidasi untuk staging| D6
+    P4 -->|Baris untuk staging| D6
     D6 -->|Baris staging untuk promosi| P4
     P4 -->|Data tema hasil promosi| D2
     P4 -->|Data kosakata hasil promosi| D3
     P4 -->|Contoh baru bila belum ada| D4
-    P4 -->|Validasi baru bila belum ada| D5
     P4 -->|Hapus baris staging setelah promosi sukses| D6
     P4 -->|Status impor/promosi| ADMIN
 
-    ADMIN -->|Perubahan contoh dan status validasi| P5
+    ADMIN -->|Perubahan contoh| P5
     D3 -->|Kosakata yang dipilih| P5
     D4 -->|Contoh terkait| P5
-    D5 -->|Status validasi| P5
     P5 -->|Perubahan contoh| D4
-    P5 -->|Perubahan status validasi| D5
     P5 -->|Status operasi| ADMIN
 
     ADMIN -->|Permintaan dashboard atau ekspor| P6
     D2 -->|Data tema| P6
     D3 -->|Data kosakata| P6
     D4 -->|Jumlah contoh| P6
-    D5 -->|Jumlah dan status validasi| P6
     P6 -->|Ringkasan dashboard atau file CSV| ADMIN
 ```
 
@@ -254,7 +238,6 @@ flowchart LR
         UC_WORD([Mengelola kosakata])
         UC_THEME([Mengelola tema])
         UC_EXAMPLE([Mengelola contoh kalimat])
-        UC_VALIDATE([Memperbarui status validasi])
         UC_IMPORT([Mengunggah CSV ke staging])
         UC_PROMOTE([Mempromosikan staging])
         UC_CLEAR([Membersihkan staging])
@@ -316,7 +299,7 @@ flowchart TD
 
 ### 6.2 Impor dan promosi CSV oleh administrator
 
-Diagram ini mengikuti validasi file, staging, dan promosi transaksional pada route admin.
+Diagram ini mengikuti pemeriksaan file, staging, dan promosi transaksional pada route admin.
 
 ```mermaid
 flowchart TD
@@ -344,7 +327,7 @@ flowchart TD
     VALID_ID -->|Lebih dari 20| ROLLBACK_PROMOTE[Rollback; staging dipertahankan]
     VALID_ID -->|Valid| UPSERT_THEME[Tambahkan tema yang belum ada]
     UPSERT_THEME --> UPSERT_WORD[Upsert kosakata berdasarkan id_kandidat]
-    UPSERT_WORD --> RELATED[Tambahkan contoh dan validasi hanya jika belum tersedia]
+    UPSERT_WORD --> RELATED[Tambahkan contoh hanya jika belum tersedia]
     RELATED --> MORE_ROWS{Masih ada baris?}
     SKIP_ROW --> MORE_ROWS
     MORE_ROWS -->|Ya| CHUNK
@@ -360,4 +343,4 @@ flowchart TD
     PROMOTE_OK --> END
 ```
 
-Catatan implementasi promosi: bila ID yang sama muncul beberapa kali di staging, data utama menggunakan baris terakhir. Untuk record contoh dan validasi yang belum ada, data awal menggunakan baris pertama; record terkait yang sudah ada tidak ditimpa. Baris dengan jumlah kolom berbeda dari header dilewati saat upload.
+Catatan implementasi promosi: bila ID yang sama muncul beberapa kali di staging, data utama menggunakan baris terakhir. Untuk record contoh yang belum ada, data awal menggunakan baris pertama; record terkait yang sudah ada tidak ditimpa. Baris dengan jumlah kolom berbeda dari header dilewati saat upload.
