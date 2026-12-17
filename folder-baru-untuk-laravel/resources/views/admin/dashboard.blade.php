@@ -42,7 +42,6 @@
 
     <div class="actions">
         <a class="action primary" href="#">📖 Kelola kosakata →</a>
-        <a class="action" href="#">⇧ Import CSV</a>
     </div>
 
 </x-layouts.admin>
