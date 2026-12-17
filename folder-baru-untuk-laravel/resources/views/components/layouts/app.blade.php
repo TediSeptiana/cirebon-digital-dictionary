@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ $description ?? 'Jelajahi kosakata Bahasa Cirebon dengan cara yang menyenangkan.' }}">
   <title>{{ $title ?? 'Kamus Cirebon — Ayo Jelajahi!' }}</title>
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=999">
+  <link rel="icon" type="image/png" href="{{ asset('images/kamus_logo.png') }}">
+  <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=999">
   @stack('styles')
 </head>
 <body>

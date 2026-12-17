@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Login Admin — Kamus Cirebon</title>
+<link rel="icon" type="image/png" href="{{ asset('images/kamus_logo.png') }}">
 <style>
 :root{--green:#176b55;--dark:#124b3d;--yellow:#ffbf36;--cream:#fffaf0;--ink:#203a32;--muted:#68786f;--line:#e2ebe3}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#dff7ff,#f4ffef 55%,#fff0c9);font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink)}
 .login{width:min(440px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,6vw,40px);box-shadow:0 18px 50px #204c3518}
-.logo{width:64px;height:64px;display:grid;place-items:center;background:var(--yellow);border-radius:20px;font-size:2rem;margin-bottom:20px}
+.logo{width:64px;height:64px;display:block;object-fit:contain;margin-bottom:20px}
 .kicker{color:var(--green);font-weight:900;font-size:.85rem}h1{margin:7px 0;font-size:2rem;line-height:1.15}p{color:var(--muted);margin:0 0 24px}
 label{display:block;font-size:.88rem;font-weight:800;margin:15px 0 7px}input{width:100%;padding:13px 14px;border:1px solid #d8e4da;border-radius:12px;font:inherit;outline-color:#8bc6a0}
 button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:13px;background:var(--green);color:#fff;font:inherit;font-weight:900;cursor:pointer}button:hover{background:var(--dark)}
@@ -16,7 +17,7 @@ button{width:100%;margin-top:22px;padding:14px;border:0;border-radius:13px;backg
 </head>
 <body>
 <main class="login">
-<div class="logo">📚</div><div class="kicker">AREA PENGELOLA</div><h1>Halo, Admin!</h1>
+<img class="logo" src="{{ asset('images/kamus_logo.png') }}" alt="Logo Kamus Cirebon"><div class="kicker">AREA PENGELOLA</div><h1>Halo, Admin!</h1>
 <p>Masuk untuk mengelola kosakata dan data Kamus Cirebon.</p>
 
 {{-- Menampilkan pesan error --}}

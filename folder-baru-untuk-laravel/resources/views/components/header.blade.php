@@ -1,7 +1,7 @@
 <header class="topbar">
   <div class="wrap nav">
     <a class="brand" href="{{ route('home') }}" aria-label="Kamus Cirebon beranda">
-      <span class="brand-mark">📚</span>
+      <img class="brand-mark" src="{{ asset('images/kamus_logo.png') }}" alt="">
       <span>Kamus <em>Cirebon</em><small>Leluhur, Luhung, Lestari</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>

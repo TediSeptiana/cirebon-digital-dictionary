@@ -102,6 +102,8 @@ class SearchPortabilityTest extends TestCase
         $this->actingAs(new AdminUser, 'admin')
             ->get(route('admin.kosakata.detail', 'K004'))
             ->assertOk()
+            ->assertSee('kamus_logo.png')
+            ->assertSee('rel="icon" type="image/png"', false)
             ->assertDontSee('Status QC')
             ->assertDontSee('Skor QC');
     }

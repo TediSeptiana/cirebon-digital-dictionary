@@ -1,7 +1,7 @@
 <footer>
   <div class="wrap footer-inner">
     <a class="brand" href="{{ route('home') }}">
-      <span class="brand-mark">📚</span>
+      <img class="brand-mark" src="{{ asset('images/kamus_logo.png') }}" alt="">
       <span>Kamus <em style="color:#ffca43">Cirebon</em><small>Leluhur, Luhung, Lestari</small></span>
     </a>
     <nav class="footer-links">

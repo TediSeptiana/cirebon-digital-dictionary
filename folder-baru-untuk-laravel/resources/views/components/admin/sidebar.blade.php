@@ -1,6 +1,6 @@
 <aside class="sidebar">
     <a class="brand" href="{{ route('admin.dashboard') }}">
-        <span class="mark">📚</span>
+        <img class="mark" src="{{ asset('images/kamus_logo.png') }}" alt="">
         <span>Kamus Cirebon<small>Admin Panel</small></span>
     </a>
 
