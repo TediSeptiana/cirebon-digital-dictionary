@@ -44,6 +44,19 @@
                     <input type="text" name="lema_cirebon" required placeholder="Contoh: Mangan" value="{{ old('lema_cirebon') }}" style="width:100%;border:1px solid #d8e4da;border-radius:8px;padding:9px;font:inherit;font-size:.85rem;">
                 </div>
                 <div>
+                    <label style="display:block;font-size:.78rem;font-weight:800;margin-bottom:4px;">Kelas Kata</label>
+                    <input type="text" name="kelas_kata" required maxlength="50" placeholder="Contoh: Verba" value="{{ old('kelas_kata') }}" style="width:100%;border:1px solid #d8e4da;border-radius:8px;padding:9px;font:inherit;font-size:.85rem;">
+                </div>
+                <div>
+                    <label style="display:block;font-size:.78rem;font-weight:800;margin-bottom:4px;">Tingkat Tutur (Opsional)</label>
+                    <select name="tingkat_tutur" style="width:100%;border:1px solid #d8e4da;border-radius:8px;padding:9px;font:inherit;font-size:.85rem;">
+                        <option value="">-- Tidak ditentukan --</option>
+                        @foreach ($speechLevels as $value => $label)
+                            <option value="{{ $value }}" {{ old('tingkat_tutur') === $value ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
                     <label style="display:block;font-size:.78rem;font-weight:800;margin-bottom:4px;">Makna (Opsional)</label>
                     <input type="text" name="makna" placeholder="Contoh: Menyuap makanan" value="{{ old('makna') }}" style="width:100%;border:1px solid #d8e4da;border-radius:8px;padding:9px;font:inherit;font-size:.85rem;">
                 </div>
@@ -76,7 +89,7 @@
             <div class="table-wrap">
                 <table>
                     <thead>
-                    <tr><th>ID</th><th>Tema</th><th>Konsep Indonesia</th><th>Lema Cirebon</th><th>Makna</th><th>Aksi</th></tr>
+                    <tr><th>ID</th><th>Tema</th><th>Konsep Indonesia</th><th>Lema Cirebon</th><th>Kelas Kata</th><th>Tingkat Tutur</th><th>Makna</th><th>Aksi</th></tr>
                     </thead>
                     <tbody>
                     @foreach ($words as $word)
@@ -85,6 +98,8 @@
                             <td>{{ $word->nama_tema }}</td>
                             <td>{{ $word->konsep_indonesia }}</td>
                             <td><strong>{{ $word->lema_cirebon }}</strong></td>
+                            <td>{{ $word->kelas_kata }}</td>
+                            <td>{{ $word->tingkat_tutur }}</td>
                             <td>{{ $word->makna }}</td>
                             <td>
                                 <!-- Form Edit & Hapus Inline -->
@@ -94,6 +109,13 @@
 
                                     <input name="konsep_indonesia" aria-label="Konsep Indonesia" value="{{ $word->konsep_indonesia }}" required>
                                     <input name="lema_cirebon" aria-label="Lema Cirebon" value="{{ $word->lema_cirebon }}" required>
+                                    <input name="kelas_kata" aria-label="Kelas kata" value="{{ $word->kelas_kata }}" placeholder="Kelas kata" maxlength="50" required>
+                                    <select name="tingkat_tutur" aria-label="Tingkat tutur">
+                                        <option value="">Tidak ditentukan</option>
+                                        @foreach ($speechLevels as $value => $label)
+                                            <option value="{{ $value }}" {{ $word->tingkat_tutur === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                        @endforeach
+                                    </select>
                                     <input name="makna" aria-label="Makna" value="{{ $word->makna }}" placeholder="Makna">
 
                                     <div class="action-btns" style="flex-wrap: wrap;">

@@ -9,6 +9,38 @@ use Tests\TestCase;
 
 class DictionaryDomainTablesMigrationTest extends TestCase
 {
+    public function test_kosakata_metadata_migration_adds_nullable_fields_and_rolls_back_without_losing_rows(): void
+    {
+        Schema::create('kosakata', function (Blueprint $table): void {
+            $table->string('id_kandidat', 20)->primary();
+            $table->string('lema_cirebon', 255)->nullable();
+        });
+        DB::table('kosakata')->insert([
+            'id_kandidat' => 'K0003',
+            'lema_cirebon' => 'Mangan',
+        ]);
+
+        $migration = require database_path('migrations/2026_12_17_072801_add_kelas_kata_and_tingkat_tutur_to_kosakata_table.php');
+        $migration->up();
+
+        $this->assertTrue(Schema::hasColumn('kosakata', 'kelas_kata'));
+        $this->assertTrue(Schema::hasColumn('kosakata', 'tingkat_tutur'));
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K0003',
+            'kelas_kata' => null,
+            'tingkat_tutur' => null,
+        ]);
+
+        $migration->down();
+
+        $this->assertFalse(Schema::hasColumn('kosakata', 'kelas_kata'));
+        $this->assertFalse(Schema::hasColumn('kosakata', 'tingkat_tutur'));
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K0003',
+            'lema_cirebon' => 'Mangan',
+        ]);
+    }
+
     public function test_audio_path_migration_adds_nullable_column_and_rollback_removes_it(): void
     {
         Schema::create('kosakata', function (Blueprint $table): void {

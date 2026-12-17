@@ -127,6 +127,8 @@
                 <div class="meta-grid">
                     <div class="meta"><small>ID kosakata</small><strong>{{ $word->id_kandidat }}</strong></div>
                     <div class="meta"><small>Headword asal</small><strong>{{ $word->headword_asal ?: '—' }}</strong></div>
+                    <div class="meta"><small>Kelas kata</small><strong>{{ $word->kelas_kata ?: '—' }}</strong></div>
+                    <div class="meta"><small>Tingkat tutur</small><strong>{{ $word->tingkat_tutur ?: '—' }}</strong></div>
                 </div>
                 @if (! empty($word->catatan))
                     <p class="meta-note"><strong>Catatan data:</strong> {{ $word->catatan }}</p>

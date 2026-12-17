@@ -10,6 +10,11 @@ use Illuminate\Support\Facades\Storage;
 
 class KosakataController extends Controller
 {
+    private const TINGKAT_TUTUR = [
+        'Bagongan' => 'Bagongan (Basa Padinan / Ngoko)',
+        'Bebasan' => 'Bebasan (Basa Krama / Alus)',
+    ];
+
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
@@ -17,7 +22,15 @@ class KosakataController extends Controller
 
         $query = DB::table('kosakata as k')
             ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
-            ->select('k.id_kandidat', 'k.konsep_indonesia', 'k.lema_cirebon', 'k.makna', DB::raw("COALESCE(t.nama_tema, 'Tanpa tema') AS nama_tema"));
+            ->select(
+                'k.id_kandidat',
+                'k.konsep_indonesia',
+                'k.lema_cirebon',
+                'k.makna',
+                'k.kelas_kata',
+                'k.tingkat_tutur',
+                DB::raw("COALESCE(t.nama_tema, 'Tanpa tema') AS nama_tema")
+            );
 
         if ($q !== '') {
             $like = "%{$q}%";
@@ -31,7 +44,12 @@ class KosakataController extends Controller
 
         $words = $query->orderBy('k.id_kandidat')->paginate(20)->withQueryString();
 
-        return view('admin.kosakata.index', compact('words', 'themes', 'q'));
+        return view('admin.kosakata.index', [
+            'words' => $words,
+            'themes' => $themes,
+            'q' => $q,
+            'speechLevels' => self::TINGKAT_TUTUR,
+        ]);
     }
 
     public function store(Request $request)
@@ -41,7 +59,13 @@ class KosakataController extends Controller
             'id_tema' => 'required|integer',
             'konsep_indonesia' => 'required|string',
             'lema_cirebon' => 'required|string',
+            'kelas_kata' => 'required|string|max:50',
+            'tingkat_tutur' => 'nullable|in:Bagongan,Bebasan',
             'makna' => 'nullable|string',
+        ], [
+            'kelas_kata.required' => 'Kelas kata wajib diisi.',
+            'kelas_kata.max' => 'Kelas kata maksimal 50 karakter.',
+            'tingkat_tutur.in' => 'Pilih tingkat tutur Bagongan atau Bebasan.',
         ]);
 
         try {
@@ -62,7 +86,13 @@ class KosakataController extends Controller
             'id_kandidat' => 'required|string',
             'konsep_indonesia' => 'required|string',
             'lema_cirebon' => 'required|string',
+            'kelas_kata' => 'required|string|max:50',
+            'tingkat_tutur' => 'nullable|in:Bagongan,Bebasan',
             'makna' => 'nullable|string',
+        ], [
+            'kelas_kata.required' => 'Kelas kata wajib diisi.',
+            'kelas_kata.max' => 'Kelas kata maksimal 50 karakter.',
+            'tingkat_tutur.in' => 'Pilih tingkat tutur Bagongan atau Bebasan.',
         ]);
 
         $updated = DB::table('kosakata')
@@ -70,6 +100,8 @@ class KosakataController extends Controller
             ->update([
                 'konsep_indonesia' => $validated['konsep_indonesia'],
                 'lema_cirebon' => $validated['lema_cirebon'],
+                'kelas_kata' => $validated['kelas_kata'],
+                'tingkat_tutur' => $validated['tingkat_tutur'],
                 'makna' => $validated['makna'],
             ]);
 
@@ -104,7 +136,12 @@ class KosakataController extends Controller
             ->orderBy('id_contoh')
             ->get();
 
-        return view('admin.kosakata.detail', compact('word', 'themes', 'examples'));
+        return view('admin.kosakata.detail', [
+            'word' => $word,
+            'themes' => $themes,
+            'examples' => $examples,
+            'speechLevels' => self::TINGKAT_TUTUR,
+        ]);
     }
 
     public function updateDetail(Request $request)
@@ -114,10 +151,16 @@ class KosakataController extends Controller
             'id_tema' => 'required|integer',
             'konsep_indonesia' => 'required|string',
             'lema_cirebon' => 'required|string',
+            'kelas_kata' => 'required|string|max:50',
+            'tingkat_tutur' => 'nullable|in:Bagongan,Bebasan',
             'makna' => 'nullable|string',
             'headword_asal' => 'nullable|string',
             'relation' => 'nullable|string',
             'catatan' => 'nullable|string',
+        ], [
+            'kelas_kata.required' => 'Kelas kata wajib diisi.',
+            'kelas_kata.max' => 'Kelas kata maksimal 50 karakter.',
+            'tingkat_tutur.in' => 'Pilih tingkat tutur Bagongan atau Bebasan.',
         ]);
 
         $updated = DB::table('kosakata')
@@ -126,6 +169,8 @@ class KosakataController extends Controller
                 'id_tema' => $validated['id_tema'],
                 'konsep_indonesia' => $validated['konsep_indonesia'],
                 'lema_cirebon' => $validated['lema_cirebon'],
+                'kelas_kata' => $validated['kelas_kata'],
+                'tingkat_tutur' => $validated['tingkat_tutur'],
                 'makna' => $validated['makna'],
                 'headword_asal' => $validated['headword_asal'],
                 'relation' => $validated['relation'],

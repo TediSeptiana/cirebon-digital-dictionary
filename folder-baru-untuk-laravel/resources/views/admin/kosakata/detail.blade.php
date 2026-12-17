@@ -62,6 +62,19 @@
                             <input id="lema_cirebon" type="text" name="lema_cirebon" value="{{ old('lema_cirebon', $word->lema_cirebon) }}" required>
                         </div>
                         <div class="detail-field">
+                            <label for="kelas_kata">Kelas Kata</label>
+                            <input id="kelas_kata" type="text" name="kelas_kata" maxlength="50" value="{{ old('kelas_kata', $word->kelas_kata) }}" required>
+                        </div>
+                        <div class="detail-field">
+                            <label for="tingkat_tutur">Tingkat Tutur</label>
+                            <select id="tingkat_tutur" name="tingkat_tutur">
+                                <option value="">Tidak ditentukan</option>
+                                @foreach ($speechLevels as $value => $label)
+                                    <option value="{{ $value }}" {{ old('tingkat_tutur', $word->tingkat_tutur) === $value ? 'selected' : '' }}>{{ $label }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="detail-field">
                             <label for="headword_asal">Headword Asal</label>
                             <input id="headword_asal" type="text" name="headword_asal" value="{{ old('headword_asal', $word->headword_asal) }}">
                         </div>
