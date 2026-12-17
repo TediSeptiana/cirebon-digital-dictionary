@@ -153,37 +153,4 @@ class KosakataController extends Controller
 
         return redirect()->route('admin.kosakata')->with('flash_error', 'Gagal menghapus data.');
     }
-
-    public function export()
-    {
-        $exportData = DB::table('kosakata as k')
-            ->leftJoin('tema as t', 't.id_tema', '=', 'k.id_tema')
-            ->select('k.id_kandidat', 't.nama_tema', 'k.konsep_indonesia', 'k.lema_cirebon', 'k.makna', 'k.headword_asal', 'k.relation', 'k.catatan', 'k.qc_score', 'k.qc_status_detail')
-            ->orderBy('k.id_kandidat')
-            ->get();
-
-        $headers = [
-            'Content-Type' => 'text/csv; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="kamus_cirebon_' . date('Ymd_His') . '.csv"',
-        ];
-
-        return response()->streamDownload(function () use ($exportData) {
-            $output = fopen('php://output', 'w');
-            fputs($output, "\xEF\xBB\xBF"); // BOM untuk Excel
-
-            fputcsv($output, ['id_kandidat', 'tema', 'konsep_indonesia', 'lema_cirebon', 'makna', 'headword_asal', 'relation', 'catatan', 'qc_score', 'qc_status_detail']);
-
-            foreach ($exportData as $row) {
-                // Netralkan formula berbahaya untuk keamanan Excel
-                $safe = fn($v) => preg_match('/^[\t\r\n ]*[=+\-@]/u', (string)$v) ? "'" . $v : $v;
-
-                fputcsv($output, [
-                    $safe($row->id_kandidat), $safe($row->nama_tema), $safe($row->konsep_indonesia),
-                    $safe($row->lema_cirebon), $safe($row->makna), $safe($row->headword_asal),
-                    $safe($row->relation), $safe($row->catatan), $safe($row->qc_score), $safe($row->qc_status_detail),
-                ]);
-            }
-            fclose($output);
-        }, 'kamus_cirebon_' . date('Ymd_His') . '.csv', $headers);
-    }
 }

@@ -54,15 +54,13 @@
         </div>
     </section>
 
-    <!-- TOOLBAR PENCARIAN & EKSPOR -->
+    <!-- TOOLBAR PENCARIAN -->
     <form class="toolbar" method="GET" action="{{ route('admin.kosakata') }}">
         <input type="search" name="q" value="{{ $q }}" placeholder="Cari ID, lema, konsep, atau makna...">
         <button class="btn" type="submit">Cari →</button>
         @if ($q !== '')
             <a class="btn secondary" href="{{ route('admin.kosakata') }}">Reset</a>
         @endif
-
-        <a href="{{ route('admin.kosakata.export') }}" class="btn" style="background:#6a83c9; text-decoration:none; display:inline-flex; align-items:center; gap:5px;">⬇️ Ekspor CSV</a>
     </form>
 
     <!-- TABEL KOSAKATA -->
