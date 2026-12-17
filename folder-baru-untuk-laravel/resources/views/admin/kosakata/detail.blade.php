@@ -73,14 +73,6 @@
                             <label for="relation">Relasi</label>
                             <input id="relation" type="text" name="relation" value="{{ old('relation', $word->relation) }}">
                         </div>
-                        <div class="detail-field">
-                            <label for="qc_status_detail">Status QC</label>
-                            <input id="qc_status_detail" type="text" name="qc_status_detail" value="{{ old('qc_status_detail', $word->qc_status_detail) }}" placeholder="misal: valid / revisi">
-                        </div>
-                        <div class="detail-field">
-                            <label for="qc_score">Skor QC</label>
-                            <input id="qc_score" type="number" name="qc_score" value="{{ old('qc_score', $word->qc_score) }}" min="0" max="100" step="0.01">
-                        </div>
                         <div class="detail-field full">
                             <label for="catatan">Catatan</label>
                             <textarea id="catatan" name="catatan" rows="3">{{ old('catatan', $word->catatan) }}</textarea>
@@ -102,7 +94,6 @@
                     <div><span>ID Kandidat</span><strong>{{ $word->id_kandidat }}</strong></div>
                     <div><span>Tema</span><strong>{{ $word->nama_tema ?: 'Tanpa tema' }}</strong></div>
                     <div><span>Jumlah contoh</span><strong>{{ $examples->count() }}</strong></div>
-                    <div><span>Status QC</span><strong>{{ $word->qc_status_detail ?: 'Belum ada status' }}</strong></div>
                 </div>
             </section>
 

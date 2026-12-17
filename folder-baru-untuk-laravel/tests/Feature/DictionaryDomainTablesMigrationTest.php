@@ -31,6 +31,43 @@ class DictionaryDomainTablesMigrationTest extends TestCase
         $this->assertDatabaseHas('kosakata', ['id_kandidat' => 'K0001']);
     }
 
+    public function test_qc_migration_drops_columns_and_rollback_restores_them_without_losing_other_data(): void
+    {
+        Schema::create('kosakata', function (Blueprint $table): void {
+            $table->string('id_kandidat', 20)->primary();
+            $table->string('audio_path')->nullable();
+            $table->decimal('qc_score', 5, 2)->nullable();
+            $table->string('qc_status_detail', 50)->nullable();
+        });
+        DB::table('kosakata')->insert([
+            'id_kandidat' => 'K0002',
+            'audio_path' => 'audio/k0002.mp3',
+            'qc_score' => 95.50,
+            'qc_status_detail' => 'valid',
+        ]);
+
+        $migration = require database_path('migrations/2026_12_17_053422_remove_qc_fields_from_kosakata_table.php');
+        $migration->up();
+
+        $this->assertFalse(Schema::hasColumn('kosakata', 'qc_score'));
+        $this->assertFalse(Schema::hasColumn('kosakata', 'qc_status_detail'));
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K0002',
+            'audio_path' => 'audio/k0002.mp3',
+        ]);
+
+        $migration->down();
+
+        $this->assertTrue(Schema::hasColumn('kosakata', 'qc_score'));
+        $this->assertTrue(Schema::hasColumn('kosakata', 'qc_status_detail'));
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K0002',
+            'audio_path' => 'audio/k0002.mp3',
+            'qc_score' => null,
+            'qc_status_detail' => null,
+        ]);
+    }
+
     public function test_dictionary_migrations_create_tables_and_remove_staging_csv_on_sqlite(): void
     {
         $migration = require database_path('migrations/2026_11_13_035430_create_dictionary_domain_tables.php');
