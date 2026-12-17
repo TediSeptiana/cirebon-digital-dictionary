@@ -2,11 +2,35 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class DictionaryDomainTablesMigrationTest extends TestCase
 {
+    public function test_audio_path_migration_adds_nullable_column_and_rollback_removes_it(): void
+    {
+        Schema::create('kosakata', function (Blueprint $table): void {
+            $table->string('id_kandidat', 20)->primary();
+        });
+        DB::table('kosakata')->insert(['id_kandidat' => 'K0001']);
+
+        $migration = require database_path('migrations/2026_12_17_050834_add_audio_path_to_kosakata_table.php');
+        $migration->up();
+
+        $this->assertTrue(Schema::hasColumn('kosakata', 'audio_path'));
+        $this->assertDatabaseHas('kosakata', [
+            'id_kandidat' => 'K0001',
+            'audio_path' => null,
+        ]);
+
+        $migration->down();
+
+        $this->assertFalse(Schema::hasColumn('kosakata', 'audio_path'));
+        $this->assertDatabaseHas('kosakata', ['id_kandidat' => 'K0001']);
+    }
+
     public function test_dictionary_migrations_create_tables_and_remove_staging_csv_on_sqlite(): void
     {
         $migration = require database_path('migrations/2026_11_13_035430_create_dictionary_domain_tables.php');
