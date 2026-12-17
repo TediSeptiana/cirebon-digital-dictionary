@@ -54,6 +54,15 @@
                         <p>{{ $word->makna ?: ($word->konsep_indonesia ?: 'Makna belum tersedia') }}</p>
                     </div>
 
+                    @if ($word->audio_url)
+                        <div class="word-audio">
+                            <span class="label">Audio pelafalan</span>
+                            <audio controls preload="none" src="{{ $word->audio_url }}">
+                                Browser Anda tidak mendukung pemutar audio.
+                            </audio>
+                        </div>
+                    @endif
+
                     <div class="actions">
                         <!-- Perbaikan Bug URL Tautan Cari -->
                         @if (! empty($word->konsep_indonesia))

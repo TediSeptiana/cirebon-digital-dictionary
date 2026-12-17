@@ -101,15 +101,26 @@
                 <div class="detail-panel-head compact">
                     <div>
                         <span class="detail-kicker">Media</span>
-                        <h2>Audio & fitur tambahan</h2>
+                        <h2>Audio pengucapan</h2>
                     </div>
-                    <span class="detail-coming">Segera</span>
                 </div>
-                <div class="detail-empty-media">
-                    <span class="media-icon">🔊</span>
-                    <p>Area media disiapkan untuk audio pengucapan dan fitur pelengkap lainnya.</p>
-                    <button type="button" class="detail-btn muted" disabled>Belum tersedia</button>
-                </div>
+                @if ($word->audio_url)
+                    <div class="detail-audio-preview">
+                        <audio controls preload="none" aria-label="Pratinjau audio pengucapan">
+                            <source src="{{ $word->audio_url }}">
+                            Browser Anda tidak mendukung pemutar audio.
+                        </audio>
+                    </div>
+                @endif
+                <form class="detail-audio-form" method="POST" action="{{ route('admin.kosakata.audio.store', $word->id_kandidat) }}" enctype="multipart/form-data">
+                    @csrf
+                    <div>
+                        <label for="audio">Pilih file audio</label>
+                        <input id="audio" type="file" name="audio" accept=".mp3,.wav,.ogg,.m4a,.webm,audio/*" required>
+                        <small>MP3, WAV, OGG, M4A, atau WEBM · Maksimal 10 MB</small>
+                    </div>
+                    <button class="detail-btn" type="submit">{{ $word->audio_path ? 'Ganti Audio' : 'Tambah Audio' }}</button>
+                </form>
             </section>
 
             <a class="detail-example-link" href="{{ route('admin.contoh', $word->id_kandidat) }}">
