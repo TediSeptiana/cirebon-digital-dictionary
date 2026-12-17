@@ -1,5 +1,9 @@
 FROM php:8.4-apache
 
+RUN apt-get update && apt-get install -y \
+    git unzip libpq-dev libzip-dev libpng-dev libonig-dev libxml2-dev libicu-dev \
+    && docker-php-ext-install pdo pdo_pgsql mbstring zip exif pcntl bcmath gd intl \
+    && a2enmod rewrite
 # Hindari peringatan Composer saat dijalankan sebagai root di dalam Docker
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
