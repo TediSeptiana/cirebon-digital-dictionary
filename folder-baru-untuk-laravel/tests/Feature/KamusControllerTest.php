@@ -9,6 +9,22 @@ use Tests\TestCase;
 
 class KamusControllerTest extends TestCase
 {
+    public function test_index_page_renders_live_carakan_transliteration_tool(): void
+    {
+        $this->createDictionarySchema();
+
+        $this->get(route('kamus.index'))
+            ->assertOk()
+            ->assertSee('Alih aksara Cirebon ke Carakan')
+            ->assertSee('for="carakan-latin-input"', false)
+            ->assertSee('id="carakan-output"', false)
+            ->assertSee('aria-live="polite"', false)
+            ->assertSee(
+                "script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';",
+                false
+            );
+    }
+
     public function test_detail_page_loads_the_pinned_transliteration_script_with_integrity(): void
     {
         $this->createDictionarySchema();
