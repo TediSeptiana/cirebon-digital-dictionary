@@ -100,6 +100,8 @@ class KosakataAudioTest extends TestCase
             $table->string('relation', 100)->nullable();
             $table->text('catatan')->nullable();
             $table->string('audio_path')->nullable();
+            $table->string('kelas_kata', 50)->nullable();
+            $table->string('tingkat_tutur', 30)->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

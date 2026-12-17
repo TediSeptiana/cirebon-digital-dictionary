@@ -54,6 +54,7 @@ class KamusController extends Controller
             ->select(
                 'k.id_kandidat', 'k.konsep_indonesia', 'k.lema_cirebon',
                 'k.makna', 'k.headword_asal', 'k.relation', 'k.catatan', 'k.audio_path',
+                'k.kelas_kata', 'k.tingkat_tutur',
                 't.nama_tema'
             )
             ->first();

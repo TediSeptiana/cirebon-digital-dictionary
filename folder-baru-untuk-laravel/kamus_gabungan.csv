@@ -1,0 +1,434 @@
+id_kandidat,id_tema,konsep_indonesia,lema_cirebon,makna,headword_asal,relation,catatan,audio_path,kelas_kata,tingkat_tutur,nama_tema,id_contoh,contoh_cirebon,terjemahan_contoh,status_contoh
+AHT-001,11,air,banyu,air,banyu,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,audio/zHeaby5MZb9MLqOsLgL6aQxyZEUGshTyO8JgjK3R.mp3,,,"Alam, hewan, dan tumbuhan",269,"-- kanggo nginum sing bersih,",air untuk minum yang bersih;,be
+AHT-002,11,anggur,anggur,buah anggur,anggur,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",405,woh -- wis gedé-gedé,buah anggur sudah besar-besar,belum_diperiksa
+AHT-003,11,angin,angin,angin,angin,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",398,lagi wingi ana -- gedé,kemarin ada angin besar,belum_diperiksa
+AHT-004,11,angsa,banyak,angsa,banyak,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",134,"guluné -- dawa,",leher angsa panjang;,belum_diperiksa
+AHT-005,11,ayam,ayam,ayam,ayam,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",190,Pa Odong sugih --,Pak Odong kaya akan ayam,belum_diperiksa
+AHT-006,11,badak,badak,badak,badak,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",403,-- culé loro ana ning Ujung Kulon,badak bercula dua ada di Ujung Kulon,belum_diperiksa
+AHT-007,11,banteng,banteng,banteng,banteng,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",147,ning Indonesia masih ana --,di Indonesia masih ada banteng,belum_diperiksa
+AHT-008,11,batu,watu,batu,watu,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",344,-- iki bagus pisan,batu ini bagus sekali,belum_diperiksa
+AHT-009,11,bawang,bawang,bawang,bawang,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",280,"Pak Mardi nandur -- abang,",Pak Mardi menanam bawang merah;,belum_diperiksa
+AHT-010,11,bayam,bayem,bayam,bayem,"",Contoh tidak menyebut lema; periksa kelengkapan Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",124,"akéh pitaminé,",bayam banyak vitaminnya,terisi_dari_kamus
+AHT-011,11,bulan,wulan,bulan,wulan,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",256,Adi ari bengi deleng --,Adi kalau malam melihat bulan*,belum_diperiksa
+AHT-012,11,burung gereja,greja,burung gereja,greja,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",169,manuk -- menclok ning umaé Yanthi,burung gereja hingga di rumah Yanthi,belum_diperiksa
+AHT-013,11,burung merpati,dara,burung merpati,dara,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",31,kita duwé--,saya punya burung merpati,belum_diperiksa
+AHT-014,11,cabe,rawit,cabe,rawit,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",359,basoné aja enggo --,basonya jangan pakai cabe,belum_diperiksa
+AHT-015,11,cacing,cacing,cacing,cacing,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",350,aku beli wedi karo --,saya tidak takut kepada cacing,belum_diperiksa
+AHT-016,11,capung,kinjeng,capung,kinjeng,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",206,isun lagi cilik seneng luru --,lagi kecil saya senang mencari capung,belum_diperiksa
+AHT-017,11,cemara,cemara,nama pohon,¹cemara,"",Headword asli ¹cemara; ada ²cemara Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",205,wit --,pohon cemara,belum_diperiksa
+AHT-018,11,cengkeh,cengkeh,cengkeh,cengkeh,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",136,rokok digawé sing --,rokok terbuat dari cengkeh,belum_diperiksa
+AHT-019,11,cumi-cumi,cumi-cumi,cumi-cumi,cumi-cumi,"",Contoh tidak menyebut lema; periksa kelengkapan Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",17,urip ning laut,cumi-cumi hidup di laut,terisi_dari_kamus
+AHT-020,11,daun,daon,daun,daon,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",389,-- kates,daun pepaya,belum_diperiksa
+AHT-021,11,enau,arén,enau,arén,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",292,aci -- bisa digawé kuwe,tepung aren bisa dibuat kue,belum_diperiksa
+AHT-022,11,gunung,gunung,gunung,gunung,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",278,-- Semeru ning Jawa Timur,Gunung Semeru di Jawa Timur,belum_diperiksa
+AHT-023,11,hujan,udan,hujan,udan,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",79,-- mau bengi gedé pisan,hujan tadi malam besar sekali,belum_diperiksa
+AHT-024,11,hutan,alas,hutan,alas,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",164,ning Dermayu wis langka --,di Dermayu sudah tidak ada hutan,belum_diperiksa
+AHT-025,11,ikan,iwak,ikan,iwak,"","Contoh mengandung frasa ""ikan ayam""; periksa keaslian/terjemahan Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.",,,,"Alam, hewan, dan tumbuhan",264,"mangané lawu -- ayam,",makannya dengan ikan ayam,terisi_dari_kamus
+AHT-026,11,itik,bébék,itik,¹bébék,"",Headword asli ¹bébék; ada ²bébék Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",150,"duwé -- sepuluh,",punya itik sepuluh,belum_diperiksa
+AHT-027,11,kambing,wedus,kambing,wedus,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",301,awake Ahmad mambu --,badan Ahmad bau kambing,belum_diperiksa
+AHT-028,11,katak,kodok,katak,kodok,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",54,-- akèh-akèhé dipangan wong Cina,katak kebanyakan dimakan oleh orang Cina,belum_diperiksa
+AHT-029,11,kebun,kebon,kebun,kebon,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",71,kebluksuk -- ning kang kotor,terpelosok di kebun yang kotor,belum_diperiksa
+AHT-030,11,kelapa,klapa,kelapa,klapa,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",349,wiwitan -- kuen tuwoé gembel pisan,pohon kelapa itu buahnya lebat sekali,belum_diperiksa
+AHT-031,11,kerang laut,remis,kerang laut,remis,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",140,ning Cirebon ake -- kang bisa dimangan,di Cirebon banyak kerang laut yang dapat dimakan,belum_diperiksa
+AHT-032,11,kera,ketek,kera,ketek,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",15,-- doyan mangan gedang,kera suka makan pisang,belum_diperiksa
+AHT-033,11,kepting,rajungan,kepting,rajungan,"","Makna ""kepting"" perlu pemeriksaan sumber; teks asli dipertahankan Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.",,,,"Alam, hewan, dan tumbuhan",4,akéh wong sing doyan --,banyak orang yang suka kepting,belum_diperiksa
+AHT-034,11,kolam,balong,kolam,balong,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",21,"ning buri umah ana --,",di belakang rumah ada kolam,belum_diperiksa
+AHT-035,11,laba-laba,gongo,laba-laba,gongo,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",89,sawangé --,sarang laba-laba,belum_diperiksa
+AHT-036,11,lalat,laler,lalat,laler,"",Contoh utama juga dilaporkan muncul pada record bentuk terkait laleré; target contoh utama/bentuk terkait belum dipastikan. Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",176,tong sungkrah aké ==,tong sampah banyak lalatnya,terisi_dari_kamus
+AHT-038,11,mangga,pelem,mangga,pelem,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",242,ana kang turu ning esore -- atawa ning esore blimbing,ada yang tidur di bawah pohon mangga atau di bawah pohon belimbing,belum_diperiksa
+AHT-039,11,matahari,srengenge,matahari,srengenge,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",241,isuk-isuk -- wis metu,pagi-pagi matahari sudah keluar,belum_diperiksa
+AHT-040,11,melati,mlati,melati,mlati,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",343,kembang -- iku mambué wangi,bunga melati itu baunya wangi,belum_diperiksa
+AHT-041,11,mendung,mendung,mendung,mendung,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",13,langit -- arep udan,langit mendung akan hujan,belum_diperiksa
+AHT-042,11,mawar,mawar,mawar,mawar,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",209,kembang -- wangi mambuné,bunga mawar harum baunya,belum_diperiksa
+AHT-043,11,nanas,danas,nanas,danas,"",Contoh tidak menyebut lema; periksa kelengkapan Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",178,iku enak rasane,nanas itu enak rasanya,terisi_dari_kamus
+AHT-044,11,nangka muda,ketewel,nangka muda,ketewel,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",321,-- enake kanggo digawé jangan,nangka muda enak dibuat sayur,belum_diperiksa
+AHT-045,11,nyamuk,lamuk,nyamuk,lamuk,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",220,bengi kien aké pisan --,malam ini banyak sekali nyamuk,belum_diperiksa
+AHT-046,11,pasir,wedi,pasir,wedi,"",Headword sama muncul lebih dari satu record; hubungan antarrecord/bentuk belum diverifikasi Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",409,ning negara Arab ake sagara --,di negara Arab banyak lautan pasir,belum_diperiksa
+AHT-047,11,pepaya,kates,pepaya,kates,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",211,"wiwitan -- ning arep umah, manis pisan","pohon pepaya yang di depan rumah, manis sekali",belum_diperiksa
+AHT-048,11,petir,guntur,petir,guntur,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",138,"pak Wangsa dek wingi disamber --,",Pak Wangsa kemarin disambar petir,belum_diperiksa
+AHT-049,11,pohon,wiwitan,pohon,wiwitan,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",185,-- ceringin duwur-duwur,pohon beringin tinggi-tinggi,belum_diperiksa
+AHT-051,11,rumput,suket,rumput,suket,"",Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",274,wedus ku mangané --,kambing itu makanannya rumput,belum_diperiksa
+AHT-052,11,semut,semut,semut,semut,"",Contoh utama juga dilaporkan muncul pada record bentuk terkait semute; target contoh utama/bentuk terkait belum dipastikan. Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.,,,,"Alam, hewan, dan tumbuhan",364,wiwitan pelem akéh ==,pohon mangga banyak semutnya,terisi_dari_kamus
+AHT-053,11,sungai,kali,sungai,²kali,"","Contoh tidak menyebut lema; periksa kelengkapan; hubungan antarrecord/bentuk belum diverifikasi; penanda nomor dipisahkan untuk tampilan, tanpa mengubah record sumber. Terjemahan tidak tersedia pada input cleaning ini; belum dipastikan kosong pada sumber asli.",,,,"Alam, hewan, dan tumbuhan",217,"ning buri banjir pisan,",sungai di belakang banjir sekali,terisi_dari_kamus
+AHT-061,11,bango,bango,bangau,bango,"",dipisahkan dari rekap kandidat terpilih,,,,"Alam, hewan, dan tumbuhan",265,manuk -- lagi nongkrong ning galeng,burung bangau sedang berdiri di pematang,belum_diperiksa
+AHT-062,11,alap-alap,alap-alap,nama sejenis burung bangau,alap-alap,"",dipisahkan dari rekap kandidat terpilih,,,,"Alam, hewan, dan tumbuhan",237,manuk -- baka mabur duwur-duwur,burung bangau kalau terbang tinggi,belum_diperiksa
+AHT-063,11,celeng,celeng,celeng babi hutan,celeng,"",dipisahkan dari rekap kandidat terpilih; ada bentuk turunan `celéngan`,,,,"Alam, hewan, dan tumbuhan",287,ning alas akéh --,di hutan banyak babi hutan,belum_diperiksa
+AHT-064,11,bedul,bedul,babi hutan,bedul,"",dipisahkan dari rekap kandidat terpilih,,,,"Alam, hewan, dan tumbuhan",49,ana -- ning alas,ada babi hutan di hutan,belum_diperiksa
+BWA-001,10,akan,arep,akan,arep,"",Record lain dengan headword arep juga ada. Ada record lain dan dua record arepan bermakna “depan” dan “harap”. Jangan menetapkan hubungan maknanya.,,,,"Bilangan, waktu, dan arah",318,sira -- mendi?,kamu mau ke mana?,belum_diperiksa
+BWA-002,10,arah,arah,arah,arah,"","",,,,"Bilangan, waktu, dan arah",139,lor lawané arah kidul,arah utara lawannya arah selatan,belum_diperiksa
+BWA-003,10,atas,inggil,atas,inggil,"","",,,,"Bilangan, waktu, dan arah",52,inggilé sampéan tong andap teng -- mawon,duduknya jangan di bawah di atas saja,belum_diperiksa
+BWA-004,10,banyak,akeh,banyak,akeh,"","",,,,"Bilangan, waktu, dan arah",129,biasanya kalen ning guri umah -- iwake,biasanya sungai di belakang rumah banyak ikannya,belum_diperiksa
+BWA-005,10,bawah,andap,(halus) bawah,andap,"",Bandingkan sor/singsor; singsor di luar 48.,,,,"Bilangan, waktu, dan arah",10,kameré Siti wonten ing -- kamer kula,kamar Siti ada di bawah kamar saya,belum_diperiksa
+BWA-006,10,bawah,sor,bawah,sor,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Bilangan, waktu, dan arah",47,anak putu mama turué pada ning -- jogan,"anak cucu bapak tidurnya di bawah, di lantai",belum_diperiksa
+BWA-007,10,belakang,pengker,belakang,pengker,"","",,,,"Bilangan, waktu, dan arah",83,ibane siweg teng --,ibunya sedang ke belakang,belum_diperiksa
+BWA-008,10,belum,durung,belum,durung,"",Bandingkan acan/déréng; di luar 48.,,,,"Bilangan, waktu, dan arah",208,wis due laki durung?,sudah punya suami belum?,belum_diperiksa
+BWA-009,10,besok,sukiki,besok,sukiki,"",Bandingkan sesuk/benjin; benjin di luar 48.,,,,"Bilangan, waktu, dan arah",283,Pa Bupati -- arep kumpulan,Pak Bupati besok mau rapat,belum_diperiksa
+BWA-010,10,besok,sesuk,besok,sesuk,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Bilangan, waktu, dan arah",53,-- dina Minggu,besok hari Minggu,belum_diperiksa
+BWA-011,10,bulan,wulan,bulan,wulan,"",Contoh yang ditampilkan merujuk benda langit; makna kalender belum didukung record ini. Jangan otomatis menyamakannya dengan sasih.,,,,"Bilangan, waktu, dan arah",388,Adi ari bengi deleng --,Adi kalau malam melihat bulan*,belum_diperiksa
+BWA-012,10,bulan,sasih,bulan,sasih,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Bandingkan wulan.,,,,"Bilangan, waktu, dan arah",371,-- payun Pak Amat ajeng mios mangkat haji,bulan depan Pak Amat mau pergi naik haji,belum_diperiksa
+BWA-013,10,dari,sing,dari,sing,"","",,,,"Bilangan, waktu, dan arah",259,-- awit nyantok,dari mulai menyangkut,belum_diperiksa
+BWA-014,10,dekat,caket,dekat,caket,"",Bandingkan parek; di luar 48.,,,,"Bilangan, waktu, dan arah",229,griyané -- karo kula,rumahnya dekat dengan saya,belum_diperiksa
+BWA-015,10,depan,ajeng,depan,ajeng,"","Form ""bh depan"" perlu pemeriksaan sumber. Record ajeng lain ada. Jangan menetapkan polisemi dengan record “akan; mau”.",,,,"Bilangan, waktu, dan arah",377,mbok Caswi wonten teng -- griya,Ibu Caswi ada di depan rumah,belum_diperiksa
+BWA-016,10,di sini,kene,di sini,kene,"",Bandingkan mriki; di luar 48.,,,,"Bilangan, waktu, dan arah",411,kula ana ning --,saya ada di sini,belum_diperiksa
+BWA-017,10,dua,loro,dua,loro,"",Bandingkan rong/roro; di luar 48.,,,,"Bilangan, waktu, dan arah",297,wong -- ku kelep ning jeroé balong,kedua orang itu tenggelam ke dalam kolam,belum_diperiksa
+BWA-018,10,empat,papat,empat,papat,"","",,,,"Bilangan, waktu, dan arah",324,sekolahé kelas --,sekolahnya kelas empat,belum_diperiksa
+BWA-019,10,enam,enem,1 angka; 2 enam,enem,"","Makna CSV tercatat ""1 angka; 2 enam"". Jangan menghapus penomoran atau menetapkan polisemi.",,,,"Bilangan, waktu, dan arah",255,kita oli urutan --,saya mendapat urutan keenam,belum_diperiksa
+BWA-020,10,hari,dina,hari,dina,"",Bandingkan dinten. Bentuk dina wengi tercatat pada hasil cleaning dan tidak disertakan sebagai baris dalam CSV kandidat ini.,,,,"Bilangan, waktu, dan arah",30,isun -- Rebo arep balik ning Cirebon,saya hari Rabu mau pulang ke Cirebon,belum_diperiksa
+BWA-021,10,hari,dinten,(halus) hari,dinten,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh perlu cek sumber.,,,,"Bilangan, waktu, dan arah",317,niku kula bade grage,hari ini saya mau pasiar,perlu_cek_sumber
+BWA-022,10,jauh,adoh,jauh,adoh,"",Bentuk adohana tercatat pada hasil cleaning dan tidak disertakan sebagai baris dalam CSV kandidat ini.,,,,"Bilangan, waktu, dan arah",357,umah Ani -- sing dalan,rumah Ani jauh dari jalan,belum_diperiksa
+BWA-024,10,ke mana,mendi,ke mana,mendi,"",Bandingkan pundi; di luar 48.,,,,"Bilangan, waktu, dan arah",128,arep --,mau ke mana,belum_diperiksa
+BWA-025,10,ke sana,mrika,ke sana,mrika,"","",,,,"Bilangan, waktu, dan arah",104,sampéan sampun --,kamu sudah ke sana,belum_diperiksa
+BWA-026,10,ke sini,meréné,ke sini,meréné,"",Contoh perlu cek sumber. Jangan melengkapi kalimat sendiri.,,,,"Bilangan, waktu, dan arah",78,"kakangé lagi ora enak awak, dadi sira tekongkon",kakak sedang tidak enak badan sehingga kamu saya suruh ke sini,perlu_cek_sumber
+BWA-027,10,malam,bengi,malam,bengi,"",Bandingkan dalu; di luar 48. Bentuk bengi-bengi tercatat pada hasil cleaning dan tidak disertakan sebagai baris dalam CSV kandidat ini.,,,,"Bilangan, waktu, dan arah",130,ari balik aja --,kalau pulang jangan malam-malam,belum_diperiksa
+BWA-028,10,Minggu,minggu,Minggu,minggu,"",Bandingkan ahad.,,,,"Bilangan, waktu, dan arah",353,dina -- ana maling,hari Minggu ada maling,belum_diperiksa
+BWA-029,10,Minggu,ahad,hari Minggu,ahad,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Bilangan, waktu, dan arah",410,Yati arep miyang ning Jakarta dina --,Yati akan pergi ke Jakarta hari Minggu,belum_diperiksa
+BWA-030,10,nanti,engko,nanti,engko,"",Bandingkan mengko.,,,,"Bilangan, waktu, dan arah",91,adusé -- soré baé,mandinya nanti sore saja,belum_diperiksa
+BWA-031,10,nanti,mengko,nanti,mengko,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh perlu cek sumber.,,,,"Bilangan, waktu, dan arah",51,kita arep teka,nanti saya akan datang,perlu_cek_sumber
+BWA-032,10,pagi,isuk,pagi,isuk,"",Bandingkan esuk/enjing; di luar 48.,,,,"Bilangan, waktu, dan arah",100,baka -- isun mlayu-mlayu,"kalau pagi, saya lari-lari",belum_diperiksa
+BWA-033,10,satu,siji,satu,siji,"",Bandingkan esa; di luar 48.,,,,"Bilangan, waktu, dan arah",110,jukut -- maning,ambil satu lagi,belum_diperiksa
+BWA-034,10,sedikit,sekedik,sedikit,sekedik,"",Bandingkan setitik/saipil/samek; saipil dan samek di luar 48.,,,,"Bilangan, waktu, dan arah",272,nuwun -- mawon,minta sedikit saja,belum_diperiksa
+BWA-035,10,sedikit,setitik,sedikit,setitik,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Bilangan, waktu, dan arah",307,jalu -- maning,minta sedikit lagi,belum_diperiksa
+BWA-036,10,sekarang,saniki,sekarang,saniki,"",Contoh perlu cek sumber. Bandingkan sekiyen/siki/kiyen; siki dan kiyen di luar 48.,,,,"Bilangan, waktu, dan arah",32,ira arep mendi,sekarang kamu mau ke mana,perlu_cek_sumber
+BWA-037,10,sekarang,sekiyen,sekarang,sekiyen,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh perlu cek sumber.,,,,"Bilangan, waktu, dan arah",329,anak putu Mama turue pada ning sor jogan bliguran,sekarang anak cucu bapak tidurnya di bawah semua,perlu_cek_sumber
+BWA-038,10,selatan,kidul,selatan,kidul,"","",,,,"Bilangan, waktu, dan arah",109,Bale Endah tempaté ning Bandung --,Bale Endah letaknya di Bandung Selatan,belum_diperiksa
+BWA-039,10,sembilan,sanga,sembilan,sanga,"","",,,,"Bilangan, waktu, dan arah",373,"ngétunge sing bener, lamun wis wolu terus --","menghitungnya yang betul, kalau sudah delapan kemudian sembilan;",belum_diperiksa
+BWA-040,10,sepuluh,sadasa,sepuluh,sadasa,"",Bandingkan dasa; di luar 48.,,,,"Bilangan, waktu, dan arah",143,tuku roko -- watang,beli rokok sepuluh batang,belum_diperiksa
+BWA-041,10,siang,awan,siang,awan,"","",,,,"Bilangan, waktu, dan arah",77,semono wis -- pengén lunga-lunga,sudah siang begini mau pergi-pergi,belum_diperiksa
+BWA-042,10,sore,sonten,sore,sonten,"",Bandingkan sore.,,,,"Bilangan, waktu, dan arah",413,Amir mau -- mangkat ning kota,Amir sore tadi berangkat ke kota,belum_diperiksa
+BWA-043,10,sore,sore,sore,sore,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Bilangan, waktu, dan arah",27,balik jam enem --,pulang pukul enam sore,belum_diperiksa
+BWA-044,10,sudah,wis,sudah,wis,"",Bandingkan uwis/sampun/empun; sampun dan empun di luar 48.,,,,"Bilangan, waktu, dan arah",216,"priben Ahmad, Dadi -- merene durung?","bagaimana Ahmad, Dadi sudah ke sini belum?",belum_diperiksa
+BWA-045,10,sudah,uwis,sudah :,uwis,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Bentuk uwis-uwisan tercatat pada hasil cleaning dan tidak disertakan sebagai baris dalam CSV kandidat ini.,,,,"Bilangan, waktu, dan arah",387,pagawéané -- paragat,pekerjaannya sudah selesai;,belum_diperiksa
+BWA-046,10,tadi,wau,tadi,wau,"","",,,,"Bilangan, waktu, dan arah",351,-- Adi sing kéné,tadi Adi dari sini,belum_diperiksa
+BWA-047,10,tiga,telu,tiga,telu,"","",,,,"Bilangan, waktu, dan arah",106,Dadi bocah nomor --,Dadi anak nomor tiga;,belum_diperiksa
+BWA-048,10,tujuh,pitu,tujuh,pitu,"","",,,,"Bilangan, waktu, dan arah",346,Adi ulanganané oli --,Adi ulangannya mendapat tujuh,belum_diperiksa
+CONTOH001,171,awan,awan,"","","",BARIS CONTOH — ganti atau hapus sebelum import.,,,,Alam,416,"","",""
+CONTOH002,13,makan,mangan,"","","",BARIS CONTOH — verifikasi lema dan makna dengan sumber bahasa.,,,,Kegiatan dan tindakan sehari-hari,417,"","",""
+DBG-01,440,tes-indo-satu,tes-crb-siji,Makna dari data debug pertama,tes-crb-siji,sinonim,Data uji coba,,,,Tema Debugging,418,Ini contoh -- pertama,Ini contoh tes-crb-siji pertama,ada
+DBG-01,440,tes-indo-satu,tes-crb-siji,Makna dari data debug pertama,tes-crb-siji,sinonim,Data uji coba,,,,Tema Debugging,430,-- ini cirebon contoh nya,ini indonesia contohnya,valid
+DBG-02,440,tes-indo-dua,tes-crb-loro,Makna dari data debug kedua,tes-crb-loro,antonim,Data uji coba,,,,Tema Debugging,419,Ini contoh == kedua,Ini contoh tes-crb-loro kedua,ada
+DBG-03,440,tes-indo-tiga,tes-crb-telu,Makna dari data debug ketiga,"","","",,,,Tema Debugging,420,Contoh tanpa placeholder,Contoh terjemahan biasa,""
+DBG-04,440,tes-indo-empat,tes-crb-papat,Ini makna keempat,tes-crb-papat,"","",,,,Tema Debugging,421,Contoh -- keempat,Contoh terjemahan empat,""
+DBG-05,440,tes-indo-lima,tes-crb-limo,Ini makna kelima,tes-crb-limo,"","",,,,Tema Debugging,422,Contoh == kelima,Contoh terjemahan lima,""
+DBG-06,440,tes-indo-enam,tes-crb-enem,Ini makna keenam,tes-crb-enem,"","",,,,Tema Debugging,423,Contoh -- keenam,Contoh terjemahan enam,""
+DBG-07,440,tes-indo-pitu,tes-crb-pitu,Ini makna ketujuh,tes-crb-pitu,"","",,,,Tema Debugging,424,Contoh == ketujuh,Contoh terjemahan tujuh,""
+DBG-08,440,tes-indo-wolu,tes-crb-wolu,Ini makna kedelapan,tes-crb-wolu,"","",,,,Tema Debugging,425,Contoh -- kedelapan,Contoh terjemahan delapan,""
+DBG-09,440,tes-indo-sanga,tes-crb-sanga,Ini makna kesembilan,tes-crb-sanga,"","",,,,Tema Debugging,426,Contoh -- kesembilan,Contoh terjemahan sembilan,""
+DBG-10,440,tes-indo-sepuluh,tes-crb-sepuluh,Ini makna kesepuluh,tes-crb-sepuluh,"","",,,,Tema Debugging,427,Contoh -- kesepuluh,Contoh terjemahan sepuluh,""
+DBG-11,440,tes-indo-sebelas,tes-crb-sewelas,Ini makna kesebelas,tes-crb-sewelas,"","",,,,Tema Debugging,428,Contoh == kesebelas,Contoh terjemahan sebelas,""
+DBG-12,440,tes-indo-duabelas,tes-crb-rolas,Ini makna keduabelas,tes-crb-rolas,"","",,,,Tema Debugging,429,Contoh -- keduabelas,Contoh terjemahan duabelas,""
+K-01,15,badan,awak,badan,awak,"",Bentuk terkait `awaké` relation `derived`,,,,Tubuh dan kesehatan sehari-hari,50,-- wong kuen gedé,badan orang itu besar,belum_diperiksa
+K-03,15,bangun,tangi,bangun,tangi,"",Bentuk `tangi turu` relation kosong di CSV,,,,Tubuh dan kesehatan sehari-hari,158,esuk-esuk pisan bocah kuh uwis --,pagi-pagi sekali anak itu sudah bangun,belum_diperiksa
+K-04,15,batuk,watuk,batuk,watuk,"",Jangan tertukar dengan entri `batuk` bermakna dahi,,,,Tubuh dan kesehatan sehari-hari,340,ibu lagi --,ibu sedang batuk,belum_diperiksa
+K-05,15,berobat/diobati,oreb,diobati,oreb,"",Contoh `oreb` ditandai; lihat record `diobatken`,,,,Tubuh dan kesehatan sehari-hari,197,wong gering sobat,orang sakit suka diobati,perlu_cek_sumber
+K-07,15,bisul,wudun,bisul,wudun,"",Perlu verifikasi ragam/pemakaian dengan `odur`,,,,Tubuh dan kesehatan sehari-hari,92,-- Adi uwis gedé pisan,bisul Adi sudah besar sekali,belum_diperiksa
+K-08,15,cebok,céwok,cebok,céwok,"","",,,,Tubuh dan kesehatan sehari-hari,267,lamun tos ngising kudu --,kalau habis berak harus cebok,belum_diperiksa
+K-09,15,cuci muka,raup,cuci muka,raup,"","",,,,Tubuh dan kesehatan sehari-hari,119,"baka lagi gering aja adus, -- bae","kalau sedang sakit jangan mandi, cuci muka saja",belum_diperiksa
+K-10,15,demam,greses,panas dingin; demam,greses,"",Bentuk terkait `gresesan` bermakna sakit kencing,,,,Tubuh dan kesehatan sehari-hari,112,ari lagi gering awaké pating --,kalau sedang sakit badan rasanya panas dingin,belum_diperiksa
+K-11,15,gatal,gremet,gatal,gremet,"","",,,,Tubuh dan kesehatan sehari-hari,174,awaké --,badannya gatal,belum_diperiksa
+K-13,15,gigi,waos,gigi,waos,"",Contoh `waos` ditandai; verifikasi dengan `untu`,,,,Tubuh dan kesehatan sehari-hari,180,si Adi tugel,gigi si Adi patah,perlu_cek_sumber
+K-15,15,ibu jari,jempol,ibu jari;,jempol,"","",,,,Tubuh dan kesehatan sehari-hari,87,biasané -- sikil kang sering kesandung,biasanya jempol kaki yang sering tersandung,belum_diperiksa
+K-16,15,kaki,sikil,kaki,sikil,"","",,,,Tubuh dan kesehatan sehari-hari,276,-- Ahmad ningkeb tembelé ayam,kaki Ahmad menginjak kotoran ayam,belum_diperiksa
+K-17,15,kepala,endas,kepala,endas,"",Lihat Tabel C untuk record lengkap bentuk terkait,,,,Tubuh dan kesehatan sehari-hari,80,-- benjol,kepala benjol,belum_diperiksa
+K-20,15,lapar,kempong,lapar,kempong,"","",,,,Tubuh dan kesehatan sehari-hari,88,wereng isun --,perut saya lapar,belum_diperiksa
+K-21,15,lecet,lecet,lecet,lecet,"","",,,,Tubuh dan kesehatan sehari-hari,228,bocah sing tiba pit iku sampé -- sikilé,anak yang jatuh dari sepeda itu sampai lecet kakinya,belum_diperiksa
+K-22,15,lelah,pegel,lelah,pegel,"","",,,,Tubuh dan kesehatan sehari-hari,284,melaku baé --,berjalan saja lelah,belum_diperiksa
+K-23,15,lelah; tidak kuat lagi,mopo,"capal, lelah; tidak kuat lagi",mopo,"",Teks makna `capal` ditandai untuk pemeriksaan,,,,Tubuh dan kesehatan sehari-hari,319,Madi ndorong grobag sampé --,Madi mendorong gerobak sampai tidak kuat lagi tenaganya,perlu_cek_sumber
+K-24,15,lidah,ilat,lidah,ilat,"",Contoh `ilat` ditandai untuk pemeriksaan,,,,Tubuh dan kesehatan sehari-hari,43,godong -- buaya,daun lidah buaya,perlu_cek_sumber
+K-25,15,luka,babak,(bundas) terluka,babak,"","",,,,Tubuh dan kesehatan sehari-hari,44,Si Andi tiba dengkulé --,Si Andi jatuh dan lututnya luka,belum_diperiksa
+K-26,15,mandi,adus,mandi,adus,"",Berpotensi varian dengan `siram`,,,,Tubuh dan kesehatan sehari-hari,234,bocah cilik baka isuk beli gelem --,anak kecil kalau pagi tidak mau mandi,belum_diperiksa
+K-27,15,mandi,siram,mandi,siram,"",Berpotensi varian dengan `adus`,,,,Tubuh dan kesehatan sehari-hari,181,Pak Camat sampun -- lajeng dandos,Pak Camat sudah mandi terus bersalin pakaian,belum_diperiksa
+K-28,15,mata,mripat,mata,mripat,"",Berpotensi varian dengan `mata`,,,,Tubuh dan kesehatan sehari-hari,250,umpami sakit -- kedah cepeet dugi sing dokter,"kalau sakit mata, segera pergi ke dokter",belum_diperiksa
+K-30,15,mual,muwel,mual,muwel,"",Berpotensi varian dengan `mules`,,,,Tubuh dan kesehatan sehari-hari,108,wetengé --,perutnya mual,belum_diperiksa
+K-31,15,mual; mules,mules,mual; mules,mules,"",Polisemi/perlu verifikasi; bandingkan `muwel`,,,,Tubuh dan kesehatan sehari-hari,313,wetengé lagi --,perutnya sedang mual,belum_diperiksa
+K-32,15,mulut,cangkem,mulut,cangkem,"","",,,,Tubuh dan kesehatan sehari-hari,137,obaté dimanjing nang ning --,obatnya dimasukkan ke dalam mulut,belum_diperiksa
+K-33,15,perut,weteng,perut,weteng,"","",,,,Tubuh dan kesehatan sehari-hari,60,bocah cilik lara --,anak kecil sakit perut,belum_diperiksa
+K-35,15,punggung,gigir,bagian belakang badan,gigir,"",Contoh `gigir` ditandai untuk pemeriksaan,,,,Tubuh dan kesehatan sehari-hari,123,bagian belakang badannya == pada ireng kena awu,bagian belakang badannya hitam kena debu,perlu_cek_sumber
+K-36,15,pusing,bengel,pusing; pening,bengel,"",Berpotensi varian dengan `puyeng`,,,,Tubuh dan kesehatan sehari-hari,189,endasé --,kepalanya pusing,belum_diperiksa
+K-37,15,pusing,puyeng,pusing,puyeng,"",Berpotensi varian dengan `bengel`,,,,Tubuh dan kesehatan sehari-hari,245,endasé kerasaa --,kepalanya terasa pusing,belum_diperiksa
+K-39,15,sakit,lara,sakit,lara,"",Berpotensi varian dengan `sakit`,,,,Tubuh dan kesehatan sehari-hari,227,mimi lagi -- mata,ibu sedang sakit mata,belum_diperiksa
+K-40,15,sakit,sakit,sakit,sakit,"",Berpotensi varian dengan `lara`,,,,Tubuh dan kesehatan sehari-hari,101,aja udan-udanan engko -- endas,jangan hujan-hujanan nanti sakit kepala,belum_diperiksa
+K-41,15,sakit mata,cindil,sakit mata yang berbentuk benjolan kecil pada pelipis mata,cindil,"","",,,,Tubuh dan kesehatan sehari-hari,232,-- dibari karo obat mata,sakit mata diobati dengan obat mata,belum_diperiksa
+K-42,15,sehat,waras,sehat,waras,"","",,,,Tubuh dan kesehatan sehari-hari,125,uwis -- durung Adi?,sudah sehat belum Adi?,belum_diperiksa
+K-45,15,tangan,tangan,tangan,tangan,"",Berpotensi varian dengan `lengen`,,,,Tubuh dan kesehatan sehari-hari,314,-- Didi kena paku,tangan Didi kena paku,belum_diperiksa
+K-47,15,telinga,kuping,telinga,kuping,"","",,,,Tubuh dan kesehatan sehari-hari,330,-- gunane nganggo ngarongokaken,telinga gunanya untuk mendengar,belum_diperiksa
+K-48,15,tidur,turu,tidur,turu,"",Berpotensi varian dengan `bobo`,,,,Tubuh dan kesehatan sehari-hari,279,Ani wingi -- ning umahé Bibiné,Ani kemarin tidur di rumah bibinya,belum_diperiksa
+K-49,15,tidur,bobo,tidur,bobo,"",Berpotensi varian dengan `turu`,,,,Tubuh dan kesehatan sehari-hari,360,bapaé lagi --,bapaknya sedang tidur,belum_diperiksa
+K001,17,aku; saya,abdi,aku; saya,abdi,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",363,-- bade tindak ke pasar,saya akan pergi ke pasar,belum_diperiksa
+K002,17,aku; saya,isun,saya,isun,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",73,-- arep lunga ning Jakarta,saya akan pergi ke Jakarta,belum_diperiksa
+K003,17,akan,ajeng,akan; mau,ajeng,"",Ada record lain bermakna depan; hubungan antarrecord belum diverifikasi.,,,,"Kata ganti, kata tanya, dan kata fungsi",103,mbok Caswi -- pundi,Ibu Caswi mau ke mana,belum_diperiksa
+K004,17,akan,arep,akan,arep,"",`arepan` “depan”/“harap” dipindah ke C,,,,"Kata ganti, kata tanya, dan kata fungsi",68,sira -- mendi?,kamu mau ke mana?,belum_diperiksa
+K005,17,apa,apa,apa,apa,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",117,ora wani kenang --,mengapa tidak berani,belum_diperiksa
+K006,17,apa,kenang,apa,kenang,"",Contoh berfungsi “kenapa”; perlu verifikasi fungsi,,,,"Kata ganti, kata tanya, dan kata fungsi",215,== sira nangis,kenapa kamu menangis?,belum_diperiksa
+K007,17,atau,atawa,atau,atawa,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",96,umah kang kien -- kang kuen,rumahnya yang ini atau yang itu,belum_diperiksa
+K008,17,atau,utawa,atau :,utawa,"",Titik dua di raw tidak diubah,,,,"Kata ganti, kata tanya, dan kata fungsi",291,boro-boro nyangoni lawuan -- jaburan,"jangankan memberikan uang saku, atau kue",belum_diperiksa
+K009,17,bagaimana,kepriye,bagaimana,kepriye,"",Contoh tidak memuat lema/penanda; hapus koma tidak menyelesaikan masalah,,,,"Kata ganti, kata tanya, dan kata fungsi",328,"rasae sawise disuntik,",bagaimana rasanya setelah disuntik,perlu_cek_sumber
+K010,17,bagaimana,priben,bagaimana,priben,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",332,ari ngewajuh kuh -- sih rasané,kalau mempunyai istri lebih dari satu bagaimana sih rasanya,belum_diperiksa
+K011,17,belum,acan,belum,acan,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",327,abah insun -- sumping,ayah saya belum datang,belum_diperiksa
+K012,17,belum,durung,belum,durung,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",271,wis due laki durung?,sudah punya suami belum?,belum_diperiksa
+K013,17,bukan,dudu,bukan,dudu,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",40,"apa iki barangé, --?","apa ini barangnya, bukan?",belum_diperiksa
+K014,17,bukan,sanes,bukan,sanes,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",414,kula -- boten nampi,saya bukan tidak menerima,belum_diperiksa
+K015,17,dan,lan,dan,lan,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",98,isun pengén lunga Jakarta -- Medan,saya ingin pergi ke Jakarta dan Medan,belum_diperiksa
+K016,17,dari,sing,dari,sing,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",251,-- awit nyantok,dari mulai menyangkut,belum_diperiksa
+K017,17,dengan,karo,dengan,karo,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",14,"sekiki isuk, isun arep belanja -- mimi","besok pagi, saya akan belanja dengan ibu",belum_diperiksa
+K018,17,di,¹ning,di,¹ning,"",²ning “pada” tidak diikutkan; perlu verifikasi fungsi,,,,"Kata ganti, kata tanya, dan kata fungsi",412,-- kené nikmaté,di sini nikmatnya,belum_diperiksa
+K019,17,dia,deweke,dia,deweke,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",383,-- lagi mangan,dia sedang makan,belum_diperiksa
+K020,17,ini,iki,ini,iki,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",39,"wah Mas, bocah wadon -- masih dewekan","wah! Mas, anak perempuan ini masih sendirian",belum_diperiksa
+K021,17,itu,iku,itu,iku,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",199,sakané agama Islam ya -- sembahyang,tiangnya agama Islam yaitu salat,belum_diperiksa
+K022,17,jangan,aja,jangan,aja,"",`sra` perlu pemeriksaan sumber; jangan dikoreksi sendiri,,,,"Kata ganti, kata tanya, dan kata fungsi",74,sra -- lok nyabeti adi,kamu jangan suka memukuli adik,perlu_cek_sumber
+K023,17,jangan,ojo,jangan,ojo,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",11,-- dolanan nang duwur geni,jangan bermain di atas api,belum_diperiksa
+K024,17,kamu,¹sampéan,kamu,¹sampéan,"",²sampéan “kaki” dan `sampéane` dipisah ke C,,,,"Kata ganti, kata tanya, dan kata fungsi",395,-- mah boten terang,kamu sih tidak tahu,belum_diperiksa
+K025,17,kamu,ira,kamu,ira,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",335,-- arep mendi?,kamu akan ke mana,belum_diperiksa
+K026,17,kamu,sira,kamu,sira,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",45,-- arep mendi,kamu mau ke mana,belum_diperiksa
+K027,17,ke mana,mendi,ke mana,mendi,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",200,arep --,mau ke mana,belum_diperiksa
+K028,17,kita,kita,kita,kita,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",261,bangsa -- siji bangsa kang anduweni patriotisme,bangsa kita satu bangsa yang mempunyai patriotisme,belum_diperiksa
+K029,17,mana,pundi,mana,pundi,"",Dua record digabung; ID contoh dipertahankan,,,,"Kata ganti, kata tanya, dan kata fungsi",12,#1: sampéan badé pundi?; #2: kerjae teng --,#1: kamu mau ke mana?; #2: kerjanya di mana,belum_diperiksa
+K030,17,sedang,saweg,sedang,saweg,"",`nipun` perlu pemeriksaan sumber; jangan dikoreksi sendiri,,,,"Kata ganti, kata tanya, dan kata fungsi",122,Pak Lurah -- nipun,Pak Lurah sedang apa,perlu_cek_sumber
+K031,17,sedang,siweg,sedang,siweg,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",95,ibu -- masak ning dapur bapa -- baca koran ning plataran,ibu sedang masak di dapur bapak sedang membaca koran di halaman,belum_diperiksa
+K032,17,siapa,sapa,siapa,sapa,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",165,-- wongé sing ora gelem mangan,siapa orangnya yang tidak mau makan;,belum_diperiksa
+K033,17,siapa,sinten,siapa,sinten,"",Dua record digabung; ID contoh dipertahankan,,,,"Kata ganti, kata tanya, dan kata fungsi",90,#1: iku umahé --; #2: -- naminé,#1: itu rumahnya siapa; #2: siapa namanya,belum_diperiksa
+K034,17,sudah,sampun,sudah,sampun,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",99,lawuné -- telas,teman makannya sudah habis,belum_diperiksa
+K035,17,sudah,uwis,sudah :,uwis,"",Titik dua di raw tidak diubah,,,,"Kata ganti, kata tanya, dan kata fungsi",406,pagawéané -- paragat,pekerjaannya sudah selesai;,belum_diperiksa
+K036,17,tidak,beli,tidak,beli,"",Form raw `beli (= belih)` tidak diubah,,,,"Kata ganti, kata tanya, dan kata fungsi",175,mobil -- mangkat,mobil tidak jalan,belum_diperiksa
+K037,17,tidak,ora,tidak,ora,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",182,takon umahé Pak Haji -- ana sing weruh,tanya rumahnya Pak Haji tidak ada yang tahu,belum_diperiksa
+K038,17,ya,inggih,ya,inggih,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",184,-- mangga,"ya, silakan",belum_diperiksa
+K039,17,ya,iya,ya,iya,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",183,-- isun arep teka,"ya, saya mau datang",belum_diperiksa
+K040,17,yang,ingkang,yang,ingkang,"","",,,,"Kata ganti, kata tanya, dan kata fungsi",93,-- badé mangkat sinten?,yang akan berangkat siapa?,belum_diperiksa
+KHS-001,12,Adik,adi,adik,adi,"","",,,,Kekerabatan,131,jumlah -- nira ana loro,jumlah adikmu ada dua,belum_diperiksa
+KHS-002,12,Anak,anak,anak,anak,"","",,,,Kekerabatan,258,"kawin wis suwé tapi durung duwé --,","kawin sudah lama, tetapi belum punya anak",belum_diperiksa
+KHS-005,12,Ayah,romo,ayah,romo,"",Padanan Indonesia sama dengan lema lain; hubungan belum diverifikasi.,,,,Kekerabatan,386,kang Mas ditimbali --,kakak dipanggil ayah,belum_diperiksa
+KHS-006,12,Ayah; Kakek,abah,ayah; kakek,abah,"",Headword sama memiliki dua makna tercatat; hubungan makna belum diverifikasi. Pada makna kakek ada perbedaan keterangan tempat: `ning umah` vs `di rumah sakit`.,,,,Kekerabatan,76,-- Umar siweg lenggih teng ajenge griya; -- lagi gering ning umah,Pak Umar sedang duduk di depan rumah; kakek sedang sakit di rumah sakit,perlu_cek_sumber
+KHS-007,12,Bayi,bayi,bayi,bayi,"","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan.",,,,Kekerabatan,221,"ari péngén nyusu, nangis,","kalau bayi ingin menyusu, menangis",perlu_cek_sumber
+KHS-008,12,Bertemu,panggih,bertemu,panggih,"","",,,,Kekerabatan,408,sampun -- dereng?,sudah bertemu belum?,belum_diperiksa
+KHS-009,12,Bertemu,pendak,berjumpa,pendak,"",Kolom form berisi `pendak berjumpa`; perlu cek sumber.,,,,Kekerabatan,61,kula dereng -- sareng ipuné,saya belum berjumpa dengan ibunya,belum_diperiksa
+KHS-010,12,Cucu,putu,cucu,putu,"","",,,,Kekerabatan,38,pa Soma wis dué --,Pak Soma sudah mempunyai cucu,belum_diperiksa
+KHS-011,12,Guru,guru,guru; pengajar; pendidik,guru,"","",,,,Kekerabatan,153,-- isun ayu pisan,guru saya cantik sekali,belum_diperiksa
+KHS-012,12,Ibu,emak,ibu,emak,"",Padanan Indonesia sama; hubungan belum diverifikasi.,,,,Kekerabatan,249,-- sira lunga ning endih?,ibumu pergi ke mana?,belum_diperiksa
+KHS-013,12,Ibu,embok,ibu,embok,"",Padanan Indonesia sama; hubungan belum diverifikasi. Pasangan contoh turunan `emboke` perlu diperiksa.,,,,Kekerabatan,9,-- Siti miyong pasar,Ibu Siti pergi ke pasar,perlu_cek_sumber
+KHS-014,12,Ibu,ibu,ibu,ibu,"","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan.",,,,Kekerabatan,399,"sayang pisan ning isun,",ibu sayang sekali kepadaku,perlu_cek_sumber
+KHS-015,12,Ibu,mbok,ibu,mbok,"",Padanan Indonesia sama; hubungan belum diverifikasi.,,,,Kekerabatan,70,-- Sari dagang bubur,Ibu Sari berdagang bubur,belum_diperiksa
+KHS-017,12,Kakak,kakang,kakak,kakang,"","Lema/subjek tidak tampak pada contoh, muncul pada terjemahan.",,,,Kekerabatan,161,isun lagi ujian,kakak saya sedang ujian,perlu_cek_sumber
+KHS-018,12,Kakek,aba,kakek,aba,"",Padanan Indonesia sama dengan lema lain; hubungan belum diverifikasi.,,,,Kekerabatan,347,-- lagi gering ning umah sakit,kakek sedang sakit di rumah sakit,belum_diperiksa
+KHS-019,12,Kakek,babah,kakek,babah,"","Padanan Indonesia sama; hubungan belum diverifikasi. Lema/subjek tidak tampak pada contoh, muncul pada terjemahan.",,,,Kekerabatan,236,isun lagi ning mesjid,kakek saya sedang di mesjid,perlu_cek_sumber
+KHS-020,12,Kakek; Nenek,embah,kakek; nenek,embah,"",Makna mencakup kakek; nenek. Contoh tidak memuat subjek; perlu cek sumber.,,,,Kekerabatan,115,wis tua,kakek sudah tua,perlu_cek_sumber
+KHS-021,12,Keponakan,keponakan,keponakan,keponakan,"","Dua record makna sama, contoh berbeda; tidak dihitung sebagai dua lema unik.",,,,Kekerabatan,397,== kula masih alit; == isun dina iki kawin,keponakan saya masih kecil; keponakan saya hari ini menikah,belum_diperiksa
+KHS-022,12,Laki-laki,lanang,laki-laki,lanang,"","",,,,Kekerabatan,306,anak -- kakang isun arep disunati,anak laki-laki kakak saya akan dikhitan,belum_diperiksa
+KHS-024,12,Membantu,bantu,bantu,bantu,"","",,,,Kekerabatan,107,"aja dolanan baé, -- mimi ning pawon,","jangan main saja, bantu ibu di dapur;",belum_diperiksa
+KHS-026,12,Mengajak,ngejak,mengajak,ngejak,"","",,,,Kekerabatan,1,si Badri teka -- mancing,Badri datang mengajak mengail,belum_diperiksa
+KHS-028,12,Murid,murid,murid; siswa,murid,"","",,,,Kekerabatan,203,Ani -- kelas telu,Ani murid kelas tiga,belum_diperiksa
+KHS-030,12,Orang,wong,orang,wong,"","",,,,Kekerabatan,196,-- tua sopo kang mulih,orang tua siapa yang pulang,belum_diperiksa
+KHS-031,12,Paman,mamang,paman,mamang,"","",,,,Kekerabatan,239,-- nembé teka sing Bali,Paman baru datang dari Bali,belum_diperiksa
+KHS-032,12,Perempuan,wadon,perempuan,wadon,"","",,,,Kekerabatan,33,akeh wong -- ning pasar,banyak orang perempuan di pasar,belum_diperiksa
+KHS-033,12,Saudara,saderek,saudara,saderek,"","",,,,Kekerabatan,385,Si Inu -- isun,si Inu saudara saya,belum_diperiksa
+KHS-034,12,Saudara,sanak,saudara,sanak,"",Padanan Indonesia sama; hubungan belum diverifikasi.,,,,Kekerabatan,257,simbah -- eyang kakang,nenek saudaranya kakek,belum_diperiksa
+KHS-035,12,Suami,laki,suami,laki,"","",,,,Kekerabatan,67,isun pengen due -- wong Bandung,saya ingin mempunyai suami orang Bandung,belum_diperiksa
+KHS-036,12,Teman,batur,teman; kawan,batur,"","",,,,Kekerabatan,240,"ning kéné akéh -,",di sini banyak teman;,belum_diperiksa
+KHS-037,12,Teman,sahabat,teman,sahabat,"",Padanan Indonesia sama; hubungan belum diverifikasi.,,,,Kekerabatan,366,Si Amir -- Si Badu,si Amir teman si Badu,belum_diperiksa
+KHS-038,12,Tetangga,tangga,tetangga,tangga,"","",,,,Kekerabatan,126,wis ngomong-ngomong ning --,sudah bicara-bicara dengan tetangga,belum_diperiksa
+KHS-039,12,Wanita,estri,wanita,estri,"",Ada record derived `estri` bermakna “dijadikan istri”.,,,,Kekerabatan,225,bocah -- aja genjen,anak wanita jangan genit;,belum_diperiksa
+KTS-001,13,ambil,candak,ambil,candak,"","",,,,Kegiatan dan tindakan sehari-hari,214,-- mawon barangé,ambil saja barangnya,belum_diperiksa
+KTS-002,13,ambil,ceg,ambil,ceg,"","",,,,Kegiatan dan tindakan sehari-hari,281,-- jukut duit iki,ambil uang ini,belum_diperiksa
+KTS-005,13,ambil,galap,ambil,galap,"","",,,,Kegiatan dan tindakan sehari-hari,6,bukue arep ==,bukunya akan diambil,belum_diperiksa
+KTS-009,13,bangun,tangi,bangun,tangi,"","",,,,Kegiatan dan tindakan sehari-hari,286,esuk-esuk pisan bocah kuh uwis --,pagi-pagi sekali anak itu sudah bangun,belum_diperiksa
+KTS-010,13,bantu,bantu,bantu,bantu,"","",,,,Kegiatan dan tindakan sehari-hari,288,"aja dolanan baé, -- mimi ning pawon","jangan main saja, bantu ibu di dapur",belum_diperiksa
+KTS-011,13,bantu,rewangi,ikut membantu,rewangi,"",Perlu verifikasi perbedaan pemakaian dengan bantu/tulung,,,,Kegiatan dan tindakan sehari-hari,376,gara-gara ira -- dadiné ketumplek,"gara-gara kamu ikut membantu, jadinya tumpah",belum_diperiksa
+KTS-012,13,bantu,tulung,tolong,tulung,"",Perlu verifikasi perbedaan pemakaian dengan bantu/rewangi,,,,Kegiatan dan tindakan sehari-hari,23,Ahmad jaluk -- ning Maman,Ahmad minta tolong kepada Maman,belum_diperiksa
+KTS-013,13,bayar,bayar,bayar,bayar,"","",,,,Kegiatan dan tindakan sehari-hari,334,isun -- utang ning warung,saya membayar utang ke warung,belum_diperiksa
+KTS-015,13,bawa,geweng,dibawa-bawa,geweng,"","",,,,Kegiatan dan tindakan sehari-hari,29,adiné == Dadang,adiknya dibawa-bawa Dadang,belum_diperiksa
+KTS-016,13,belajar,sinao,belajar,sinao,"","",,,,Kegiatan dan tindakan sehari-hari,173,kudu -- sing sregep,harus belajar yang rajin,belum_diperiksa
+KTS-018,13,beli,tuku,beli; membeli,tuku,"",Perlu verifikasi perbedaan pemakaian dengan tumbas,,,,Kegiatan dan tindakan sehari-hari,341,wingi Ahmad == sepatu,kemarin Ahmad membeli sepatu,belum_diperiksa
+KTS-019,13,beli,tumbas,beli,tumbas,"",Perlu verifikasi perbedaan pemakaian dengan tuku,,,,Kegiatan dan tindakan sehari-hari,275,-- uwos,beli beras,belum_diperiksa
+KTS-020,13,berdiri,adeg,berdiri,adeg,"","",,,,Kegiatan dan tindakan sehari-hari,260,saka iku -- pancer,tiang itu berdiri tegak,belum_diperiksa
+KTS-023,13,beri,ngupai,memberikan,ngupai,"","",,,,Kegiatan dan tindakan sehari-hari,171,Si Dedi == isun jaburan,si Dedi memberikan saya makanan,belum_diperiksa
+KTS-024,13,berjalan,gramang,berjalan pelan-pelan,gramang,"","",,,,Kegiatan dan tindakan sehari-hari,252,seku semut paling -- ning tembok,semut berjalan pelan-pelan di tembok,belum_diperiksa
+KTS-026,13,main judi,maen,main judi,maen,"",Konsep spesifik main judi,,,,Kegiatan dan tindakan sehari-hari,168,anak pertamané tukang --,anak sulungnya tukang main judi,belum_diperiksa
+KTS-027,13,sulap,sulap,sulap,sulap,"","",,,,Kegiatan dan tindakan sehari-hari,2,ning pasar ana uwong main --,di pasar ada orang main sulap,belum_diperiksa
+KTS-029,13,membersihkan lantai,pel,membersihkan lantai,pel,"","",,,,Kegiatan dan tindakan sehari-hari,72,ubiné durung di --,ubinnya belum dipel,belum_diperiksa
+KTS-031,13,cium,ambung,cium,ambung,"","",,,,Kegiatan dan tindakan sehari-hari,362,teka-teka njaluk --,datang-datang minta cium,belum_diperiksa
+KTS-033,13,datang,datang,datang,datang,"","",,,,Kegiatan dan tindakan sehari-hari,378,sampun -- saking pundi?,sudah datang dari mana?,belum_diperiksa
+KTS-034,13,datang,dugi,datang,dugi,"",Perlu verifikasi perbedaan pemakaian dengan datang/rawuh,,,,Kegiatan dan tindakan sehari-hari,354,-- saking pundi,datang darimana,belum_diperiksa
+KTS-035,13,datang,rawuh,datang,rawuh,"",Perlu verifikasi perbedaan pemakaian dengan datang/dugi,,,,Kegiatan dan tindakan sehari-hari,81,Bu Guru sampun rawuh,Bu Guru sudah datang,belum_diperiksa
+KTS-036,13,duduk,jagong,duduk,jagong,"","",,,,Kegiatan dan tindakan sehari-hari,392,isun --,saya duduk,belum_diperiksa
+KTS-038,13,duduk,sila,sila,sila,"","",,,,Kegiatan dan tindakan sehari-hari,105,Pak Haji lagi -- ning mesjid,Pak Haji sedang sila di mesjid,belum_diperiksa
+KTS-040,13,gendong,emban-emban,gendong-gendong,emban-emban,"","",,,,Kegiatan dan tindakan sehari-hari,282,Andri lagi == adiné,Andri sedang gendong-gendong adiknya,belum_diperiksa
+KTS-041,13,jual,adol,jual,adol,"",Perlu verifikasi perbedaan pemakaian dengan dagang/sade,,,,Kegiatan dan tindakan sehari-hari,312,pasar geneh -- wong -- tuku,pasar tempat orang berjual beli,belum_diperiksa
+KTS-042,13,jual,dagang,jual,dagang,"",Perlu verifikasi perbedaan pemakaian dengan adol/sade,,,,Kegiatan dan tindakan sehari-hari,59,sekien -- janganan ora payu-payu,sekarang jual sayuran tidak laku-laku,belum_diperiksa
+KTS-043,13,jual,sade,jual,sade,"",Perlu verifikasi perbedaan pemakaian dengan adol/dagang,,,,Kegiatan dan tindakan sehari-hari,407,griane sampun di --,rumahnya sudah dijual,belum_diperiksa
+KTS-044,13,keluar,etok,keluar,etok,"",target_contoh_belum_dipastikan; contoh memuat bentuk dietokake,,,,Kegiatan dan tindakan sehari-hari,135,dietokake dikeluarkan : bocah sing nakal == seng sekolah,anak yang nakal dikeluarkan dari sekolah,perlu_cek_sumber
+KTS-046,13,keluar,metu,keluar,metu,"",Perlu verifikasi perbedaan pemakaian dengan etok/jonggol,,,,Kegiatan dan tindakan sehari-hari,113,beli -- mobil abang iku,tidak keluar-keluar mobil merah itu,belum_diperiksa
+KTS-048,13,makan,dahar,makan,¹dahar,"",Dua record dahar; belum ditetapkan polisemi,,,,Kegiatan dan tindakan sehari-hari,3,wingi -- teng restoran sareng rencang-rencang,kemarin makan di restoran bersama teman-teman,belum_diperiksa
+KTS-049,13,makan (halus),dahar,(halus) makan,²dahar,"",Dua record dahar; contoh punapa? dipertahankan; belum ditetapkan polisemi,,,,Kegiatan dan tindakan sehari-hari,254,punapa?,makannya dengan apa?,perlu_cek_sumber
+KTS-050,13,makan,tuwang,makan,tuwang,"",Perlu verifikasi perbedaan pemakaian dengan badog/dahar,,,,Kegiatan dan tindakan sehari-hari,277,sampun -- dereng Pa?,sudah makan belum Pak?,belum_diperiksa
+KTS-051,13,mandi,adus,mandi,adus,"",Perlu verifikasi perbedaan pemakaian dengan siram,,,,Kegiatan dan tindakan sehari-hari,191,bocah cilik baka isuk beli gelem --,anak kecil kalau pagi tidak mau mandi,belum_diperiksa
+KTS-052,13,mandi,siram,mandi,siram,"",Perlu verifikasi perbedaan pemakaian dengan adus,,,,Kegiatan dan tindakan sehari-hari,62,Pak Camat sampun -- lajeng dandos,Pak Camat sudah mandi terus bersalin pakaian,belum_diperiksa
+KTS-053,13,masak,godog,masak; rebus,godog,"","",,,,Kegiatan dan tindakan sehari-hari,121,mimi lagi -- campu,ibu sedang merebus singkong,belum_diperiksa
+KTS-054,13,masuk,manjing,masuk,manjing,"","",,,,Kegiatan dan tindakan sehari-hari,244,aja dingin --,jangan dulu masuk,belum_diperiksa
+KTS-055,13,memeluk,sikep,memeluk dengan erat,sikep,"","",,,,Kegiatan dan tindakan sehari-hari,311,Bu guru -- anaké,Bu Guru memeluk anaknya,belum_diperiksa
+KTS-056,13,mencari,getan,cari,getan,"",Perlu verifikasi perbedaan pemakaian dengan golet/ilari/ruru,,,,Kegiatan dan tindakan sehari-hari,69,iwan == bapané,iwan dicari bapaknya,belum_diperiksa
+KTS-059,13,mencari,ruru,cari,ruru,"",Perlu verifikasi perbedaan pemakaian dengan getan/golet/ilari,,,,Kegiatan dan tindakan sehari-hari,22,anake lagi -- kayu,anaknya sedang cari kayu,belum_diperiksa
+KTS-061,13,mencuci,mesusi,mencuci beras,mesusi,"","",,,,Kegiatan dan tindakan sehari-hari,145,Minah lagi -- ning sumur,Minah sedang mencuci beras di sumur,belum_diperiksa
+KTS-062,13,mencuci,raup,cuci muka,raup,"","",,,,Kegiatan dan tindakan sehari-hari,233,"baka lagi gering aja adus, -- bae","kalau sedang sakit jangan mandi, cuci muka saja",belum_diperiksa
+KTS-063,13,menyimpan,siden,simpan,siden,"",Perlu verifikasi perbedaan pemakaian dengan taroh/tunda,,,,Kegiatan dan tindakan sehari-hari,159,segaé aja di -- baé engkoe mambu,nasinya jangan disimpan saja nanti bau,belum_diperiksa
+KTS-064,13,menyimpan,taroh,simpan,taroh,"",Perlu verifikasi perbedaan pemakaian dengan siden/tunda,,,,Kegiatan dan tindakan sehari-hari,294,-- gelasé sing duwur meja,simpan gelasnya di atas meja,belum_diperiksa
+KTS-065,13,menyimpan,tunda,simpan,tunda,"",Perlu verifikasi perbedaan pemakaian dengan siden/taroh,,,,Kegiatan dan tindakan sehari-hari,163,bukue -- baé ning kana,bukunya simpan saja di sana,belum_diperiksa
+KTS-067,13,menyiram,econg,dikasih air,econg,"","",,,,Kegiatan dan tindakan sehari-hari,325,kopine wis --,kopinya sudah dikasih air,belum_diperiksa
+KTS-069,13,naik,mentas,naik,mentas,"",Perlu verifikasi perbedaan pemakaian dengan munggah/tumpak/tunggang,,,,Kegiatan dan tindakan sehari-hari,246,bocah iku -- sing balong,anak itu naik dari kolam,belum_diperiksa
+KTS-070,13,naik,munggah,naik,munggah,"",Perlu verifikasi perbedaan pemakaian dengan mentas/tumpak/tunggang,,,,Kegiatan dan tindakan sehari-hari,316,Tuti -- ning kelas loro,Tuti naik ke kelas dua,belum_diperiksa
+KTS-071,13,naik,tumpak,naik,tumpak,"",Perlu verifikasi perbedaan pemakaian dengan mentas/munggah/tunggang,,,,Kegiatan dan tindakan sehari-hari,157,Ahmad -- jaran,Ahmad naik kuda,belum_diperiksa
+KTS-072,13,naik,tunggang,naik,tunggang,"",Perlu verifikasi perbedaan pemakaian dengan mentas/munggah/tumpak,,,,Kegiatan dan tindakan sehari-hari,262,Adi wingi -- jaran,Adi kemarin naik kuda,belum_diperiksa
+KTS-073,13,pergi,kesah,pergi,kesah,"",Perlu verifikasi perbedaan pemakaian dengan mangkat/tinda,,,,Kegiatan dan tindakan sehari-hari,331,ibu -- teng pasar,ibu pergi ke pasar,belum_diperiksa
+KTS-074,13,pergi,mangkat,pergi,mangkat,"",Perlu verifikasi perbedaan pemakaian dengan kesah/tinda,,,,Kegiatan dan tindakan sehari-hari,42,Mas Krebet -- tanpa batur,Mas Krebet pergi tanpa teman,belum_diperiksa
+KTS-075,13,pergi,tinda,pergi,tinda,"",Perlu verifikasi perbedaan pemakaian dengan kesah/mangkat,,,,Kegiatan dan tindakan sehari-hari,339,ajeng -- pundi?,mau pergi ke mana?,belum_diperiksa
+KTS-076,13,pukul,bandem,pukul,bandem,"",Perlu verifikasi perbedaan pemakaian dengan cecer/gutuk/kemplang/pentung/tabok,,,,Kegiatan dan tindakan sehari-hari,102,tak -- maning sira,saya pukul lagi kamu,belum_diperiksa
+KTS-079,13,pukul,kemplang,dipukul,kemplang,"",Perlu verifikasi perbedaan pemakaian,,,,Kegiatan dan tindakan sehari-hari,193,hukumané maling --,hukuman pencuri itu dipukul,belum_diperiksa
+KTS-083,13,pulang,wangsul,pulang,wangsul,"",Perlu verifikasi perbedaan pemakaian dengan balik,,,,Kegiatan dan tindakan sehari-hari,188,sampun -- dereng ibu Ani?,sudah pulang belum ibu Ani?,belum_diperiksa
+KTS-084,13,tidur,bobo,tidur,bobo,"",Perlu verifikasi perbedaan pemakaian dengan motor/turon/turu,,,,Kegiatan dan tindakan sehari-hari,34,bapaé lagi --,bapaknya sedang tidur,belum_diperiksa
+KTS-085,13,tidur,motor,tidur,motor,"",Perlu verifikasi perbedaan pemakaian; berpotensi homonim,,,,Kegiatan dan tindakan sehari-hari,230,aja -- baé baka pengén oli rejeki,jangan tidur saja kalau ingin mendapat rejeki,belum_diperiksa
+KTS-087,13,tidur,turu,tidur,turu,"",Perlu verifikasi perbedaan pemakaian dengan bobo/motor/turon,,,,Kegiatan dan tindakan sehari-hari,270,Ani wingi -- ning umahé Bibiné,Ani kemarin tidur di rumah bibinya,belum_diperiksa
+KTS-088,13,turun,esor,turun,esor,"",target_contoh_belum_dipastikan; contoh memuat dilerokaken,,,,Kegiatan dan tindakan sehari-hari,207,dilerokaken diturunkan : == baé bokat tiba,diturunkan saja barangkali jatuh,perlu_cek_sumber
+KTS-089,13,turun,tumuru,turun,tumuru,"",Perlu verifikasi perbedaan pemakaian dengan esor,,,,Kegiatan dan tindakan sehari-hari,154,-- seko gunung duwur,turun dari gunung yang tinggi,belum_diperiksa
+KTS-090,13,tani,tani,tani,tani,"","Makna sumber “tani” belum secara eksplisit berupa tindakan; contoh memuat aktivitas mencangkul, bukan makna lema",,,,Kegiatan dan tindakan sehari-hari,37,Pak -- lagi nyangkul ning sawahe,Pak Tani sedang mencangkul sawahnya,belum_diperiksa
+KTS-091,13,ajar,ajar,ajar,ajar,"",Makna sumber “ajar” belum jelas sebagai tindakan; contoh menjurus ke frasa “kurang ajar”,,,,Kegiatan dan tindakan sehari-hari,204,kurang -- Cung!,kurang ajar Nak!,belum_diperiksa
+KTS-092,13,angsuran,cicil,angsuran,cicil,"","Makna sumber “angsuran” nominal, bukan verba; contoh memuat frasa diangsur",,,,Kegiatan dan tindakan sehari-hari,24,bapa tuku motor bayaré di --,"bapak membeli motor, membayarnya diangsur",belum_diperiksa
+KTS-093,13,langkah,jangkah,langkah,jangkah,"","Makna sumber “langkah” nominal, bukan tindakan",,,,Kegiatan dan tindakan sehari-hari,401,baka mlaku -- ning arep,kalau jalan langkahnya pasti ke depan,belum_diperiksa
+KTS-094,13,bola,bal,bola,bal,"",Usulan tema: Benda/olahraga/permainan,,,,Kegiatan dan tindakan sehari-hari,243,ayu ndeleng -- poli,mari melihat bola voli,belum_diperiksa
+KTS-095,13,perluk besar untuk mengukus nasi,dangdang,perluk besar untuk mengukus nasi,dangdang,"",Usulan tema: Peralatan dapur/benda,,,,Kegiatan dan tindakan sehari-hari,213,mbahé arep tuku --,kakeknya akan membeli dandang,belum_diperiksa
+KTS-096,13,tungku,tungku,tungku,tungku,"",Usulan tema: Peralatan dapur/benda,,,,Kegiatan dan tindakan sehari-hari,304,"Ibu lagi masak sega, masak sega nganggo --","ibu sedang memasak nasi, memasak nasi memakai tungku",belum_diperiksa
+KTS-097,13,bersih,resik,bersih,resik,"","Usulan tema: Keadaan/sifat/kota bersih, bukan tindakan",,,,Kegiatan dan tindakan sehari-hari,142,Tasikmalaya dijuluki kota --,Tasikmalaya dijuluki kota bersih,belum_diperiksa
+MMM-001,18,air,banyu,air,banyu,"",Air; minuman/bahan.,,,,"Makanan, minuman, dan memasak",293,"-- kanggo nginum sing bersih,",air untuk minum yang bersih;,belum_diperiksa
+MMM-002,18,alat makan,ajang,piring tempat makan,ajang,"",Alat makan.,,,,"Makanan, minuman, dan memasak",238,sira arep mangan wis njukut -- durung?,kamu mau makan sudah mengambil piring belum?,belum_diperiksa
+MMM-003,18,alat masak,alu,alu (alat untuk menumbuk padi),alu,"",Alat masak/pengolah padi.,,,,"Makanan, minuman, dan memasak",172,nutu pari kudu karo --,menumbuk padi harus dengan alu,belum_diperiksa
+MMM-004,18,alat mengambil air,timba,timba,timba,"","Perlu periksa klasifikasi benda/tindakan; makna CSV hanya `timba`, contoh memakai `menimba`.",,,,"Makanan, minuman, dan memasak",202,mama lagi -- banyu,bapak sedang menimba air,perlu_cek_sumber
+MMM-005,18,bahan,asem,asam,asem,"",Bahan/rasa asam.,,,,"Makanan, minuman, dan memasak",201,-- rasé kecut,asam rasanya masam,belum_diperiksa
+MMM-006,18,bahan,bawang,bawang,bawang,"",Bahan.,,,,"Makanan, minuman, dan memasak",65,"Pak Mardi nandur -- abang,",Pak Mardi menanam bawang merah;,belum_diperiksa
+MMM-007,18,bahan,beras,beras,beras,"",Bahan pokok.,,,,"Makanan, minuman, dan memasak",368,Indramayu iku kutha --,Indramayu itu kota beras,belum_diperiksa
+MMM-008,18,bahan,gabah,padi,gabah,"",Bahan.,,,,"Makanan, minuman, dan memasak",179,wong tani ngepe --,orang tani menjemur padi,belum_diperiksa
+MMM-009,18,bahan,klapa,kelapa,klapa,"",Bahan/buah.,,,,"Makanan, minuman, dan memasak",309,wiwitan -- kuen tuwoé gembel pisan,pohon kelapa itu buahnya lebat sekali,belum_diperiksa
+MMM-011,18,bahan,tepung,tepung,tepung,"",Bahan.,,,,"Makanan, minuman, dan memasak",394,iki -- enggo apa,ini tepung untuk apa,belum_diperiksa
+MMM-012,18,bahan,trasi,terasi,trasi,"",Bahan.,,,,"Makanan, minuman, dan memasak",299,ibu tuku --,ibu membeli terasi,belum_diperiksa
+MMM-014,18,buah,kates,pepaya,kates,"",Buah.,,,,"Makanan, minuman, dan memasak",195,"wiwitan -- ning arep umah, manis pisan","pohon pepaya yang di depan rumah, manis sekali",belum_diperiksa
+MMM-015,18,buah,pelem,mangga,pelem,"",Buah.,,,,"Makanan, minuman, dan memasak",116,ana kang turu ning esore -- atawa ning esore blimbing,ada yang tidur di bawah pohon mangga atau di bawah pohon belimbing,belum_diperiksa
+MMM-016,18,cabai,rawit,cabe,rawit,"",Cabai/bahan.,,,,"Makanan, minuman, dan memasak",84,basoné aja enggo --,basonya jangan pakai cabe,belum_diperiksa
+MMM-017,18,dandang,dangdang,perluk besar untuk mengukus nasi,dangdang,"",Alat masak/dandang.,,,,"Makanan, minuman, dan memasak",111,mbahé arep tuku --,kakeknya akan membeli dandang,belum_diperiksa
+MMM-019,18,ikan,grame,ikan gurame,grame,"",Ikan.,,,,"Makanan, minuman, dan memasak",370,iwak -- enak rasané,ikan gurame enak rasanya,belum_diperiksa
+MMM-020,18,ikan,iwak,ikan,iwak,"",Perlu periksa teks contoh/terjemahan `lawu -- ayam`; jangan diperbaiki.,,,,"Makanan, minuman, dan memasak",369,"mangané lawu -- ayam,",makannya dengan ikan ayam,perlu_cek_sumber
+MMM-021,18,ikan,petek,petek,petek,"",Form di CSV `petek petek`; perlu periksa.,,,,"Makanan, minuman, dan memasak",361,mangane bari iwak --,makannya dengan ikan petek,perlu_cek_sumber
+MMM-022,18,ikan,teri,teri,teri,"",Ikan.,,,,"Makanan, minuman, dan memasak",155,isun doyan iwak --,saya suka makan ikan teri,belum_diperiksa
+MMM-023,18,lauk,lawuh,lauk-pauk,lawuh,"",Lauk.,,,,"Makanan, minuman, dan memasak",141,dina kien -- iwak ayam,hari ini lauknya daging ayam,belum_diperiksa
+MMM-024,18,makan,dahar,makan,¹dahar,"","Record terpisah dari ²dahar; untuk hitungan unik, dahar = 1.",,,,"Makanan, minuman, dan memasak",58,wingi -- teng restoran sareng rencang-rencang,kemarin makan di restoran bersama teman-teman,belum_diperiksa
+MMM-025,18,makan,dahar,(halus) makan,²dahar,"",Record terpisah dari ¹dahar; contoh tidak dipindahkan. Contoh `punapa?` dan terjemahan asli; perlu cek sumber; jangan dilengkapi dengan tebakan.,,,,"Makanan, minuman, dan memasak",56,punapa?,makannya dengan apa?,perlu_cek_sumber
+MMM-026,18,makanan,kupat,ketupat,kupat,"",Makanan.,,,,"Makanan, minuman, dan memasak",26,baka raya wong-wong umumé pada gawé --,kalau hari raya (lebaran) orang-orang pada umumnya membuat ketupat,belum_diperiksa
+MMM-027,18,makanan,tumpeng,tumpeng,tumpeng,"",Makanan.,,,,"Makanan, minuman, dan memasak",323,Ani lagi gawe sega --,Ani sedang membuat nasi tumpeng,belum_diperiksa
+MMM-028,18,makanan pokok,sega,nasi,sega,"",Makanan pokok/nasi.,,,,"Makanan, minuman, dan memasak",308,Ahmad tuku -- ning warung,Ahmad membeli nasi di warung,belum_diperiksa
+MMM-030,18,makanan pokok,uduk,sega - é nasi uduk :,uduk,"",Teks asli tidak konsisten; simpan apa adanya. Pertahankan meaning dan contoh; jangan menyusun ulang fragmen.,,,,"Makanan, minuman, dan memasak",64,== enak beli !,nasi uduknya enak tidak!,perlu_cek_sumber
+MMM-031,18,mencuci beras,mesusi,mencuci beras,mesusi,"",Tindakan mencuci beras.,,,,"Makanan, minuman, dan memasak",310,Minah lagi -- ning sumur,Minah sedang mencuci beras di sumur,belum_diperiksa
+MMM-033,18,merebus,godog,masak; rebus,godog,"",Tindakan memasak/merebus.,,,,"Makanan, minuman, dan memasak",337,mimi lagi -- campu,ibu sedang merebus singkong,belum_diperiksa
+MMM-034,18,minuman,bandrék,bandrek,bandrék,"",Minuman.,,,,"Makanan, minuman, dan memasak",132,"Ina lagi nginum wédang -,",Ina sedang minum bandrek;,belum_diperiksa
+MMM-036,18,minuman,limun,limun,limun,"",Minuman.,,,,"Makanan, minuman, dan memasak",86,-- iku minuman sing enak,limun itu minuman yang enak,belum_diperiksa
+MMM-037,18,minuman,susu,susu,susu,"",Minuman/bahan.,,,,"Makanan, minuman, dan memasak",120,bayiné nangis baé péngén minum --,bayinya menangis saja ingin minum susu,belum_diperiksa
+MMM-039,18,minum,wedang,minum,wedang,"",Record makna `minum`; contoh tidak dipindahkan ke record `minuman`.,,,,"Makanan, minuman, dan memasak",210,bapa lagi ==,bapak sedang minum,belum_diperiksa
+MMM-040,18,pisau,lading,pisau,lading,"",Alat masak/pisau.,,,,"Makanan, minuman, dan memasak",231,landep pisan -- pavon iku,tajam sekali pisau dapur itu,belum_diperiksa
+MMM-042,18,sayur,bayem,bayam,bayem,"",Contoh Cirebon tidak memuat lema `bayem`; simpan teks asli.,,,,"Makanan, minuman, dan memasak",338,"akéh pitaminé,",bayam banyak vitaminnya,perlu_cek_sumber
+MMM-043,18,sayur,encung,1 sayuran; 2 terong,encung,"",Penomoran makna dipertahankan dari sumber; tidak menentukan makna utama.,,,,"Makanan, minuman, dan memasak",48,Jendol kedoyanané --,Jendol kesukaannya terong,perlu_cek_sumber
+MMM-044,18,sayur,ketewel,nangka muda,ketewel,"",Bahan sayur.,,,,"Makanan, minuman, dan memasak",342,-- enake kanggo digawé jangan,nangka muda enak dibuat sayur,belum_diperiksa
+MMM-045,18,sayur,sayur,sayur,sayur,"",Sayur.,,,,"Makanan, minuman, dan memasak",303,mangane kudu akèh --,makannya harus banyak sayur,belum_diperiksa
+MMM-046,18,seafood,cumi-cumi,cumi-cumi,cumi-cumi,"",Contoh Cirebon tidak memuat lema `cumi-cumi`; simpan teks asli.,,,,"Makanan, minuman, dan memasak",94,urip ning laut,cumi-cumi hidup di laut,perlu_cek_sumber
+MMM-047,18,seafood,udang,udang,udang,"",Seafood.,,,,"Makanan, minuman, dan memasak",367,arep tuku -- ning pasar,mau membeli udang di pasar,belum_diperiksa
+MMM-049,18,wadah makanan,bakul,tempat nasi,¹bakul,"",Wadah makanan. lema_cirebon = bakul; headword_asal = ¹bakul; jangan memasukkan ²bakul.,,,,"Makanan, minuman, dan memasak",19,"-- iku digawé kaya piring,",bakul itu dibuat seperti piring;,belum_diperiksa
+RBS-001,14,alu,alu,alu (alat untuk menumbuk padi),alu,"","",,,,Rumah dan benda sehari-hari,404,nutu pari kudu karo --,menumbuk padi harus dengan alu,belum_diperiksa
+RBS-002,14,bak,bak,bak,¹bak,"",Headword bernomor; ²bak tidak disertakan.,,,,Rumah dan benda sehari-hari,356,Ang Mul arep adus ning --,Kak Mul mau mandi di bak,belum_diperiksa
+RBS-003,14,bangku,bangku,bangku,bangku,"","",,,,Rumah dan benda sehari-hari,322,-- iki kemot wong loro,bangku ini muat dua orang,belum_diperiksa
+RBS-004,14,bantal,bantal,bantal,bantal,"","",,,,Rumah dan benda sehari-hari,28,baka turu kudu nganggo --,kalau tidur harus memakai bantal,belum_diperiksa
+RBS-005,14,ban,ban,ban,ban,"","",,,,Rumah dan benda sehari-hari,358,ning Bogor ana pabrik --,di Bogor ada pabrik ban,belum_diperiksa
+RBS-006,14,cawan tempat cuci tangan,kobok,cawan tempat cuci tangan,kobok,"","",,,,Rumah dan benda sehari-hari,235,baka arep mangan wis diingin ning --,kalua mai makan harus mencuci tangan dulu di cawan,belum_diperiksa
+RBS-007,14,cermin,cermin,kaca untuk bersolek; cermin,cermin,"","",,,,Rumah dan benda sehari-hari,345,dandané ning arep --,bersoleknya di muka cermin,belum_diperiksa
+RBS-009,14,dinding,tembok,dinding,tembok,"","",,,,Rumah dan benda sehari-hari,46,gambar ana ning -- umah,gambarnya ada di dinding rumah,belum_diperiksa
+RBS-010,14,dipan,dipan,tempat tidur; dipan,dipan,"","",,,,Rumah dan benda sehari-hari,167,lagi gawé--,sedang membuat dipan,belum_diperiksa
+RBS-011,14,dipan/tempat,baké,dipan; tempat,baké,"",Makna dan hubungan dengan balé-balé belum diverifikasi; bentuk terkait balé-balé tidak disertakan dalam CSV ini.,,,,Rumah dan benda sehari-hari,226,"kita duwé -- kemot wong telu,",dipan saya muat tiga orang;,belum_diperiksa
+RBS-012,14,ember,ember,alat untuk menampung sesuatu; ember,ember,"","",,,,Rumah dan benda sehari-hari,194,Ali nggansu karo --,Ali mengambil air dengan ember,belum_diperiksa
+RBS-015,14,grendel,grendel,pegangan pada pintu atau jendela; grendel,grendel,"",Contoh perlu pemeriksaan sumber.,,,,Rumah dan benda sehari-hari,375,lawange wis rusak,grendel pintu sudah rusak,perlu_cek_sumber
+RBS-016,14,halaman,pakarangan,halaman,pakarangan,"","",,,,Rumah dan benda sehari-hari,415,-- bersih pisan,halamannya bersih sekali,belum_diperiksa
+RBS-017,14,kasur,kasur,kasur,kasur,"","",,,,Rumah dan benda sehari-hari,133,-- ranjang arep kegedéan,kasur ranjang depan kebesaran,belum_diperiksa
+RBS-018,14,kelambu,klambu,kelambu,klambu,"","",,,,Rumah dan benda sehari-hari,266,penganten anyar pesen -- sing regané larang,pengantin baru itu memesan kelambu yang harganya mahal,belum_diperiksa
+RBS-020,14,kereta api,sepur,kereta api,sepur,"","",,,,Rumah dan benda sehari-hari,8,-- jurusan Jakarta tiba ning stasion Bandung,kereta api jurusan Jakarta datang di stasiun Bandung,belum_diperiksa
+RBS-021,14,keset,kesed,keset,kesed,"","",,,,Rumah dan benda sehari-hari,156,-- lamun udan kotor,keset kalau hujan kotor,belum_diperiksa
+RBS-023,14,lantai,jogan,lantai,jogan,"","",,,,Rumah dan benda sehari-hari,162,-- umahé bersih pisan,lantai rumahnya bersih sekali,belum_diperiksa
+RBS-024,14,lemari,lemari,lemari,lemari,"",Contoh perlu pemeriksaan sumber.,,,,Rumah dan benda sehari-hari,352,iku alus pisan,lemari itu bagus sekali,perlu_cek_sumber
+RBS-025,14,meja,meja,meja,meja,"","",,,,Rumah dan benda sehari-hari,305,-- belajaré lagi dicet,meja belajarnya sedang dicat,belum_diperiksa
+RBS-026,14,pagar,rajeg,pagar,rajeg,"","",,,,Rumah dan benda sehari-hari,396,mama lagi gawé --,bapak sedang membuat pagar,belum_diperiksa
+RBS-027,14,pagar dari bambu,gesek,pagar dari bambu,gesek,"","",,,,Rumah dan benda sehari-hari,248,lataré ==,pekarangannya dipagar bambu,belum_diperiksa
+RBS-028,14,pakaian,klambi,baju,klambi,"","",,,,Rumah dan benda sehari-hari,253,-- ning pasar bara regané larang kabéh,baju-baju yang ada di pasar baru harganya mahal semua,belum_diperiksa
+RBS-029,14,pancuran,grojog,pancuran,grojog,"","",,,,Rumah dan benda sehari-hari,144,isun adus ning ==,saya mandi di pancuran,belum_diperiksa
+RBS-030,14,perahu kecil,jukung,jukung (perahu kecil),jukung,"","",,,,Rumah dan benda sehari-hari,289,nyabrang kaliné nunggang --,menyeberang sungai memakai perahu,belum_diperiksa
+RBS-031,14,piring tempat makan,ajang,piring tempat makan,ajang,"","",,,,Rumah dan benda sehari-hari,219,sira arep mangan wis njukut -- durung?,kamu mau makan sudah mengambil piring belum?,belum_diperiksa
+RBS-032,14,pintu,lawang,pintu,lawang,"",Contoh perlu pemeriksaan sumber.,,,,Rumah dan benda sehari-hari,268,arep kudu ditutup,pintu depan harus ditutup,perlu_cek_sumber
+RBS-034,14,rumah,umah,rumah,umah,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,Rumah dan benda sehari-hari,290,biasané ari dina Minggu mampér ning --,biasanya hari Minggu mampir di rumah,belum_diperiksa
+RBS-035,14,sabun,sabun,sabun,sabun,"","",,,,Rumah dan benda sehari-hari,82,wis tuku -- durung,sudah beli sabun belum,belum_diperiksa
+RBS-037,14,sandal,sandal,sandal,sandal,"","",,,,Rumah dan benda sehari-hari,273,beli duwe -- acan,tidak punya sandal sama sekali,belum_diperiksa
+RBS-038,14,sandal,cepék,sandal,cepék,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,Rumah dan benda sehari-hari,149,bapak mangkat ning mesjid nganggo --,bapak pergi ke mesjid memakai sandal,belum_diperiksa
+RBS-039,14,sandal kayu,bakiak,sandal yang dibuat dari kayu,bakiak,"","",,,,Rumah dan benda sehari-hari,18,"saiki sandal -- wis langka,",sekarang sandal yang dibuat dari kayu sudah tidak ada,belum_diperiksa
+RBS-040,14,sendok,centong,sendok,centong,"","",,,,Rumah dan benda sehari-hari,224,ari njukut sayur aja karo --,kalau mengambil sayur jangan dengan sendok,belum_diperiksa
+RBS-041,14,sendok,irus,sendok,irus,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,Rumah dan benda sehari-hari,152,nyendok jangané nganggo --,mengambil sayurnya memakai sendok,belum_diperiksa
+RBS-043,14,sumur,sumur,sumur,sumur,"",Contoh perlu pemeriksaan sumber; teks contoh dipertahankan utuh.,,,,Rumah dan benda sehari-hari,166,-- pak Amin blenak banyue; -- bor sumur pompa : ning Dermayu aké ==,sumur Pak Amin tidak enak airnya; di Indramayu banyak sumur pompa,perlu_cek_sumber
+RBS-045,14,tas,etas,tas,etas,"",Padanan sama atau beririsan; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi. Contoh perlu pemeriksaan sumber.,,,,Rumah dan benda sehari-hari,114,sapa sing bagus iku?,tas siapa yang bagus itu?,perlu_cek_sumber
+RBS-046,14,tegel,ubin,tegel,ubin,"","",,,,Rumah dan benda sehari-hari,85,-- umahe bagus pisan,tegel rumahnya bagus sekali,belum_diperiksa
+RBS-047,14,tempat air wudu,padasan,tempat air wudu,padasan,"","",,,,Rumah dan benda sehari-hari,393,banyu kanggo wudlu ana ning --,air untuk wudu ada di tempat air wudu,belum_diperiksa
+RBS-048,14,tempat beras,padaringan,tempat beras,padaringan,"","",,,,Rumah dan benda sehari-hari,63,berasé disimpen ning--,berasnya disimpan di tempat beras,belum_diperiksa
+RBS-049,14,tempat nasi,bakul,tempat nasi,¹bakul,"",Headword bernomor; ²bakul tidak disertakan.,,,,Rumah dan benda sehari-hari,333,"-- iku digawé kaya piring,",bakul itu dibuat seperti piring;,belum_diperiksa
+RBS-051,14,tikar,klasa,tikar,klasa,"",Contoh perlu pemeriksaan sumber.,,,,Rumah dan benda sehari-hari,263,ning mesjid oli sumbangan sing man RT,tikar di mesjid itu dapat sumbangan dari Bapak RT,perlu_cek_sumber
+RBS-052,14,timba,timba,timba,timba,"",Contoh perlu pemeriksaan sumber; klasifikasi benda/tindakan perlu diperiksa.,,,,Rumah dan benda sehari-hari,320,mama lagi -- banyu,bapak sedang menimba air,perlu_cek_sumber
+RBS-053,14,topi,topi,topi,topi,"","",,,,Rumah dan benda sehari-hari,55,bapa tuku --,bapak membeli topi,belum_diperiksa
+RBS-054,14,uang satu sen,sasen,satu sen,sasen,"","",,,,Rumah dan benda sehari-hari,146,duit -- sakiki mah ora laku,uang satu sen sekarang ini tidak laku,belum_diperiksa
+RBS-055,14,wadah,wadah,tempat,wadah,"","",,,,Rumah dan benda sehari-hari,381,endi -- uyah,mana tempat garam,belum_diperiksa
+RBS-060,14,benggol,benggol,waktu jaman Belanda ana duwit,benggol,"",Isi meaning dan contoh perlu pemeriksaan sumber; jangan dilengkapi dengan tebakan.,,,,Rumah dan benda sehari-hari,379,waktu zaman Belanda ada uang benggol,waktu zaman Belanda ada uang benggol,perlu_cek_sumber
+SKP-001,16,bagus,bagus,bagus,bagus,"","",,,,"Sifat, keadaan, dan perasaan",384,gambar --,gambarnya bagus,belum_diperiksa
+SKP-002,16,bahagia,bagja,bahagia,bagja,"","",,,,"Sifat, keadaan, dan perasaan",36,uripé -- pisan,hidupnya bahagia sekali,belum_diperiksa
+SKP-003,16,banyak,akeh,banyak,akeh,"","",,,,"Sifat, keadaan, dan perasaan",57,biasanya kalen ning guri umah -- iwake,biasanya sungai di belakang rumah banyak ikannya,belum_diperiksa
+SKP-004,16,baru,anyar,baru,anyar,"","",,,,"Sifat, keadaan, dan perasaan",151,pengantén --,pengantin baru,belum_diperiksa
+SKP-005,16,basah,teles,basah,teles,"","",,,,"Sifat, keadaan, dan perasaan",16,aja dolanan banyu klambi --,jangan main air (nanti) baju nya basah,belum_diperiksa
+SKP-006,16,benar,bener,benar,bener,"","",,,,"Sifat, keadaan, dan perasaan",348,ari ngomong kudu --,kalau bicara harus benar,belum_diperiksa
+SKP-007,16,bersih,resik,bersih,resik,"","",,,,"Sifat, keadaan, dan perasaan",390,Tasikmalaya dijuluki kota --,Tasikmalaya dijuluki kota bersih,belum_diperiksa
+SKP-008,16,besar,agung,besar,agung,"",Padanan sama atau beririsan dengan `ageng`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",187,sumur -- ake sing nekani,sumur besar banyak didatangi pengunjung,belum_diperiksa
+SKP-009,16,besar (halus),ageng,besar (halus),ageng,"",Padanan sama atau beririsan dengan `agung`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",170,putrane sampun --,putranya sudah besar,belum_diperiksa
+SKP-010,16,busuk; tidak enak,berek,busuk; tidak enak,berek,"","",,,,"Sifat, keadaan, dan perasaan",365,pindangé --,pindangnya busuk,belum_diperiksa
+SKP-011,16,cepat,cepét,cepat,cepét,"","",,,,"Sifat, keadaan, dan perasaan",298,mlayuné -- pisan,larinya cepat sekali,belum_diperiksa
+SKP-012,16,dekat,caket,dekat,caket,"",Padanan sama atau beririsan dengan `parek`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",326,griyané -- karo kula,rumahnya dekat dengan saya,belum_diperiksa
+SKP-013,16,dekat,parek,dekat,parek,"",Padanan sama atau beririsan dengan `caket`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",5,umahé -- pisan karo kali,rumahnya dekat sekali dengan sungai,belum_diperiksa
+SKP-014,16,dingin,adem,dingin,adem,"",Padanan sama atau beririsan dengan `atis`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",186,banyu sumure Pak Taswi --,air sumur Pak Taswi dingin,belum_diperiksa
+SKP-015,16,dingin,atis,dingin,atis,"",Padanan sama atau beririsan dengan `adem`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",148,banyu iku -- pisan,air itu sangat dingin,belum_diperiksa
+SKP-016,16,gemuk,lemu,gemuk,lemu,"","",,,,"Sifat, keadaan, dan perasaan",118,kebo iku -- pisan,kerbau itu gemuk sekali,belum_diperiksa
+SKP-017,16,hangat,anget,hangat,anget,"","",,,,"Sifat, keadaan, dan perasaan",218,baka isuk bocah kudu didusi karo banyu --,kalau pagi anak dimandikan dengan air hangat,belum_diperiksa
+SKP-018,16,jauh,adoh,jauh,adoh,"","",,,,"Sifat, keadaan, dan perasaan",300,umah Ani -- sing dalan,rumah Ani jauh dari jalan,belum_diperiksa
+SKP-019,16,kacau,glambyar,kacau,glambyar,"",Ada record pembanding glambyar lain; baris pembanding yang sama dengan kandidat ini tidak dibuat ulang. Bentuk derived nglambyar tidak disertakan sebagai baris kandidat; hubungan belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",400,pikirané --,pikirannya kacau,belum_diperiksa
+SKP-020,16,kaget,kaget,kaget,kaget,"","",,,,"Sifat, keadaan, dan perasaan",192,isun -- ngrungu berita iku,saya kaget mendengar berita itu,belum_diperiksa
+SKP-021,16,kecil,alit,kecil,alit,"",Padanan sama atau beririsan dengan `cilik`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",41,putra kula taksi --,putra saya masih kecil,belum_diperiksa
+SKP-022,16,kecil,cilik,kecil,cilik,"",Padanan sama atau beririsan dengan `alit`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",7,bocahé masih --,anaknya masih kecil,belum_diperiksa
+SKP-023,16,kesal; mangkel,gondok,kesal; mangkel,gondok,"","",,,,"Sifat, keadaan, dan perasaan",198,Amir lagi --,Amir sedang kesal,belum_diperiksa
+SKP-024,16,kotor,kotor,kotor,kotor,"","",,,,"Sifat, keadaan, dan perasaan",382,kebliksuk ning kalénan kang --,terperosok ke solokan yang kotor,belum_diperiksa
+SKP-025,16,lama,lawas,lama,lawas,"","",,,,"Sifat, keadaan, dan perasaan",75,peré tentamen sampé -- pisan,libur tentamen lama sekali;,belum_diperiksa
+SKP-026,16,lapar,kempong,lapar,kempong,"","",,,,"Sifat, keadaan, dan perasaan",302,wereng isun --,perut saya lapar,belum_diperiksa
+SKP-027,16,lelah,pegel,lelah,pegel,"","",,,,"Sifat, keadaan, dan perasaan",25,melaku baé --,berjalan saja lelah,belum_diperiksa
+SKP-028,16,lemas,lemes,lemas,lemes,"","",,,,"Sifat, keadaan, dan perasaan",97,badané -- kangku tenaga,badannya lemas tidak bertenaga,belum_diperiksa
+SKP-029,16,malu,engah,malu,engah,"",Padanan sama atau beririsan dengan `isin`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",127,kita mah -- baka utang beli nyaur-nyaur,saya malu kalau masih belum membayar hutang,belum_diperiksa
+SKP-030,16,malu,isin,malu,isin,"",Padanan sama atau beririsan dengan `engah`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",374,-- sebagian sing iman,malu sebagian dari iman,belum_diperiksa
+SKP-031,16,marah,ambek,marah,ambek,"",Ada record terkait `ngambeké` dan `ambekané`; polisemi tidak ditetapkan; hubungan bentuk terkait belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",336,bapa isun --,bapak saya marah,belum_diperiksa
+SKP-032,16,marah,sewot,marah,sewot,"",Padanan sama atau beririsan dengan `ambek`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",295,bapa sering -- ning isun,bapak sering marah kepada saya,belum_diperiksa
+SKP-033,16,panas,panas,panas,panas,"","",,,,"Sifat, keadaan, dan perasaan",223,awak sampe ireng gérěng mengonon kenang --,badannya sampai hitam kelam sebab terkena panas,belum_diperiksa
+SKP-034,16,panas dingin; demam,greses,panas dingin; demam,greses,"",Ada record `gresesan`; hubungan makna belum disimpulkan.,,,,"Sifat, keadaan, dan perasaan",315,ari lagi gering awaké pating --,kalau sedang sakit badan rasanya panas dingin,belum_diperiksa
+SKP-035,16,panjang,dawa,panjang,dawa,"","Ada record terkait `cendeké`, `tangan`, `panjang umur`; hubungan belum diverifikasi.",,,,"Sifat, keadaan, dan perasaan",391,bocah masih cilik tapi -- rambuté,anak masih kecil tapi panjang rambutnya,belum_diperiksa
+SKP-036,16,pelan,alon,pelan,alon,"","",,,,"Sifat, keadaan, dan perasaan",296,bagén -- asal tekang gena,biar pelan asal sampai di tempat tujuan,belum_diperiksa
+SKP-037,16,pendek,cindak,pendek,cindak,"","",,,,"Sifat, keadaan, dan perasaan",355,benang layangané -- pisan,benang layang-layangnya pendek sekali,belum_diperiksa
+SKP-038,16,penuh,kebek,penuh,kebek,"","",,,,"Sifat, keadaan, dan perasaan",66,gedung iku -- pisan,gedung itu penuh sekali,belum_diperiksa
+SKP-039,16,rajin,rajin,rajin,rajin,"","",,,,"Sifat, keadaan, dan perasaan",222,adiné -- banget belajare,adiknya rajin sekali belajar,belum_diperiksa
+SKP-040,16,rusak,bejad,rusak,bejad,"","",,,,"Sifat, keadaan, dan perasaan",402,sepatuné --,sepatunya rusak,belum_diperiksa
+SKP-041,16,sakit,lara,sakit,lara,"","",,,,"Sifat, keadaan, dan perasaan",177,mimi lagi -- mata,ibu sedang sakit mata,belum_diperiksa
+SKP-042,16,sedikit,sekedik,sedikit,sekedik,"","",,,,"Sifat, keadaan, dan perasaan",380,nuwun -- mawon,minta sedikit saja,belum_diperiksa
+SKP-043,16,senang,demen,senang; cinta,demen,"",Padanan sama atau beririsan dengan `seneng`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",212,kula -- sampéan,saya senang kepadamu,belum_diperiksa
+SKP-044,16,senang,seneng,senang,seneng,"",Padanan sama atau beririsan dengan `demen`; hubungan antar bentuk dan perbedaan pemakaian belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",35,isun -- karo si Ani,saya senang dengan si Ani;,belum_diperiksa
+SKP-045,16,sukar; sulit,angel,sukar; sulit,angel,"",Ada record pembanding `sulit`; hubungan belum diverifikasi.,,,,"Sifat, keadaan, dan perasaan",20,soal ujian paling -- pisan,soal ujian sulit sekali,belum_diperiksa
+SKP-046,16,susah,susah,susah,susah,"","",,,,"Sifat, keadaan, dan perasaan",285,pak Sadi lagi -- mikiraken bojoné,Pak Sadi sedang susah memikirkan istrinya,belum_diperiksa
+SKP-047,16,takut,wedi,takut,wedi,"","",,,,"Sifat, keadaan, dan perasaan",160,si Adi -- ning Ahmad,si Adi takut oleh Ahmad,belum_diperiksa
+SKP-048,16,tebal,kandel,tebal,kandel,"","",,,,"Sifat, keadaan, dan perasaan",247,-- temen bahan celana iku,tebal sekali bahan celana itu,belum_diperiksa
+SKP-049,16,tenang; santai,ayem,tenang; santai,ayem,"","",,,,"Sifat, keadaan, dan perasaan",372,kedelengé --,kelihatannya tenang,belum_diperiksa
+TEST-001,171,Air,Banyu,Cairan bening yang diminum,banyu,root,Data uji coba air,,,,Alam,434,Aku arep ngombe banyu,Saya mau minum air,approved
+TEST-002,457,Nasi,Sega,Makanan pokok dari beras,sega,root,Data uji coba nasi,,,,Makanan,435,Sega goreng iku enak,Nasi goreng itu enak,pending
+TEST-003,171,Api,Geni,Sesuatu yang panas dan membakar,geni,root,Data uji coba api,,,,Alam,436,Geni iku panas,Api itu panas,approved

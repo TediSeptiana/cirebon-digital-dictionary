@@ -34,11 +34,16 @@ class KamusControllerTest extends TestCase
             'id_kandidat' => 'K001',
             'konsep_indonesia' => 'Makan',
             'lema_cirebon' => 'Mangan',
+            'kelas_kata' => 'Verba',
+            'tingkat_tutur' => 'Bagongan',
         ]);
 
         $this->get(route('kamus.show', 'K001'))
             ->assertOk()
             ->assertDontSee('Skor QC')
+            ->assertSee('Kelas kata')
+            ->assertSee('Verba')
+            ->assertSee('Bagongan')
             ->assertSee(
                 "script.integrity = 'sha384-D7moYzfjSp5hj6OQaNLiiXATfCf63LRfm4AJZ0WfiKRM4XLzLWvBZMXFyzpme22q';",
                 false
@@ -64,6 +69,8 @@ class KamusControllerTest extends TestCase
             $table->string('relation', 100)->nullable();
             $table->text('catatan')->nullable();
             $table->string('audio_path')->nullable();
+            $table->string('kelas_kata', 50)->nullable();
+            $table->string('tingkat_tutur', 30)->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {

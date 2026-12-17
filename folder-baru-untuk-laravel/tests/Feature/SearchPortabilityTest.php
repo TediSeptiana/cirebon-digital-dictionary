@@ -127,6 +127,8 @@ class SearchPortabilityTest extends TestCase
                 'id_tema' => 1,
                 'konsep_indonesia' => 'BURUNG',
                 'lema_cirebon' => 'MANUK',
+                'kelas_kata' => 'Nomina',
+                'tingkat_tutur' => null,
                 'makna' => null,
                 'headword_asal' => null,
                 'relation' => null,
@@ -159,6 +161,8 @@ class SearchPortabilityTest extends TestCase
             $table->string('relation')->nullable();
             $table->text('catatan')->nullable();
             $table->string('audio_path')->nullable();
+            $table->string('kelas_kata', 50)->nullable();
+            $table->string('tingkat_tutur', 30)->nullable();
         });
 
         Schema::create('contoh', function (Blueprint $table): void {
