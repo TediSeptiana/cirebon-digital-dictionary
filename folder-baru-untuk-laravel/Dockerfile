@@ -55,4 +55,4 @@ RUN composer dump-autoload --optimize --no-dev \
     && chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
 
 # 9. Sesuaikan port Apache dengan $PORT Railway, jalankan cache, lalu nyalakan Apache
-CMD ["sh", "-c", "sed -i \"s/80/\\${PORT:-80}/g\" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:cache && php artisan route:cache && apache2-foreground"]
+CMD ["sh", "-c", "sed -i \"s/80/${PORT:-80}/g\" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:cache && php artisan route:cache && apache2-foreground"]
